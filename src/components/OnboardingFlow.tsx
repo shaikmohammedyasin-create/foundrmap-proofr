@@ -503,7 +503,7 @@ export function OnboardingFlow() {
                       handleAddCustomDomain();
                     }
                   }}
-                  placeholder="Add custom domain (e.g., SpaceTech)"
+                  placeholder="Add domain (e.g., ClimateTech)"
                   className="h-8 w-56 rounded-lg border border-slate-200 px-2.5 text-xs text-slate-900 outline-none focus:border-blue-500"
                 />
                 <button

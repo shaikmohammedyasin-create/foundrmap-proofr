@@ -206,7 +206,7 @@ export function FounderTable() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search founder, startup, tech (e.g. FastAPI, Go, Sarvam)..."
+            placeholder="Search founder, startup, or stack..."
             className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-xs text-slate-900 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
           />
         </div>

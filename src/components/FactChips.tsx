@@ -64,14 +64,14 @@ export function FactChips({
         {items.map((item, idx) => (
           <span
             key={`${item}-${idx}`}
-            className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-medium ${chipStyle}`}
+            className={`inline-flex items-start gap-1.5 rounded-lg border px-2.5 py-1 text-left text-xs font-medium leading-snug ${chipStyle}`}
           >
-            <span className="max-w-[230px] truncate">{item}</span>
+            <span className="whitespace-normal break-words">{item}</span>
             <button
               type="button"
               onClick={() => handleRemove(idx)}
               aria-label={`Remove ${item}`}
-              className="rounded-sm p-0.5 text-slate-400 hover:bg-slate-200/70 hover:text-slate-700"
+              className="mt-0.5 shrink-0 rounded-sm p-0.5 text-slate-400 hover:bg-slate-200/70 hover:text-slate-700"
             >
               <X className="h-3 w-3" />
             </button>

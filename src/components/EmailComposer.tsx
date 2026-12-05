@@ -74,6 +74,7 @@ export function EmailComposer() {
   const [showSelfSmtp, setShowSelfSmtp] = useState(false);
   const [selfEmail, setSelfEmail] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
+  const [touchError, setTouchError] = useState<string | null>(null);
   const [isSending, setIsSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
   const [savedNotice, setSavedNotice] = useState(false);
@@ -308,9 +309,11 @@ export function EmailComposer() {
   const handleRegenerate = useCallback(
     async (toneOverride?: EmailTone, touchOverride?: TouchType) => {
       if (!activeDraft || !userBg) return;
+      const targetFounderId = activeDraft.founderId;
       const toneToUse = toneOverride ?? activeDraft.tone;
       const touchToUse = touchOverride ?? activeTouch;
       setIsGenerating(true);
+      setTouchError(null);
       setSendError(null);
       try {
         const res = await fetch("/api/generate-email", {
@@ -324,14 +327,14 @@ export function EmailComposer() {
           }),
         });
         const gen = await res.json();
-        if (!res.ok) throw new Error(gen.error || "Failed to regenerate");
+        if (!res.ok) throw new Error(gen.error || "Failed to generate email");
 
         setDrafts((prev) => {
           const next = prev.map((d) => {
-            if (d.founderId !== activeId) return d;
+            if (d.founderId !== targetFounderId) return d;
             const newTouch: TouchDraft = {
-              subject: gen.subject,
-              body: gen.body,
+              subject: gen.subject || `Follow-up — ${d.founder.company}`,
+              body: gen.body || "",
               groundedFactsUsed: gen.groundedFactsUsed || [],
               providerUsed: gen.providerUsed || d.providerUsed,
             };
@@ -356,20 +359,48 @@ export function EmailComposer() {
           return next;
         });
       } catch (err) {
-        setSendError(err instanceof Error ? err.message : "Regenerate failed");
+        const msg =
+          err instanceof Error ? err.message : "Failed to generate email";
+        setTouchError(msg);
+        setSendError(msg);
+        toast(msg, "error");
       } finally {
         setIsGenerating(false);
       }
     },
-    [activeDraft, activeId, activeTouch, userBg]
+    [activeDraft, activeTouch, toast, userBg]
   );
 
-  const handleSwitchTouch = async (nextTouch: TouchType) => {
-    setActiveTouch(nextTouch);
-    if (!activeDraft) return;
-    if (nextTouch !== "initial" && !activeDraft.sequences?.[nextTouch]) {
-      await handleRegenerate(activeDraft.tone, nextTouch);
+  // Auto-generate Day 3 / Day 7 follow-up whenever switching tabs or founders
+  useEffect(() => {
+    setTouchError(null);
+  }, [activeId, activeTouch]);
+
+  useEffect(() => {
+    if (
+      !initializing &&
+      activeDraft &&
+      userBg &&
+      activeTouch !== "initial" &&
+      !activeDraft.sequences?.[activeTouch] &&
+      !isGenerating &&
+      !touchError
+    ) {
+      void handleRegenerate(activeDraft.tone, activeTouch);
     }
+  }, [
+    initializing,
+    activeDraft,
+    userBg,
+    activeTouch,
+    isGenerating,
+    touchError,
+    handleRegenerate,
+  ]);
+
+  const handleSwitchTouch = (nextTouch: TouchType) => {
+    setTouchError(null);
+    setActiveTouch(nextTouch);
   };
 
   const handleSaveDraft = () => {
@@ -768,11 +799,30 @@ export function EmailComposer() {
                 </div>
               )}
 
-              {/* Subject & Body (with smooth skeleton while generating) */}
-              {isGenerating || !currentTouchData ? (
+              {/* Subject & Body (with smooth skeleton while generating or 1-click fallback) */}
+              {isGenerating ? (
                 <div className="space-y-3 py-2">
                   <div className="h-9 w-full animate-pulse rounded-lg bg-slate-100" />
                   <div className="h-48 w-full animate-pulse rounded-lg bg-slate-100" />
+                </div>
+              ) : !currentTouchData ? (
+                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-6 text-center">
+                  <p className="text-sm font-medium text-slate-800">
+                    {touchError
+                      ? `Could not generate follow-up: ${touchError}`
+                      : "No draft generated for this follow-up touch yet."}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTouchError(null);
+                      void handleRegenerate(activeDraft.tone, activeTouch);
+                    }}
+                    className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    Generate Follow-Up
+                  </button>
                 </div>
               ) : (
                 <>
