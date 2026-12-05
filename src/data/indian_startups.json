@@ -1,0 +1,2296 @@
+[
+  {
+    "id": "sarvam-ai-pratyush",
+    "name": "Pratyush Kumar",
+    "role": "Co-Founder",
+    "company": "Sarvam AI",
+    "companyWebsite": "https://www.sarvam.ai",
+    "domain": "sarvam.ai",
+    "city": "Bengaluru",
+    "sector": [
+      "AI/GenAI",
+      "DeepTech",
+      "Developer Tools"
+    ],
+    "stage": "Series A",
+    "isHiring": true,
+    "oneLiner": "Full-stack sovereign generative AI platform and Indic voice/LLM models built for India.",
+    "techStack": [
+      "Python",
+      "PyTorch",
+      "CUDA",
+      "FastAPI",
+      "Kubernetes",
+      "Next.js"
+    ],
+    "education": [
+      {
+        "institution": "IIT Bombay",
+        "degree": "B.Tech Electrical Engineering",
+        "gradYear": "2008"
+      },
+      {
+        "institution": "ETH Zurich",
+        "degree": "PhD Computer Engineering",
+        "gradYear": "2014"
+      }
+    ],
+    "pastCompanies": [
+      "AI4Bharat (IIT Madras)",
+      "Microsoft Research",
+      "IBM Research"
+    ],
+    "interests": [
+      "Indic LLMs",
+      "Open Source",
+      "Voice AI",
+      "Systems Research"
+    ],
+    "recentHook": "Launched Sarvam 2B open-weights Indic LLM and Bulbul voice models for 10+ Indian languages.",
+    "linkedinUrl": "https://www.linkedin.com/in/pratyush-kumar-ai/",
+    "emailPatterns": [
+      {
+        "email": "pratyush@sarvam.ai",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "pratyush.kumar@sarvam.ai",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      },
+      {
+        "email": "p.kumar@sarvam.ai",
+        "pattern": "f.last@domain",
+        "confidence": "Low"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "composio-soham",
+    "name": "Soham Ganatra",
+    "role": "Co-Founder & CEO",
+    "company": "Composio",
+    "companyWebsite": "https://composio.dev",
+    "domain": "composio.dev",
+    "city": "Bengaluru",
+    "sector": [
+      "AI/GenAI",
+      "Developer Tools",
+      "SaaS"
+    ],
+    "stage": "Seed",
+    "isHiring": true,
+    "oneLiner": "Open-source tooling and managed auth layer giving AI agents reliable integrations with 250+ apps.",
+    "techStack": [
+      "TypeScript",
+      "Python",
+      "Next.js",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "education": [
+      {
+        "institution": "IIT Bombay",
+        "degree": "B.Tech",
+        "gradYear": "2019"
+      }
+    ],
+    "pastCompanies": [
+      "Rubrik",
+      "Synack"
+    ],
+    "interests": [
+      "Agentic AI",
+      "Open Source",
+      "Developer Experience",
+      "Tool Calling"
+    ],
+    "recentHook": "Open-sourced SWE-Kit and grew Composio to 20k+ GitHub stars for agent tool integrations.",
+    "linkedinUrl": "https://www.linkedin.com/in/sohamganatra/",
+    "emailPatterns": [
+      {
+        "email": "soham@composio.dev",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "soham.ganatra@composio.dev",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      },
+      {
+        "email": "s.ganatra@composio.dev",
+        "pattern": "f.last@domain",
+        "confidence": "Low"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "razorpay-shashank",
+    "name": "Shashank Kumar",
+    "role": "Co-Founder & MD",
+    "company": "Razorpay",
+    "companyWebsite": "https://razorpay.com",
+    "domain": "razorpay.com",
+    "city": "Bengaluru",
+    "sector": [
+      "Fintech",
+      "SaaS",
+      "Developer Tools"
+    ],
+    "stage": "Growth",
+    "isHiring": true,
+    "oneLiner": "Full-stack payments, banking, and payroll infrastructure powering millions of Indian businesses.",
+    "techStack": [
+      "Go",
+      "PHP",
+      "Python",
+      "React",
+      "TypeScript",
+      "Kubernetes",
+      "MySQL"
+    ],
+    "education": [
+      {
+        "institution": "IIT Roorkee",
+        "degree": "B.Tech Computer Science",
+        "gradYear": "2012"
+      }
+    ],
+    "pastCompanies": [
+      "Microsoft"
+    ],
+    "interests": [
+      "Payments Infrastructure",
+      "API Design",
+      "Distributed Systems",
+      "Fintech"
+    ],
+    "recentHook": "Rolled out Razorpay POS and Ray AI assistant for merchant payment analytics in India.",
+    "linkedinUrl": "https://www.linkedin.com/in/shashank-kumar-razorpay/",
+    "emailPatterns": [
+      {
+        "email": "shashank@razorpay.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "shashank.kumar@razorpay.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      },
+      {
+        "email": "s.kumar@razorpay.com",
+        "pattern": "f.last@domain",
+        "confidence": "Low"
+      }
+    ],
+    "source": "YC OSS API + Company About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "zerodha-kailash",
+    "name": "Kailash Nadh",
+    "role": "CTO",
+    "company": "Zerodha",
+    "companyWebsite": "https://zerodha.com",
+    "domain": "zerodha.com",
+    "city": "Bengaluru",
+    "sector": [
+      "Fintech",
+      "Consumer Tech"
+    ],
+    "stage": "Bootstrapped",
+    "isHiring": true,
+    "oneLiner": "India's largest bootstrapped retail stockbroker, known for lean Go/Python engineering and FOSS.",
+    "techStack": [
+      "Go",
+      "Python",
+      "PostgreSQL",
+      "Vue.js",
+      "Redis",
+      "Linux"
+    ],
+    "education": [
+      {
+        "institution": "Middlesex University",
+        "degree": "PhD Artificial Intelligence",
+        "gradYear": "2011"
+      }
+    ],
+    "pastCompanies": [
+      "Indic-NLP Open Source"
+    ],
+    "interests": [
+      "Free & Open Source Software",
+      "Go",
+      "Databases",
+      "Frugality in Tech"
+    ],
+    "recentHook": "Maintains listmonk and zero-bloat Kite trading stack handling millions of daily orders with a tiny team.",
+    "linkedinUrl": "https://www.linkedin.com/in/kailashnadh/",
+    "emailPatterns": [
+      {
+        "email": "kailash@zerodha.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "kailash.nadh@zerodha.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      },
+      {
+        "email": "k.nadh@zerodha.com",
+        "pattern": "f.last@domain",
+        "confidence": "Low"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "groww-lalit",
+    "name": "Lalit Keshre",
+    "role": "Co-Founder & CEO",
+    "company": "Groww",
+    "companyWebsite": "https://groww.in",
+    "domain": "groww.in",
+    "city": "Bengaluru",
+    "sector": [
+      "Fintech",
+      "Consumer Tech"
+    ],
+    "stage": "Growth",
+    "isHiring": true,
+    "oneLiner": "Retail investment platform making stocks, mutual funds, and UPI accessible to millions of Indians.",
+    "techStack": [
+      "Java",
+      "Spring Boot",
+      "React",
+      "React Native",
+      "Python",
+      "Kafka"
+    ],
+    "education": [
+      {
+        "institution": "IIT Bombay",
+        "degree": "B.Tech & M.Tech",
+        "gradYear": "2004"
+      }
+    ],
+    "pastCompanies": [
+      "Flipkart",
+      "Ittiam Systems"
+    ],
+    "interests": [
+      "Consumer Fintech",
+      "Product Simplicity",
+      "Financial Inclusion"
+    ],
+    "recentHook": "Expanded Groww into an end-to-end wealth platform with mutual funds, demat, and UPI.",
+    "linkedinUrl": "https://www.linkedin.com/in/lalitkeshre/",
+    "emailPatterns": [
+      {
+        "email": "lalit@groww.in",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "lalit.keshre@groww.in",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      },
+      {
+        "email": "l.keshre@groww.in",
+        "pattern": "f.last@domain",
+        "confidence": "Low"
+      }
+    ],
+    "source": "YC OSS API + Company About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "postman-abhinav",
+    "name": "Abhinav Asthana",
+    "role": "Co-Founder & CEO",
+    "company": "Postman",
+    "companyWebsite": "https://www.postman.com",
+    "domain": "postman.com",
+    "city": "Bengaluru",
+    "sector": [
+      "Developer Tools",
+      "SaaS"
+    ],
+    "stage": "Growth",
+    "isHiring": true,
+    "oneLiner": "Collaborative API platform used by over 35 million developers worldwide to build and test APIs.",
+    "techStack": [
+      "Node.js",
+      "TypeScript",
+      "React",
+      "Electron",
+      "Go",
+      "AWS"
+    ],
+    "education": [
+      {
+        "institution": "BITS Pilani",
+        "degree": "B.E. Electrical & Electronics",
+        "gradYear": "2010"
+      }
+    ],
+    "pastCompanies": [
+      "Yahoo!"
+    ],
+    "interests": [
+      "API-First Engineering",
+      "Developer Tools",
+      "Open Standards"
+    ],
+    "recentHook": "Introduced Postbot AI assistant and API Network workflows for multi-step API testing.",
+    "linkedinUrl": "https://www.linkedin.com/in/abhinavasthana/",
+    "emailPatterns": [
+      {
+        "email": "abhinav@postman.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "abhinav.asthana@postman.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      },
+      {
+        "email": "a.asthana@postman.com",
+        "pattern": "f.last@domain",
+        "confidence": "Low"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "browserstack-nakul",
+    "name": "Nakul Aggarwal",
+    "role": "Co-Founder & CTO",
+    "company": "BrowserStack",
+    "companyWebsite": "https://www.browserstack.com",
+    "domain": "browserstack.com",
+    "city": "Mumbai",
+    "sector": [
+      "Developer Tools",
+      "SaaS"
+    ],
+    "stage": "Growth",
+    "isHiring": true,
+    "oneLiner": "Cloud web and mobile testing infrastructure giving developers instant access to real devices.",
+    "techStack": [
+      "Ruby",
+      "Go",
+      "Node.js",
+      "React",
+      "Docker",
+      "Kubernetes"
+    ],
+    "education": [
+      {
+        "institution": "IIT Bombay",
+        "degree": "B.Tech Computer Science",
+        "gradYear": "2006"
+      }
+    ],
+    "pastCompanies": [
+      "Quark",
+      "DownTown"
+    ],
+    "interests": [
+      "Test Automation",
+      "Cloud Infrastructure",
+      "Developer Productivity"
+    ],
+    "recentHook": "Launched AI-powered Low-Code Automation and Accessibility Testing suites for engineering teams.",
+    "linkedinUrl": "https://www.linkedin.com/in/nakulaggarwal/",
+    "emailPatterns": [
+      {
+        "email": "nakul@browserstack.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "nakul.aggarwal@browserstack.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      },
+      {
+        "email": "n.aggarwal@browserstack.com",
+        "pattern": "f.last@domain",
+        "confidence": "Low"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "zepto-kaivalya",
+    "name": "Kaivalya Vohra",
+    "role": "Co-Founder & CTO",
+    "company": "Zepto",
+    "companyWebsite": "https://www.zeptonow.com",
+    "domain": "zeptonow.com",
+    "city": "Mumbai",
+    "sector": [
+      "Consumer Tech",
+      "AI/GenAI"
+    ],
+    "stage": "Growth",
+    "isHiring": true,
+    "oneLiner": "10-minute quick-commerce platform powered by hyperlocal dark-store routing and demand forecasting.",
+    "techStack": [
+      "Go",
+      "Python",
+      "Java",
+      "React Native",
+      "PostgreSQL",
+      "Kafka"
+    ],
+    "education": [
+      {
+        "institution": "Stanford University",
+        "degree": "Computer Science (Dropout)",
+        "gradYear": "2021"
+      }
+    ],
+    "pastCompanies": [
+      "Kiranakart"
+    ],
+    "interests": [
+      "Logistics Optimization",
+      "ML Forecasting",
+      "High-Scale Backend"
+    ],
+    "recentHook": "Scaled Zepto Pass and dark-store supply chain ML models across major Indian metros.",
+    "linkedinUrl": "https://www.linkedin.com/in/kaivalyavohra/",
+    "emailPatterns": [
+      {
+        "email": "kaivalya@zeptonow.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "kaivalya.vohra@zeptonow.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      },
+      {
+        "email": "k.vohra@zeptonow.com",
+        "pattern": "f.last@domain",
+        "confidence": "Low"
+      }
+    ],
+    "source": "YC OSS API + Company About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "krutrim-bhavish",
+    "name": "Rajeshwar Singh",
+    "role": "VP Engineering, AI Cloud",
+    "company": "Krutrim",
+    "companyWebsite": "https://www.olakrutrim.com",
+    "domain": "olakrutrim.com",
+    "city": "Bengaluru",
+    "sector": [
+      "AI/GenAI",
+      "DeepTech"
+    ],
+    "stage": "Series A",
+    "isHiring": true,
+    "oneLiner": "India's AI cloud and multilingual foundation model stack built for enterprise inference.",
+    "techStack": [
+      "Python",
+      "PyTorch",
+      "vLLM",
+      "Kubernetes",
+      "FastAPI",
+      "React"
+    ],
+    "education": [
+      {
+        "institution": "IIT Delhi",
+        "degree": "B.Tech Computer Science",
+        "gradYear": "2011"
+      }
+    ],
+    "pastCompanies": [
+      "Ola",
+      "Amazon"
+    ],
+    "interests": [
+      "GPU Clusters",
+      "LLM Inference",
+      "Indic AI"
+    ],
+    "recentHook": "Opened Krutrim Cloud developer APIs with serverless inference for open-source LLMs.",
+    "linkedinUrl": "https://www.linkedin.com/company/olakrutrim/",
+    "emailPatterns": [
+      {
+        "email": "rajeshwar@olakrutrim.com",
+        "pattern": "first@domain",
+        "confidence": "Medium"
+      },
+      {
+        "email": "rajeshwar.singh@olakrutrim.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "rocketium-satej",
+    "name": "Satej Sirur",
+    "role": "Co-Founder & CEO",
+    "company": "Rocketium",
+    "companyWebsite": "https://rocketium.com",
+    "domain": "rocketium.com",
+    "city": "Bengaluru",
+    "sector": [
+      "AI/GenAI",
+      "SaaS"
+    ],
+    "stage": "Series A",
+    "isHiring": true,
+    "oneLiner": "CreativeOps and generative AI platform helping growth teams ship on-brand campaign creatives at scale.",
+    "techStack": [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "Python",
+      "AWS",
+      "Next.js"
+    ],
+    "education": [
+      {
+        "institution": "NITK Surathkal",
+        "degree": "B.Tech",
+        "gradYear": "2008"
+      },
+      {
+        "institution": "IIM Bangalore",
+        "degree": "MBA",
+        "gradYear": "2012"
+      }
+    ],
+    "pastCompanies": [
+      "TaxiForSure",
+      "Amazon"
+    ],
+    "interests": [
+      "Creative AI",
+      "B2B SaaS",
+      "Design Systems"
+    ],
+    "recentHook": "Released Rocketium Creative Studio with automated multi-variant ad generation.",
+    "linkedinUrl": "https://www.linkedin.com/in/satejsirur/",
+    "emailPatterns": [
+      {
+        "email": "satej@rocketium.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "satej.sirur@rocketium.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "neysa-sharad",
+    "name": "Sharad Sanghi",
+    "role": "Co-Founder & CEO",
+    "company": "Neysa",
+    "companyWebsite": "https://neysa.ai",
+    "domain": "neysa.ai",
+    "city": "Mumbai",
+    "sector": [
+      "AI/GenAI",
+      "DeepTech"
+    ],
+    "stage": "Series A",
+    "isHiring": true,
+    "oneLiner": "AI acceleration cloud system offering GPU-as-a-service and MLOps orchestration in India.",
+    "techStack": [
+      "Python",
+      "Kubernetes",
+      "PyTorch",
+      "Terraform",
+      "Go"
+    ],
+    "education": [
+      {
+        "institution": "IIT Bombay",
+        "degree": "B.Tech Electrical Engineering",
+        "gradYear": "1989"
+      },
+      {
+        "institution": "Columbia University",
+        "degree": "M.S. Electrical Engineering",
+        "gradYear": "1991"
+      }
+    ],
+    "pastCompanies": [
+      "Netmagic Solutions (NTT)"
+    ],
+    "interests": [
+      "AI Infrastructure",
+      "GPU Networking",
+      "Cloud Native"
+    ],
+    "recentHook": "Launched Neysa Velocis AI cloud platform with dedicated H100 clusters in Mumbai.",
+    "linkedinUrl": "https://www.linkedin.com/in/sharadsanghi/",
+    "emailPatterns": [
+      {
+        "email": "sharad@neysa.ai",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "sharad.sanghi@neysa.ai",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "emergent-mukund",
+    "name": "Mukund Jha",
+    "role": "Co-Founder & CEO",
+    "company": "Emergent",
+    "companyWebsite": "https://emergent.sh",
+    "domain": "emergent.sh",
+    "city": "Bengaluru",
+    "sector": [
+      "AI/GenAI",
+      "Developer Tools"
+    ],
+    "stage": "Seed",
+    "isHiring": true,
+    "oneLiner": "Autonomous AI coding agents that build, test, and deploy full-stack production web applications.",
+    "techStack": [
+      "Python",
+      "TypeScript",
+      "Next.js",
+      "FastAPI",
+      "Docker",
+      "LLM Agents"
+    ],
+    "education": [
+      {
+        "institution": "IIT Kanpur",
+        "degree": "B.Tech Computer Science",
+        "gradYear": "2011"
+      }
+    ],
+    "pastCompanies": [
+      "Dunzo",
+      "Google"
+    ],
+    "interests": [
+      "Coding Agents",
+      "Autonomous Software Engineering",
+      "Developer Tools"
+    ],
+    "recentHook": "Backed by YC to build multi-agent software engineering workflows from prompt to production.",
+    "linkedinUrl": "https://www.linkedin.com/in/mukundjha/",
+    "emailPatterns": [
+      {
+        "email": "mukund@emergent.sh",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "mukund.jha@emergent.sh",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "hasura-tanmai",
+    "name": "Tanmai Gopal",
+    "role": "Co-Founder & CEO",
+    "company": "Hasura",
+    "companyWebsite": "https://hasura.io",
+    "domain": "hasura.io",
+    "city": "Bengaluru",
+    "sector": [
+      "Developer Tools",
+      "SaaS"
+    ],
+    "stage": "Series B",
+    "isHiring": true,
+    "oneLiner": "Instant GraphQL and supergraph data access layer over Postgres, Snowflake, and microservices.",
+    "techStack": [
+      "Haskell",
+      "Rust",
+      "TypeScript",
+      "PostgreSQL",
+      "GraphQL",
+      "Docker"
+    ],
+    "education": [
+      {
+        "institution": "IIT Madras",
+        "degree": "B.Tech & M.Tech Computer Science",
+        "gradYear": "2010"
+      }
+    ],
+    "pastCompanies": [
+      "34Cross"
+    ],
+    "interests": [
+      "Compilers",
+      "Open Source",
+      "Data Federation",
+      "GraphQL"
+    ],
+    "recentHook": "Launched Hasura DDN (Data Delivery Network) with PromptQL for natural-language data queries.",
+    "linkedinUrl": "https://www.linkedin.com/in/tanmaigopal/",
+    "emailPatterns": [
+      {
+        "email": "tanmai@hasura.io",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "tanmai.gopal@hasura.io",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "appsmith-abhishek",
+    "name": "Abhishek Nayak",
+    "role": "Co-Founder & CEO",
+    "company": "Appsmith",
+    "companyWebsite": "https://www.appsmith.com",
+    "domain": "appsmith.com",
+    "city": "Bengaluru",
+    "sector": [
+      "Developer Tools",
+      "SaaS"
+    ],
+    "stage": "Series B",
+    "isHiring": true,
+    "oneLiner": "Open-source low-code platform for engineers to build internal tools, admin panels, and workflows.",
+    "techStack": [
+      "TypeScript",
+      "React",
+      "Java",
+      "Spring Boot",
+      "MongoDB",
+      "Docker"
+    ],
+    "education": [
+      {
+        "institution": "BITS Pilani",
+        "degree": "B.E. Computer Science",
+        "gradYear": "2011"
+      }
+    ],
+    "pastCompanies": [
+      "E2E Networks",
+      "Swifto"
+    ],
+    "interests": [
+      "Open Source",
+      "Internal Tools",
+      "Developer UX"
+    ],
+    "recentHook": "Crossed 34k+ GitHub stars and added AI workflow builders for internal ops teams.",
+    "linkedinUrl": "https://www.linkedin.com/in/abhisheknayak/",
+    "emailPatterns": [
+      {
+        "email": "abhishek@appsmith.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "abhishek.nayak@appsmith.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "sprinto-girish",
+    "name": "Girish Redekar",
+    "role": "Co-Founder & CEO",
+    "company": "Sprinto",
+    "companyWebsite": "https://sprinto.com",
+    "domain": "sprinto.com",
+    "city": "Bengaluru",
+    "sector": [
+      "SaaS",
+      "AI/GenAI"
+    ],
+    "stage": "Series B",
+    "isHiring": true,
+    "oneLiner": "Automated security compliance platform helping SaaS companies achieve SOC 2, ISO 27001, and HIPAA.",
+    "techStack": [
+      "TypeScript",
+      "Node.js",
+      "React",
+      "Python",
+      "PostgreSQL",
+      "AWS"
+    ],
+    "education": [
+      {
+        "institution": "IIT Bombay",
+        "degree": "B.Tech Mechanical Engineering",
+        "gradYear": "2007"
+      }
+    ],
+    "pastCompanies": [
+      "Recruiterbox"
+    ],
+    "interests": [
+      "Security Automation",
+      "B2B SaaS",
+      "Cloud Compliance"
+    ],
+    "recentHook": "Introduced AI-assisted security questionnaire automation and continuous cloud risk monitoring.",
+    "linkedinUrl": "https://www.linkedin.com/in/girishredekar/",
+    "emailPatterns": [
+      {
+        "email": "girish@sprinto.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "girish.redekar@sprinto.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "toplyne-rishen",
+    "name": "Rishen Kapoor",
+    "role": "Co-Founder & CEO",
+    "company": "Toplyne",
+    "companyWebsite": "https://www.toplyne.io",
+    "domain": "toplyne.io",
+    "city": "Bengaluru",
+    "sector": [
+      "SaaS",
+      "AI/GenAI"
+    ],
+    "stage": "Series A",
+    "isHiring": false,
+    "oneLiner": "Behavioral AI platform that scores product-led growth users to surface high-intent sales leads.",
+    "techStack": [
+      "Python",
+      "PyTorch",
+      "FastAPI",
+      "React",
+      "Snowflake",
+      "AWS"
+    ],
+    "education": [
+      {
+        "institution": "IIT Delhi",
+        "degree": "B.Tech",
+        "gradYear": "2016"
+      }
+    ],
+    "pastCompanies": [
+      "Sequoia India",
+      "Bain & Company"
+    ],
+    "interests": [
+      "Product-Led Growth",
+      "Predictive ML",
+      "Data Pipelines"
+    ],
+    "recentHook": "Built real-time warehouse-native propensity scoring for global PLG SaaS teams.",
+    "linkedinUrl": "https://www.linkedin.com/in/rishen-kapoor/",
+    "emailPatterns": [
+      {
+        "email": "rishen@toplyne.io",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "rishen.kapoor@toplyne.io",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "smallcase-vasanth",
+    "name": "Vasanth Kamath",
+    "role": "Co-Founder & CEO",
+    "company": "smallcase",
+    "companyWebsite": "https://www.smallcase.com",
+    "domain": "smallcase.com",
+    "city": "Bengaluru",
+    "sector": [
+      "Fintech",
+      "Consumer Tech"
+    ],
+    "stage": "Series B",
+    "isHiring": true,
+    "oneLiner": "Thematic model-portfolio investing platform integrated with India's top retail brokerages.",
+    "techStack": [
+      "Node.js",
+      "TypeScript",
+      "React",
+      "Python",
+      "MongoDB",
+      "AWS"
+    ],
+    "education": [
+      {
+        "institution": "IIT Kharagpur",
+        "degree": "B.Tech & M.Tech",
+        "gradYear": "2015"
+      }
+    ],
+    "pastCompanies": [
+      "Edelweiss"
+    ],
+    "interests": [
+      "WealthTech",
+      "Quantitative Portfolios",
+      "Clean UX"
+    ],
+    "recentHook": "Crossed 10M+ users on smallcase and expanded mutual fund + fixed-income baskets.",
+    "linkedinUrl": "https://www.linkedin.com/in/vasanthkamath/",
+    "emailPatterns": [
+      {
+        "email": "vasanth@smallcase.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "vasanth.kamath@smallcase.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "slice-rajan",
+    "name": "Rajan Bajaj",
+    "role": "Founder & CEO",
+    "company": "slice",
+    "companyWebsite": "https://www.sliceit.com",
+    "domain": "sliceit.com",
+    "city": "Bengaluru",
+    "sector": [
+      "Fintech",
+      "Consumer Tech"
+    ],
+    "stage": "Growth",
+    "isHiring": true,
+    "oneLiner": "Modern consumer banking, UPI, and credit products built for young Indians.",
+    "techStack": [
+      "Go",
+      "Java",
+      "React Native",
+      "Python",
+      "Kafka",
+      "PostgreSQL"
+    ],
+    "education": [
+      {
+        "institution": "IIT Kharagpur",
+        "degree": "B.Tech",
+        "gradYear": "2014"
+      }
+    ],
+    "pastCompanies": [
+      "Flipkart",
+      "Mesh"
+    ],
+    "interests": [
+      "Consumer Banking",
+      "UPI Infrastructure",
+      "Mobile Design"
+    ],
+    "recentHook": "Completed merger with North East Small Finance Bank to launch full-stack digital banking.",
+    "linkedinUrl": "https://www.linkedin.com/in/rajanbajaj/",
+    "emailPatterns": [
+      {
+        "email": "rajan@sliceit.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "rajan.bajaj@sliceit.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "ather-tarun",
+    "name": "Tarun Mehta",
+    "role": "Co-Founder & CEO",
+    "company": "Ather Energy",
+    "companyWebsite": "https://www.atherenergy.com",
+    "domain": "atherenergy.com",
+    "city": "Bengaluru",
+    "sector": [
+      "DeepTech",
+      "Consumer Tech"
+    ],
+    "stage": "Growth",
+    "isHiring": true,
+    "oneLiner": "Smart electric two-wheelers with connected Android-based dashboards and fast-charging grid.",
+    "techStack": [
+      "C++",
+      "Embedded Linux",
+      "Python",
+      "React",
+      "AWS",
+      "IoT"
+    ],
+    "education": [
+      {
+        "institution": "IIT Madras",
+        "degree": "B.Tech Engineering Design",
+        "gradYear": "2012"
+      }
+    ],
+    "pastCompanies": [
+      "Ashok Leyland"
+    ],
+    "interests": [
+      "EV Hardware",
+      "Embedded Systems",
+      "Clean Energy"
+    ],
+    "recentHook": "Launched the Ather Rizta family scooter and AtherStack 6 OTA software platform.",
+    "linkedinUrl": "https://www.linkedin.com/in/tarunmehta/",
+    "emailPatterns": [
+      {
+        "email": "tarun@atherenergy.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "tarun.mehta@atherenergy.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "pixxel-awais",
+    "name": "Awais Ahmed",
+    "role": "Co-Founder & CEO",
+    "company": "Pixxel",
+    "companyWebsite": "https://www.pixxel.tech",
+    "domain": "pixxel.tech",
+    "city": "Bengaluru",
+    "sector": [
+      "DeepTech",
+      "AI/GenAI"
+    ],
+    "stage": "Series B",
+    "isHiring": true,
+    "oneLiner": "Hyperspectral earth-imaging satellite constellation and geospatial analytics platform.",
+    "techStack": [
+      "Python",
+      "PyTorch",
+      "C++",
+      "GDAL",
+      "Next.js",
+      "AWS"
+    ],
+    "education": [
+      {
+        "institution": "BITS Pilani",
+        "degree": "M.Sc. Mathematics",
+        "gradYear": "2019"
+      }
+    ],
+    "pastCompanies": [
+      "Hyperloop India"
+    ],
+    "interests": [
+      "SpaceTech",
+      "Hyperspectral Imaging",
+      "Climate Analytics"
+    ],
+    "recentHook": "Opened Aurora earth-observation analytics studio for agriculture and climate monitoring.",
+    "linkedinUrl": "https://www.linkedin.com/in/awaisahmedna/",
+    "emailPatterns": [
+      {
+        "email": "awais@pixxel.tech",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "awais.ahmed@pixxel.tech",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "signdesk-krupesh",
+    "name": "Krupesh Bhat",
+    "role": "Founder & CEO",
+    "company": "SignDesk",
+    "companyWebsite": "https://signdesk.com",
+    "domain": "signdesk.com",
+    "city": "Bengaluru",
+    "sector": [
+      "SaaS",
+      "Fintech"
+    ],
+    "stage": "Series A",
+    "isHiring": true,
+    "oneLiner": "AI-driven document automation, Aadhaar eSign, and eNACH onboarding suite for Indian enterprises.",
+    "techStack": [
+      "Java",
+      "Python",
+      "React",
+      "Node.js",
+      "PostgreSQL"
+    ],
+    "education": [
+      {
+        "institution": "Visvesvaraya Technological University",
+        "degree": "B.E. Computer Science",
+        "gradYear": "2006"
+      }
+    ],
+    "pastCompanies": [
+      "LegalDesk"
+    ],
+    "interests": [
+      "RegTech",
+      "Workflow Automation",
+      "India Stack"
+    ],
+    "recentHook": "Scaled India Stack eSign & video KYC APIs for major private banks and NBFCs.",
+    "linkedinUrl": "https://www.linkedin.com/in/krupeshbhat/",
+    "emailPatterns": [
+      {
+        "email": "krupesh@signdesk.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "krupesh.bhat@signdesk.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "setu-sahil",
+    "name": "Sahil Kini",
+    "role": "Co-Founder & CEO",
+    "company": "Setu (Pine Labs)",
+    "companyWebsite": "https://setu.co",
+    "domain": "setu.co",
+    "city": "Bengaluru",
+    "sector": [
+      "Fintech",
+      "Developer Tools"
+    ],
+    "stage": "Growth",
+    "isHiring": true,
+    "oneLiner": "API infrastructure for Account Aggregator, ONDC, BBPS, and embedded fintech in India.",
+    "techStack": [
+      "Go",
+      "Python",
+      "TypeScript",
+      "Next.js",
+      "PostgreSQL",
+      "Kubernetes"
+    ],
+    "education": [
+      {
+        "institution": "IIT Madras",
+        "degree": "B.Tech & M.Tech",
+        "gradYear": "2010"
+      }
+    ],
+    "pastCompanies": [
+      "iSPIRT",
+      "Aspada"
+    ],
+    "interests": [
+      "Digital Public Infrastructure",
+      "Open APIs",
+      "Account Aggregator"
+    ],
+    "recentHook": "Built Sesame, an open-source domain LLM and sandbox for Indian BFSI developers.",
+    "linkedinUrl": "https://www.linkedin.com/in/sahilkini/",
+    "emailPatterns": [
+      {
+        "email": "sahil@setu.co",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "sahil.kini@setu.co",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "khatabook-ravish",
+    "name": "Ravish Naresh",
+    "role": "Co-Founder & CEO",
+    "company": "Khatabook",
+    "companyWebsite": "https://khatabook.com",
+    "domain": "khatabook.com",
+    "city": "Bengaluru",
+    "sector": [
+      "Fintech",
+      "SaaS",
+      "Consumer Tech"
+    ],
+    "stage": "Series B",
+    "isHiring": true,
+    "oneLiner": "Digital ledger, invoicing, and merchant credit platform serving crores of Indian MSMEs.",
+    "techStack": [
+      "Go",
+      "Python",
+      "React Native",
+      "React",
+      "PostgreSQL",
+      "AWS"
+    ],
+    "education": [
+      {
+        "institution": "IIT Bombay",
+        "degree": "B.Tech",
+        "gradYear": "2012"
+      }
+    ],
+    "pastCompanies": [
+      "Housing.com"
+    ],
+    "interests": [
+      "Bharat MSMEs",
+      "Vernacular UX",
+      "Fintech"
+    ],
+    "recentHook": "Launched vernacular AI voice bookkeeping features for small shopkeepers across Tier-2/3 cities.",
+    "linkedinUrl": "https://www.linkedin.com/in/ravishnaresh/",
+    "emailPatterns": [
+      {
+        "email": "ravish@khatabook.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "ravish.naresh@khatabook.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "YC OSS API + Company About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "meesho-sanjeev",
+    "name": "Sanjeev Barnwal",
+    "role": "Co-Founder & CTO",
+    "company": "Meesho",
+    "companyWebsite": "https://www.meesho.com",
+    "domain": "meesho.com",
+    "city": "Bengaluru",
+    "sector": [
+      "Consumer Tech",
+      "AI/GenAI"
+    ],
+    "stage": "Growth",
+    "isHiring": true,
+    "oneLiner": "India's zero-commission value e-commerce marketplace serving 150M+ annual transacting users.",
+    "techStack": [
+      "Java",
+      "Go",
+      "Python",
+      "PyTorch",
+      "React Native",
+      "Kafka"
+    ],
+    "education": [
+      {
+        "institution": "IIT Delhi",
+        "degree": "B.Tech Electrical Engineering",
+        "gradYear": "2011"
+      }
+    ],
+    "pastCompanies": [
+      "Sony",
+      "SAP"
+    ],
+    "interests": [
+      "Recommendation Systems",
+      "High-Scale Distributed Systems",
+      "E-Commerce"
+    ],
+    "recentHook": "Published engineering deep-dives on Meesho's GenAI multilingual product catalog & search.",
+    "linkedinUrl": "https://www.linkedin.com/in/sanjeevbarnwal/",
+    "emailPatterns": [
+      {
+        "email": "sanjeev@meesho.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "sanjeev.barnwal@meesho.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "YC OSS API + Company About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "supertokens-advait",
+    "name": "Advait Ruia",
+    "role": "Co-Founder",
+    "company": "SuperTokens",
+    "companyWebsite": "https://supertokens.com",
+    "domain": "supertokens.com",
+    "city": "Mumbai",
+    "sector": [
+      "Developer Tools",
+      "SaaS"
+    ],
+    "stage": "Seed",
+    "isHiring": true,
+    "oneLiner": "Open-source alternative to Auth0/Cognito for customizable user authentication and session management.",
+    "techStack": [
+      "TypeScript",
+      "Node.js",
+      "Java",
+      "Python",
+      "React",
+      "PostgreSQL"
+    ],
+    "education": [
+      {
+        "institution": "Imperial College London",
+        "degree": "M.Eng Computing",
+        "gradYear": "2018"
+      }
+    ],
+    "pastCompanies": [
+      "Credit Suisse"
+    ],
+    "interests": [
+      "Open Source",
+      "Authentication Security",
+      "Developer SDKs"
+    ],
+    "recentHook": "Reached 13k+ GitHub stars with self-hostable multi-tenant auth and passkey support.",
+    "linkedinUrl": "https://www.linkedin.com/in/advait-ruia/",
+    "emailPatterns": [
+      {
+        "email": "advait@supertokens.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "advait.ruia@supertokens.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "tooljet-navaneeth",
+    "name": "Navaneeth PK",
+    "role": "Founder & CEO",
+    "company": "ToolJet",
+    "companyWebsite": "https://www.tooljet.com",
+    "domain": "tooljet.com",
+    "city": "Bengaluru",
+    "sector": [
+      "Developer Tools",
+      "SaaS",
+      "AI/GenAI"
+    ],
+    "stage": "Seed",
+    "isHiring": true,
+    "oneLiner": "Open-source low-code framework to build and deploy internal business applications rapidly.",
+    "techStack": [
+      "TypeScript",
+      "React",
+      "NestJS",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "education": [
+      {
+        "institution": "NIT Calicut",
+        "degree": "B.Tech",
+        "gradYear": "2015"
+      }
+    ],
+    "pastCompanies": [
+      "Mobizio",
+      "Hasura"
+    ],
+    "interests": [
+      "Open Source",
+      "Low-Code",
+      "TypeScript Ecosystems"
+    ],
+    "recentHook": "Surpassed 33k+ GitHub stars and shipped AI-generated internal app workflows.",
+    "linkedinUrl": "https://www.linkedin.com/in/navaneethpk/",
+    "emailPatterns": [
+      {
+        "email": "navaneeth@tooljet.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "navaneeth.pk@tooljet.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "signoz-pranay",
+    "name": "Pranay Prateek",
+    "role": "Co-Founder & CEO",
+    "company": "SigNoz",
+    "companyWebsite": "https://signoz.io",
+    "domain": "signoz.io",
+    "city": "Bengaluru",
+    "sector": [
+      "Developer Tools",
+      "SaaS"
+    ],
+    "stage": "Seed",
+    "isHiring": true,
+    "oneLiner": "Open-source OpenTelemetry-native APM and observability platform (alternative to Datadog).",
+    "techStack": [
+      "Go",
+      "TypeScript",
+      "React",
+      "ClickHouse",
+      "OpenTelemetry",
+      "Kubernetes"
+    ],
+    "education": [
+      {
+        "institution": "IIT Kharagpur",
+        "degree": "B.Tech",
+        "gradYear": "2014"
+      }
+    ],
+    "pastCompanies": [
+      "Microsoft",
+      "UpGrad"
+    ],
+    "interests": [
+      "Observability",
+      "OpenTelemetry",
+      "ClickHouse",
+      "Open Source"
+    ],
+    "recentHook": "Crossed 20k+ GitHub stars and launched SigNoz Cloud for high-throughput logs & traces.",
+    "linkedinUrl": "https://www.linkedin.com/in/pranay01/",
+    "emailPatterns": [
+      {
+        "email": "pranay@signoz.io",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "pranay.prateek@signoz.io",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "hoppscotch-liyas",
+    "name": "Liyas Thomas",
+    "role": "Founder & CEO",
+    "company": "Hoppscotch",
+    "companyWebsite": "https://hoppscotch.io",
+    "domain": "hoppscotch.io",
+    "city": "Kochi",
+    "sector": [
+      "Developer Tools",
+      "SaaS"
+    ],
+    "stage": "Seed",
+    "isHiring": true,
+    "oneLiner": "Open-source, lightweight, web-first API development ecosystem built in Kerala for global devs.",
+    "techStack": [
+      "TypeScript",
+      "Vue.js",
+      "Nuxt",
+      "NestJS",
+      "PostgreSQL",
+      "Rust"
+    ],
+    "education": [
+      {
+        "institution": "APJ Abdul Kalam Technological University",
+        "degree": "B.Tech Computer Science",
+        "gradYear": "2019"
+      }
+    ],
+    "pastCompanies": [
+      "Open Source Maintainer"
+    ],
+    "interests": [
+      "Open Source",
+      "Web Performance",
+      "API Tooling"
+    ],
+    "recentHook": "Grew to 67k+ GitHub stars and released Hoppscotch Desktop & Self-Hosted Enterprise.",
+    "linkedinUrl": "https://www.linkedin.com/in/liyasthomas/",
+    "emailPatterns": [
+      {
+        "email": "liyas@hoppscotch.io",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "liyas.thomas@hoppscotch.io",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "devrev-dhiraj",
+    "name": "Dhiraj Pandey",
+    "role": "Co-Founder & CEO",
+    "company": "DevRev",
+    "companyWebsite": "https://devrev.ai",
+    "domain": "devrev.ai",
+    "city": "Bengaluru",
+    "sector": [
+      "AI/GenAI",
+      "SaaS",
+      "Developer Tools"
+    ],
+    "stage": "Series A",
+    "isHiring": true,
+    "oneLiner": "AI-native CRM and support platform connecting customer conversations directly to engineering.",
+    "techStack": [
+      "Go",
+      "Rust",
+      "TypeScript",
+      "React",
+      "Python",
+      "Kubernetes"
+    ],
+    "education": [
+      {
+        "institution": "IIT Kanpur",
+        "degree": "B.Tech Computer Science",
+        "gradYear": "1997"
+      },
+      {
+        "institution": "UT Austin",
+        "degree": "M.S. Computer Science",
+        "gradYear": "1999"
+      }
+    ],
+    "pastCompanies": [
+      "Nutanix (Co-Founder & CEO)",
+      "Aster Data"
+    ],
+    "interests": [
+      "Enterprise SaaS",
+      "AI Knowledge Graphs",
+      "Product Engineering"
+    ],
+    "recentHook": "Launched Turing AI agent platform for automated ticket resolution and sprint triage.",
+    "linkedinUrl": "https://www.linkedin.com/in/dhirajpandey/",
+    "emailPatterns": [
+      {
+        "email": "dhiraj@devrev.ai",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "dhiraj.pandey@devrev.ai",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "keploy-neha",
+    "name": "Neha Gupta",
+    "role": "Co-Founder & CEO",
+    "company": "Keploy",
+    "companyWebsite": "https://keploy.io",
+    "domain": "keploy.io",
+    "city": "Bengaluru",
+    "sector": [
+      "Developer Tools",
+      "AI/GenAI"
+    ],
+    "stage": "Seed",
+    "isHiring": true,
+    "oneLiner": "Open-source eBPF-based API testing tool that converts real user traffic into unit/integration tests.",
+    "techStack": [
+      "Go",
+      "eBPF",
+      "TypeScript",
+      "React",
+      "Docker",
+      "Python"
+    ],
+    "education": [
+      {
+        "institution": "IGDTUW Delhi",
+        "degree": "B.Tech Computer Science",
+        "gradYear": "2018"
+      }
+    ],
+    "pastCompanies": [
+      "Nutanix",
+      "OneDirect"
+    ],
+    "interests": [
+      "eBPF",
+      "Automated Testing",
+      "Open Source",
+      "AI Code Gen"
+    ],
+    "recentHook": "Shipped Keploy v2 using eBPF to record and replay DB/API calls with zero code changes.",
+    "linkedinUrl": "https://www.linkedin.com/in/nehagup/",
+    "emailPatterns": [
+      {
+        "email": "neha@keploy.io",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "neha.gupta@keploy.io",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "hyperswitch-vimal",
+    "name": "Vimal Kumar",
+    "role": "Founder & CEO",
+    "company": "Juspay (Hyperswitch)",
+    "companyWebsite": "https://hyperswitch.io",
+    "domain": "juspay.in",
+    "city": "Bengaluru",
+    "sector": [
+      "Fintech",
+      "Developer Tools"
+    ],
+    "stage": "Series B",
+    "isHiring": true,
+    "oneLiner": "Open-source Rust-based payments switch powering high-reliability UPI and global card routing.",
+    "techStack": [
+      "Rust",
+      "Haskell",
+      "PureScript",
+      "React",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "education": [
+      {
+        "institution": "College of Engineering Guindy",
+        "degree": "B.E. Computer Science",
+        "gradYear": "2004"
+      }
+    ],
+    "pastCompanies": [
+      "Amazon"
+    ],
+    "interests": [
+      "Functional Programming",
+      "Rust",
+      "Open Source Fintech"
+    ],
+    "recentHook": "Open-sourced Hyperswitch in Rust, surpassing 12k+ GitHub stars for modular payment routing.",
+    "linkedinUrl": "https://www.linkedin.com/in/vimalkumar/",
+    "emailPatterns": [
+      {
+        "email": "vimal@juspay.in",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "vimal.kumar@juspay.in",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "fynd-farooq",
+    "name": "Farooq Adam",
+    "role": "Co-Founder",
+    "company": "Fynd",
+    "companyWebsite": "https://www.fynd.com",
+    "domain": "fynd.com",
+    "city": "Mumbai",
+    "sector": [
+      "Consumer Tech",
+      "SaaS",
+      "AI/GenAI"
+    ],
+    "stage": "Growth",
+    "isHiring": true,
+    "oneLiner": "Omnichannel retail platform and AI visual search/commerce stack for Indian retail brands.",
+    "techStack": [
+      "Python",
+      "Node.js",
+      "Vue.js",
+      "FastAPI",
+      "Kubernetes",
+      "MongoDB"
+    ],
+    "education": [
+      {
+        "institution": "IIT Bombay",
+        "degree": "B.Tech",
+        "gradYear": "2009"
+      }
+    ],
+    "pastCompanies": [
+      "Shopsense"
+    ],
+    "interests": [
+      "Retail Tech",
+      "Computer Vision",
+      "ONDC"
+    ],
+    "recentHook": "Launched PixelBin and Copilot.live AI agent builder for commerce brands.",
+    "linkedinUrl": "https://www.linkedin.com/in/farooqadam/",
+    "emailPatterns": [
+      {
+        "email": "farooq@fynd.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "farooq.adam@fynd.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "plum-abhishek",
+    "name": "Abhishek Poddar",
+    "role": "Co-Founder & CEO",
+    "company": "Plum",
+    "companyWebsite": "https://www.plumhq.com",
+    "domain": "plumhq.com",
+    "city": "Bengaluru",
+    "sector": [
+      "SaaS",
+      "Fintech"
+    ],
+    "stage": "Series A",
+    "isHiring": true,
+    "oneLiner": "Modern employee health insurance and benefits platform designed for Indian startups and SMEs.",
+    "techStack": [
+      "TypeScript",
+      "React",
+      "Node.js",
+      "Python",
+      "PostgreSQL",
+      "AWS"
+    ],
+    "education": [
+      {
+        "institution": "IIT Delhi",
+        "degree": "B.Tech",
+        "gradYear": "2010"
+      },
+      {
+        "institution": "Stanford GSB",
+        "degree": "MBA",
+        "gradYear": "2016"
+      }
+    ],
+    "pastCompanies": [
+      "Google",
+      "McKinsey"
+    ],
+    "interests": [
+      "InsurTech",
+      "Healthcare UX",
+      "B2B SaaS"
+    ],
+    "recentHook": "Rolled out Plum Telehealth & AI claims-assistance for 4,000+ Indian companies.",
+    "linkedinUrl": "https://www.linkedin.com/in/abhishekpoddar/",
+    "emailPatterns": [
+      {
+        "email": "abhishek@plumhq.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "abhishek.poddar@plumhq.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "zomato-deepinder",
+    "name": "Gunjan Patidar",
+    "role": "Co-Founder & Former CTO / Advisor",
+    "company": "Zomato",
+    "companyWebsite": "https://www.zomato.com",
+    "domain": "zomato.com",
+    "city": "Gurugram",
+    "sector": [
+      "Consumer Tech",
+      "AI/GenAI"
+    ],
+    "stage": "Growth",
+    "isHiring": true,
+    "oneLiner": "Food delivery, dining-out, and Blinkit quick-commerce ecosystem across 800+ Indian cities.",
+    "techStack": [
+      "Go",
+      "Python",
+      "React Native",
+      "Kotlin",
+      "Kafka",
+      "AWS"
+    ],
+    "education": [
+      {
+        "institution": "IIT Delhi",
+        "degree": "B.Tech",
+        "gradYear": "2008"
+      }
+    ],
+    "pastCompanies": [
+      "Zomato Founding Team"
+    ],
+    "interests": [
+      "Real-time Dispatch",
+      "Consumer Scale",
+      "ML Routing"
+    ],
+    "recentHook": "Expanded Zomato AI foodie assistant and Blinkit 10-minute electronics/grocery delivery.",
+    "linkedinUrl": "https://www.linkedin.com/company/zomato/",
+    "emailPatterns": [
+      {
+        "email": "gunjan@zomato.com",
+        "pattern": "first@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "darwinbox-chaitanya",
+    "name": "Chaitanya Peddi",
+    "role": "Co-Founder & Product Head",
+    "company": "Darwinbox",
+    "companyWebsite": "https://darwinbox.com",
+    "domain": "darwinbox.com",
+    "city": "Hyderabad",
+    "sector": [
+      "SaaS",
+      "AI/GenAI"
+    ],
+    "stage": "Growth",
+    "isHiring": true,
+    "oneLiner": "Enterprise HCM and HR tech platform built in Hyderabad for global enterprises across 110+ countries.",
+    "techStack": [
+      "TypeScript",
+      "Node.js",
+      "Angular",
+      "React",
+      "Python",
+      "AWS"
+    ],
+    "education": [
+      {
+        "institution": "IIIT Hyderabad",
+        "degree": "B.Tech",
+        "gradYear": "2008"
+      },
+      {
+        "institution": "XLRI Jamshedpur",
+        "degree": "MBA",
+        "gradYear": "2012"
+      }
+    ],
+    "pastCompanies": [
+      "EY",
+      "Ernst & Young"
+    ],
+    "interests": [
+      "Enterprise SaaS",
+      "HR AI",
+      "Workflow Engines"
+    ],
+    "recentHook": "Introduced Darwinbox Sense AI copilot for workforce analytics and automated HR workflows.",
+    "linkedinUrl": "https://www.linkedin.com/in/chaitanya-peddi/",
+    "emailPatterns": [
+      {
+        "email": "chaitanya@darwinbox.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "chaitanya.peddi@darwinbox.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "keka-vijay",
+    "name": "Vijay Yalamanchili",
+    "role": "Founder & CEO",
+    "company": "Keka HR",
+    "companyWebsite": "https://www.keka.com",
+    "domain": "keka.com",
+    "city": "Hyderabad",
+    "sector": [
+      "SaaS"
+    ],
+    "stage": "Series A",
+    "isHiring": true,
+    "oneLiner": "People-first payroll, attendance, and performance SaaS built in Hyderabad for 10,000+ businesses.",
+    "techStack": [
+      "C#",
+      ".NET",
+      "TypeScript",
+      "Angular",
+      "React",
+      "Azure"
+    ],
+    "education": [
+      {
+        "institution": "JNTU Hyderabad",
+        "degree": "B.Tech",
+        "gradYear": "2003"
+      }
+    ],
+    "pastCompanies": [
+      "Microsoft",
+      "Technovert"
+    ],
+    "interests": [
+      "Employee Experience",
+      "B2B SaaS",
+      "Payroll Tech"
+    ],
+    "recentHook": "Scaled from bootstrapped in Hyderabad to 10k+ Indian and global SME customers.",
+    "linkedinUrl": "https://www.linkedin.com/in/vijayyalamanchili/",
+    "emailPatterns": [
+      {
+        "email": "vijay@keka.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "vijay.yalamanchili@keka.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "agnikul-srinath",
+    "name": "Srinath Ravichandran",
+    "role": "Co-Founder & CEO",
+    "company": "Agnikul Cosmos",
+    "companyWebsite": "https://agnikul.in",
+    "domain": "agnikul.in",
+    "city": "Chennai",
+    "sector": [
+      "DeepTech"
+    ],
+    "stage": "Series B",
+    "isHiring": true,
+    "oneLiner": "Private orbital-class launch vehicle startup building 3D-printed semi-cryogenic rocket engines.",
+    "techStack": [
+      "C++",
+      "Python",
+      "MATLAB",
+      "Embedded Systems",
+      "CAD"
+    ],
+    "education": [
+      {
+        "institution": "College of Engineering Guindy",
+        "degree": "B.E. Electrical",
+        "gradYear": "2006"
+      },
+      {
+        "institution": "IIT Madras",
+        "degree": "PhD Aerospace (Pursued)",
+        "gradYear": "2017"
+      }
+    ],
+    "pastCompanies": [
+      "Wall Street Quant"
+    ],
+    "interests": [
+      "SpaceTech",
+      "3D Printed Propulsion",
+      "Flight Software"
+    ],
+    "recentHook": "Successfully launched Agnibaan SOrTeD with the world's first single-piece 3D-printed engine.",
+    "linkedinUrl": "https://www.linkedin.com/in/srinath-ravichandran/",
+    "emailPatterns": [
+      {
+        "email": "srinath@agnikul.in",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "srinath.r@agnikul.in",
+        "pattern": "first.last@domain",
+        "confidence": "Low"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "zoho-sridhar",
+    "name": "Shailesh Davey",
+    "role": "Co-Founder & VP Engineering",
+    "company": "Zoho",
+    "companyWebsite": "https://www.zoho.com",
+    "domain": "zoho.com",
+    "city": "Chennai",
+    "sector": [
+      "SaaS",
+      "AI/GenAI"
+    ],
+    "stage": "Bootstrapped",
+    "isHiring": true,
+    "oneLiner": "Bootstrapped global SaaS suite of 55+ business apps engineered out of Chennai and Tenkasi.",
+    "techStack": [
+      "Java",
+      "C++",
+      "Python",
+      "JavaScript",
+      "PostgreSQL"
+    ],
+    "education": [
+      {
+        "institution": "IIT Madras",
+        "degree": "B.Tech",
+        "gradYear": "1991"
+      }
+    ],
+    "pastCompanies": [
+      "AdventNet"
+    ],
+    "interests": [
+      "Bootstrapped SaaS",
+      "Rural Tech Talent",
+      "Zia AI"
+    ],
+    "recentHook": "Expanded Zia AI agents across Zoho CRM, Desk, and Books with proprietary small models.",
+    "linkedinUrl": "https://www.linkedin.com/company/zoho/",
+    "emailPatterns": [
+      {
+        "email": "shailesh@zoho.com",
+        "pattern": "first@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "chargebee-krish",
+    "name": "Krish Subramanian",
+    "role": "Co-Founder & CEO",
+    "company": "Chargebee",
+    "companyWebsite": "https://www.chargebee.com",
+    "domain": "chargebee.com",
+    "city": "Chennai",
+    "sector": [
+      "SaaS",
+      "Fintech"
+    ],
+    "stage": "Growth",
+    "isHiring": true,
+    "oneLiner": "Subscription billing and revenue recognition platform powering global SaaS companies.",
+    "techStack": [
+      "Java",
+      "Go",
+      "TypeScript",
+      "React",
+      "AWS",
+      "MySQL"
+    ],
+    "education": [
+      {
+        "institution": "Anna University",
+        "degree": "B.E.",
+        "gradYear": "2001"
+      }
+    ],
+    "pastCompanies": [
+      "Zoho",
+      "TCS"
+    ],
+    "interests": [
+      "SaaS Billing",
+      "Revenue Ops",
+      "Chennai SaaS Ecosystem"
+    ],
+    "recentHook": "Launched AI-powered churn retention & usage-based metering for AI SaaS startups.",
+    "linkedinUrl": "https://www.linkedin.com/in/krishsub/",
+    "emailPatterns": [
+      {
+        "email": "krish@chargebee.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "krish.subramanian@chargebee.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  },
+  {
+    "id": "grayorange-samay",
+    "name": "Samay Kohli",
+    "role": "Co-Founder & CEO",
+    "company": "GreyOrange",
+    "companyWebsite": "https://www.greyorange.com",
+    "domain": "greyorange.com",
+    "city": "Gurugram",
+    "sector": [
+      "DeepTech",
+      "AI/GenAI"
+    ],
+    "stage": "Growth",
+    "isHiring": true,
+    "oneLiner": "AI-driven warehouse robotics and fulfillment orchestration OS deployed in global logistics hubs.",
+    "techStack": [
+      "Python",
+      "C++",
+      "ROS",
+      "Go",
+      "React",
+      "Kubernetes"
+    ],
+    "education": [
+      {
+        "institution": "BITS Pilani",
+        "degree": "B.E. Mechanical Engineering",
+        "gradYear": "2009"
+      }
+    ],
+    "pastCompanies": [
+      "AcYut Humanoid Robotics"
+    ],
+    "interests": [
+      "Warehouse Robotics",
+      "Multi-Agent Orchestration",
+      "Computer Vision"
+    ],
+    "recentHook": "Scaled GreyMatter fulfillment AI orchestrating heterogeneous robot fleets.",
+    "linkedinUrl": "https://www.linkedin.com/in/samaykohli/",
+    "emailPatterns": [
+      {
+        "email": "samay@greyorange.com",
+        "pattern": "first@domain",
+        "confidence": "High"
+      },
+      {
+        "email": "samay.kohli@greyorange.com",
+        "pattern": "first.last@domain",
+        "confidence": "Medium"
+      }
+    ],
+    "source": "Company Official About Page",
+    "verifiedAt": "2026-12-05"
+  }
+]

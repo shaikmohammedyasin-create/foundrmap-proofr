@@ -1,0 +1,615 @@
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import {
+  ArrowRight,
+  Check,
+  Eye,
+  Filter,
+  Loader2,
+  Mail,
+  Search,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import { FounderDrawer } from "@/components/FounderDrawer";
+import { useToast } from "@/components/ToastProvider";
+import type { MxVerificationResult } from "@/lib/email-patterns";
+import {
+  SAMPLE_STUDENT_PROFILE,
+  loadSelectedFounderIds,
+  loadUserBackground,
+  saveSelectedFounderIds,
+  saveUserBackground,
+} from "@/lib/storage";
+import type { MatchedFounder, UserBackground } from "@/types";
+
+export function FounderTable() {
+  const router = useRouter();
+  const { toast } = useToast();
+  const [userBg, setUserBg] = useState<UserBackground | null>(null);
+  const [matches, setMatches] = useState<MatchedFounder[]>([]);
+  const [facets, setFacets] = useState<{
+    cities: string[];
+    sectors: string[];
+    stages: string[];
+  }>({ cities: [], sectors: [], stages: [] });
+
+  const [search, setSearch] = useState("");
+  const [city, setCity] = useState("All");
+  const [sector, setSector] = useState("All");
+  const [stage, setStage] = useState("All");
+  const [hiringOnly, setHiringOnly] = useState(false);
+  const [sortBy, setSortBy] = useState<"score" | "stage">("score");
+
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [activeMatch, setActiveMatch] = useState<MatchedFounder | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [mxCache, setMxCache] = useState<Record<string, MxVerificationResult>>(
+    {}
+  );
+  const [batchVerifying, setBatchVerifying] = useState(false);
+
+  useEffect(() => {
+    let saved = loadUserBackground();
+    if (!saved) {
+      saved = SAMPLE_STUDENT_PROFILE;
+      saveUserBackground(saved);
+    }
+    setUserBg(saved);
+    setSelectedIds(loadSelectedFounderIds());
+  }, []);
+
+  useEffect(() => {
+    if (!userBg) return;
+    let cancelled = false;
+    setLoading(true);
+
+    fetch("/api/match", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        userBackground: userBg,
+        filters: { search, city, sector, stage, hiringOnly, sortBy },
+      }),
+    })
+      .then((r) => r.json())
+      .then((data) => {
+        if (cancelled) return;
+        setMatches(data.matches || []);
+        if (data.facets) setFacets(data.facets);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [userBg, search, city, sector, stage, hiringOnly, sortBy]);
+
+  const toggleSelect = (id: string) => {
+    setSelectedIds((prev) => {
+      const next = prev.includes(id)
+        ? prev.filter((x) => x !== id)
+        : [...prev, id];
+      saveSelectedFounderIds(next);
+      return next;
+    });
+  };
+
+  const handleDraftSingle = (m: MatchedFounder) => {
+    const next = selectedIds.includes(m.founder.id)
+      ? selectedIds
+      : [...selectedIds, m.founder.id];
+    saveSelectedFounderIds(next);
+    setSelectedIds(next);
+    router.push(`/drafts?focus=${encodeURIComponent(m.founder.id)}`);
+  };
+
+  const handleGenerateBulk = () => {
+    saveSelectedFounderIds(selectedIds);
+    router.push("/drafts");
+  };
+
+  const allVisibleSelected = useMemo(
+    () =>
+      matches.length > 0 &&
+      matches.every((m) => selectedIds.includes(m.founder.id)),
+    [matches, selectedIds]
+  );
+
+  const handleBatchVerifyTop5 = async () => {
+    const top5 = matches.slice(0, 5);
+    if (top5.length === 0) return;
+    setBatchVerifying(true);
+    try {
+      const results = await Promise.all(
+        top5.map(async (m) => {
+          if (mxCache[m.founder.id]) return [m.founder.id, mxCache[m.founder.id]] as const;
+          const res = await fetch("/api/verify-email", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              domain: m.founder.domain,
+              founderName: m.founder.name,
+            }),
+          });
+          const data = (await res.json()) as MxVerificationResult;
+          return [m.founder.id, data] as const;
+        })
+      );
+      setMxCache((prev) => {
+        const next = { ...prev };
+        for (const [id, r] of results) {
+          if (r && typeof r.mxValid === "boolean") next[id] = r;
+        }
+        return next;
+      });
+      toast(`Verified DNS MX for top ${top5.length} founders`);
+    } catch {
+      toast("Batch MX check encountered an error", "error");
+    } finally {
+      setBatchVerifying(false);
+    }
+  };
+
+  const toggleSelectAllVisible = () => {
+    if (allVisibleSelected) {
+      const visibleSet = new Set(matches.map((m) => m.founder.id));
+      const next = selectedIds.filter((id) => !visibleSet.has(id));
+      setSelectedIds(next);
+      saveSelectedFounderIds(next);
+    } else {
+      const merged = Array.from(
+        new Set([...selectedIds, ...matches.map((m) => m.founder.id)])
+      );
+      setSelectedIds(merged);
+      saveSelectedFounderIds(merged);
+    }
+  };
+
+  return (
+    <div className="space-y-5 pb-20">
+      {/* Header */}
+      <div className="flex flex-col justify-between gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-end">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+            Step 2 of 4
+          </p>
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
+            Find the right founders
+          </h1>
+          <p className="mt-1 text-sm text-slate-600">
+            Ranked across 40 Indian startups by tech stack overlap, domain
+            alignment, and hiring signal for{" "}
+            <span className="font-medium text-slate-900">
+              {userBg?.name || "your profile"}
+            </span>
+            .
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 text-xs text-slate-500">
+          <Sparkles className="h-3.5 w-3.5 text-blue-600" />
+          <span>Showing {matches.length} founders</span>
+        </div>
+      </div>
+
+      {/* Filters Top Bar */}
+      <div className="flex flex-wrap items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/60 p-3">
+        <div className="relative min-w-[210px] flex-1">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search founder, startup, tech (e.g. FastAPI, Go, Sarvam)..."
+            className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-xs text-slate-900 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+          />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Filter className="hidden h-3.5 w-3.5 text-slate-400 sm:inline" />
+          <select
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
+            aria-label="Filter by city"
+            className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 outline-none focus:border-blue-500"
+          >
+            <option value="All">All Cities</option>
+            {facets.cities.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={sector}
+            onChange={(e) => setSector(e.target.value)}
+            aria-label="Filter by sector"
+            className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 outline-none focus:border-blue-500"
+          >
+            <option value="All">All Sectors</option>
+            {facets.sectors.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={stage}
+            onChange={(e) => setStage(e.target.value)}
+            aria-label="Filter by stage"
+            className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 outline-none focus:border-blue-500"
+          >
+            <option value="All">All Stages</option>
+            {facets.stages.map((st) => (
+              <option key={st} value={st}>
+                {st}
+              </option>
+            ))}
+          </select>
+
+          <button
+            type="button"
+            onClick={() => setHiringOnly((v) => !v)}
+            className={`h-9 rounded-lg border px-3 text-xs font-medium transition-colors ${
+              hiringOnly
+                ? "border-emerald-600 bg-emerald-600 text-white"
+                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+            }`}
+          >
+            Hiring Only
+          </button>
+
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as "score" | "stage")}
+            aria-label="Sort by"
+            className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 outline-none focus:border-blue-500"
+          >
+            <option value="score">Sort: Best Match Score</option>
+            <option value="stage">Sort: Company Stage</option>
+          </select>
+
+          <button
+            type="button"
+            disabled={batchVerifying || loading || matches.length === 0}
+            onClick={handleBatchVerifyTop5}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100 disabled:opacity-50"
+          >
+            {batchVerifying ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <ShieldCheck className="h-3.5 w-3.5" />
+            )}
+            Batch Verify Top 5 MX
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Card List (< md) */}
+      <div className="space-y-3 md:hidden">
+        {loading ? (
+          Array.from({ length: 4 }).map((_, i) => (
+            <div
+              key={i}
+              className="h-28 animate-pulse rounded-xl border border-slate-200 bg-slate-100"
+            />
+          ))
+        ) : matches.length === 0 ? (
+          <div className="rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500">
+            No founders match your current filters.
+          </div>
+        ) : (
+          matches.map((m, idx) => {
+            const isSelected = selectedIds.includes(m.founder.id);
+            return (
+              <div
+                key={m.founder.id}
+                onClick={() => setActiveMatch(m)}
+                className={`rounded-xl border p-4 transition-colors ${
+                  isSelected
+                    ? "border-blue-300 bg-blue-50/40"
+                    : "border-slate-200 bg-white"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-start gap-2.5">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleSelect(m.founder.id);
+                      }}
+                      aria-label={`Select ${m.founder.name}`}
+                      className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
+                        isSelected
+                          ? "border-blue-600 bg-blue-600 text-white"
+                          : "border-slate-300 bg-white"
+                      }`}
+                    >
+                      {isSelected && <Check className="h-3 w-3" />}
+                    </button>
+                    <div>
+                      <div className="text-sm font-semibold text-slate-900">
+                        #{idx + 1} {m.founder.name}
+                      </div>
+                      <div className="text-xs text-slate-500">
+                        {m.founder.role} • {m.founder.company} ({m.founder.city})
+                      </div>
+                    </div>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
+                    {m.score}
+                  </span>
+                </div>
+
+                <div className="mt-2.5 flex flex-wrap gap-1">
+                  {m.matchReasons.map((reason) => (
+                    <span
+                      key={reason}
+                      className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-700"
+                    >
+                      {reason}
+                    </span>
+                  ))}
+                  {mxCache[m.founder.id]?.mxValid && (
+                    <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
+                      MX Valid · {mxCache[m.founder.id].mailProvider}
+                    </span>
+                  )}
+                </div>
+
+                <div
+                  className="mt-3 flex justify-end gap-2"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setActiveMatch(m)}
+                    className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
+                  >
+                    <Eye className="h-3.5 w-3.5" />
+                    Profile
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDraftSingle(m)}
+                    className="inline-flex items-center gap-1 rounded-md bg-blue-600 px-2.5 py-1 text-xs font-medium text-white"
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    Draft
+                  </button>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* Main Ranked Table (md+) */}
+      <div className="hidden overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xs md:block">
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <th className="w-10 px-4 py-3">
+                  <button
+                    type="button"
+                    onClick={toggleSelectAllVisible}
+                    aria-label="Select all visible founders"
+                    className={`flex h-4 w-4 items-center justify-center rounded border ${
+                      allVisibleSelected
+                        ? "border-blue-600 bg-blue-600 text-white"
+                        : "border-slate-300 bg-white"
+                    }`}
+                  >
+                    {allVisibleSelected && <Check className="h-3 w-3" />}
+                  </button>
+                </th>
+                <th className="w-14 px-2 py-3">Rank</th>
+                <th className="px-4 py-3">Founder & Role</th>
+                <th className="px-4 py-3">Startup & City</th>
+                <th className="px-4 py-3">Match</th>
+                <th className="px-4 py-3">Why You Match</th>
+                <th className="px-4 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {loading ? (
+                Array.from({ length: 6 }).map((_, i) => (
+                  <tr key={i} className="animate-pulse">
+                    <td className="px-4 py-4">
+                      <div className="h-4 w-4 rounded bg-slate-200" />
+                    </td>
+                    <td className="px-2 py-4">
+                      <div className="h-3 w-6 rounded bg-slate-200" />
+                    </td>
+                    <td className="px-4 py-4">
+                      <div className="h-4 w-32 rounded bg-slate-200" />
+                      <div className="mt-1.5 h-3 w-24 rounded bg-slate-100" />
+                    </td>
+                    <td className="px-4 py-4">
+                      <div className="h-4 w-28 rounded bg-slate-200" />
+                      <div className="mt-1.5 h-3 w-20 rounded bg-slate-100" />
+                    </td>
+                    <td className="px-4 py-4">
+                      <div className="h-5 w-10 rounded-full bg-slate-200" />
+                    </td>
+                    <td className="px-4 py-4">
+                      <div className="flex gap-1.5">
+                        <div className="h-5 w-20 rounded bg-slate-100" />
+                        <div className="h-5 w-20 rounded bg-slate-100" />
+                      </div>
+                    </td>
+                    <td className="px-4 py-4 text-right">
+                      <div className="ml-auto h-7 w-28 rounded bg-slate-100" />
+                    </td>
+                  </tr>
+                ))
+              ) : matches.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="py-12 text-center text-sm text-slate-500">
+                    No founders match your current filters. Try clearing one of
+                    the filters above.
+                  </td>
+                </tr>
+              ) : (
+                matches.map((m, idx) => {
+                  const isSelected = selectedIds.includes(m.founder.id);
+                  return (
+                    <tr
+                      key={m.founder.id}
+                      onClick={() => setActiveMatch(m)}
+                      className={`cursor-pointer transition-colors hover:bg-slate-50/90 ${
+                        isSelected ? "bg-blue-50/40" : ""
+                      }`}
+                    >
+                      <td
+                        className="px-4 py-3.5"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleSelect(m.founder.id);
+                        }}
+                      >
+                        <button
+                          type="button"
+                          aria-label={`Select ${m.founder.name}`}
+                          className={`flex h-4 w-4 items-center justify-center rounded border ${
+                            isSelected
+                              ? "border-blue-600 bg-blue-600 text-white"
+                              : "border-slate-300 bg-white"
+                          }`}
+                        >
+                          {isSelected && <Check className="h-3 w-3" />}
+                        </button>
+                      </td>
+                      <td className="px-2 py-3.5 font-mono text-xs font-semibold text-slate-400">
+                        #{idx + 1}
+                      </td>
+                      <td className="px-4 py-3.5">
+                        <div className="font-semibold text-slate-900">
+                          {m.founder.name}
+                        </div>
+                        <div className="text-xs text-slate-500">
+                          {m.founder.role}
+                        </div>
+                      </td>
+                      <td className="px-4 py-3.5">
+                        <div className="flex items-center gap-1.5 font-medium text-slate-900">
+                          <span>{m.founder.company}</span>
+                          <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
+                            {m.founder.stage}
+                          </span>
+                        </div>
+                        <div className="text-xs text-slate-500">
+                          {m.founder.city} • {m.founder.sector.slice(0, 2).join(", ")}
+                        </div>
+                        {mxCache[m.founder.id] && (
+                          <div className="mt-1">
+                            {mxCache[m.founder.id].mxValid ? (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
+                                MX Valid · {mxCache[m.founder.id].mailProvider}
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-semibold text-red-700 ring-1 ring-red-200">
+                                No MX
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </td>
+                      <td className="px-4 py-3.5">
+                        <span
+                          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                            m.score >= 75
+                              ? "bg-blue-50 text-blue-700 ring-1 ring-blue-200"
+                              : m.score >= 55
+                                ? "bg-slate-100 text-slate-800"
+                                : "bg-slate-50 text-slate-600"
+                          }`}
+                        >
+                          {m.score}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3.5">
+                        <div className="flex flex-wrap gap-1">
+                          {m.matchReasons.map((reason) => (
+                            <span
+                              key={reason}
+                              className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700"
+                            >
+                              {reason}
+                            </span>
+                          ))}
+                        </div>
+                      </td>
+                      <td
+                        className="px-4 py-3.5 text-right"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <div className="inline-flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => setActiveMatch(m)}
+                            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                          >
+                            <Eye className="h-3.5 w-3.5" />
+                            Profile
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDraftSingle(m)}
+                            className="inline-flex items-center gap-1 rounded-md bg-blue-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-blue-700"
+                          >
+                            <Mail className="h-3.5 w-3.5" />
+                            Draft
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Floating Bottom Action Bar */}
+      {selectedIds.length > 0 && (
+        <div className="fixed bottom-5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-4 rounded-full border border-slate-200 bg-slate-900 px-5 py-2.5 text-white shadow-xl">
+          <span className="text-xs font-medium text-slate-200">
+            <strong className="text-white">{selectedIds.length}</strong>{" "}
+            {selectedIds.length === 1 ? "founder" : "founders"} selected
+          </span>
+          <button
+            type="button"
+            onClick={handleGenerateBulk}
+            className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-blue-500"
+          >
+            Generate Personalized Emails ({selectedIds.length} selected)
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
+
+      {/* Slide-Over Founder Profile Drawer */}
+      <FounderDrawer
+        match={activeMatch}
+        cachedMx={activeMatch ? mxCache[activeMatch.founder.id] : null}
+        onMxVerified={(id, res) =>
+          setMxCache((prev) => ({ ...prev, [id]: res }))
+        }
+        onClose={() => setActiveMatch(null)}
+        onDraftEmail={handleDraftSingle}
+      />
+    </div>
+  );
+}
