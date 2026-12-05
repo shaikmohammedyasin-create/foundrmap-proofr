@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   CheckCircle2,
@@ -63,6 +63,8 @@ const EMPTY_BACKGROUND: UserBackground = {
 
 export function OnboardingFlow() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const isDemoQuery = searchParams.get("demo") === "1";
   const { toast } = useToast();
   const [mounted, setMounted] = useState(false);
   const [bg, setBg] = useState<UserBackground>(EMPTY_BACKGROUND);
@@ -75,12 +77,19 @@ export function OnboardingFlow() {
 
   useEffect(() => {
     setMounted(true);
+    if (isDemoQuery) {
+      setBg(SAMPLE_STUDENT_PROFILE);
+      setPasteText(SAMPLE_STUDENT_PROFILE.rawResumeText);
+      saveUserBackground(SAMPLE_STUDENT_PROFILE);
+      toast("Loaded Sample Student Profile");
+      return;
+    }
     const saved = loadUserBackground();
     if (saved) {
       setBg(saved);
       setPasteText(saved.rawResumeText || "");
     }
-  }, []);
+  }, [isDemoQuery, toast]);
 
   const updateBg = (updater: (prev: UserBackground) => UserBackground) => {
     setBg((prev) => {

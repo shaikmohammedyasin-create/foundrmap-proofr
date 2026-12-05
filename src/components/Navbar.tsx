@@ -20,7 +20,7 @@ import { useToast } from "@/components/ToastProvider";
 import type { AIMode } from "@/types";
 
 const STEPS = [
-  { num: 1, label: "Background", href: "/", matchPaths: ["/", "/onboarding"] },
+  { num: 1, label: "Background", href: "/onboarding", matchPaths: ["/onboarding"] },
   { num: 2, label: "Discover", href: "/discover", matchPaths: ["/discover"] },
   { num: 3, label: "Drafts", href: "/drafts", matchPaths: ["/drafts"] },
   { num: 4, label: "Pipeline", href: "/pipeline", matchPaths: ["/pipeline"] },
