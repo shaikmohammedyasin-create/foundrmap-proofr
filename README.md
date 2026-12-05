@@ -1,5 +1,8 @@
 # FoundrMap — Indian Startup Cold-Outreach Workspace
 
+**Live Production App:** https://foundrmap-proofr.vercel.app  
+**GitHub Repository:** https://github.com/shaikmohammedyasin-create/foundrmap-proofr
+
 FoundrMap is a zero-cost, open-source AI cold-emailing workspace built for students and early-career builders reaching out to startup founders in India.
 
 It models a clean, high-trust 5-screen workflow:
