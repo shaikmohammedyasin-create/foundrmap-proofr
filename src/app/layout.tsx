@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
+import { AppShell } from "@/components/AppShell";
 import { ToastProvider } from "@/components/ToastProvider";
 
 const inter = Inter({
@@ -32,14 +32,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${plusJakartaSans.variable}`}
+      className={`${inter.variable} ${plusJakartaSans.variable} scroll-smooth`}
     >
       <body className="min-h-screen overflow-x-hidden bg-white font-sans text-slate-900 antialiased">
         <ToastProvider>
-          <Navbar />
-          <main className="mx-auto max-w-7xl overflow-x-hidden px-4 py-6 sm:px-6 lg:px-8">
-            {children}
-          </main>
+          <AppShell>{children}</AppShell>
         </ToastProvider>
       </body>
     </html>
