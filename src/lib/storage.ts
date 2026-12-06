@@ -1,10 +1,16 @@
-import type { EmailDraftItem, EmailTemplate, UserBackground } from "@/types";
+import type {
+  EmailDraftItem,
+  EmailTemplate,
+  FounderProfile,
+  UserBackground,
+} from "@/types";
 
 const STORAGE_KEYS = {
   USER_BACKGROUND: "foundrmap_user_background_v1",
   SELECTED_FOUNDER_IDS: "foundrmap_selected_ids_v1",
   DRAFTS_AND_PIPELINE: "foundrmap_drafts_pipeline_v1",
   CUSTOM_TEMPLATES: "foundrmap_custom_templates_v1",
+  CUSTOM_FOUNDERS: "foundrmap_custom_founders_v1",
 } as const;
 
 export const BUILT_IN_TEMPLATES: EmailTemplate[] = [
@@ -187,9 +193,76 @@ export function saveCustomTemplates(templates: EmailTemplate[]): void {
   }
 }
 
+export function loadCustomFounders(): FounderProfile[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS.CUSTOM_FOUNDERS);
+    return raw ? (JSON.parse(raw) as FounderProfile[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveCustomFounders(founders: FounderProfile[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(
+      STORAGE_KEYS.CUSTOM_FOUNDERS,
+      JSON.stringify(founders)
+    );
+  } catch {
+    // ignore
+  }
+}
+
+export interface WorkspaceBackup {
+  version: 1;
+  exportedAt: string;
+  userBackground: UserBackground | null;
+  selectedFounderIds: string[];
+  draftsPipeline: EmailDraftItem[];
+  customTemplates: EmailTemplate[];
+  customFounders: FounderProfile[];
+}
+
+export function exportWorkspaceJson(): string {
+  const payload: WorkspaceBackup = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    userBackground: loadUserBackground(),
+    selectedFounderIds: loadSelectedFounderIds(),
+    draftsPipeline: loadDraftsPipeline(),
+    customTemplates: loadCustomTemplates(),
+    customFounders: loadCustomFounders(),
+  };
+  return JSON.stringify(payload, null, 2);
+}
+
+export function importWorkspaceJson(rawJson: string): WorkspaceBackup {
+  const parsed = JSON.parse(rawJson) as Partial<WorkspaceBackup>;
+  if (!parsed || typeof parsed !== "object" || parsed.version !== 1) {
+    throw new Error("Invalid FoundrMap backup file (expected version: 1).");
+  }
+  if (parsed.userBackground) saveUserBackground(parsed.userBackground);
+  if (Array.isArray(parsed.selectedFounderIds)) {
+    saveSelectedFounderIds(parsed.selectedFounderIds);
+  }
+  if (Array.isArray(parsed.draftsPipeline)) {
+    saveDraftsPipeline(parsed.draftsPipeline);
+  }
+  if (Array.isArray(parsed.customTemplates)) {
+    saveCustomTemplates(parsed.customTemplates);
+  }
+  if (Array.isArray(parsed.customFounders)) {
+    saveCustomFounders(parsed.customFounders);
+  }
+  return parsed as WorkspaceBackup;
+}
+
 export function clearAllFoundrMapStorage(): void {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(STORAGE_KEYS.USER_BACKGROUND);
   window.localStorage.removeItem(STORAGE_KEYS.SELECTED_FOUNDER_IDS);
   window.localStorage.removeItem(STORAGE_KEYS.DRAFTS_AND_PIPELINE);
+  window.localStorage.removeItem(STORAGE_KEYS.CUSTOM_FOUNDERS);
 }

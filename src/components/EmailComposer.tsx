@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  Copy,
   ExternalLink,
   Eye,
   FileCode2,
@@ -26,6 +27,7 @@ import { TemplatesModal } from "@/components/TemplatesModal";
 import { useToast } from "@/components/ToastProvider";
 import {
   SAMPLE_STUDENT_PROFILE,
+  loadCustomFounders,
   loadDraftsPipeline,
   loadSelectedFounderIds,
   loadUserBackground,
@@ -159,7 +161,10 @@ export function EmailComposer() {
     fetch("/api/match", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userBackground: savedBg }),
+      body: JSON.stringify({
+        userBackground: savedBg,
+        customFounders: loadCustomFounders(),
+      }),
     })
       .then((r) => r.json())
       .then(async (data: { matches?: MatchedFounder[] }) => {
@@ -909,15 +914,44 @@ export function EmailComposer() {
               )}
 
               {/* Actions */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
-                <button
-                  type="button"
-                  onClick={handleSaveDraft}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-                >
-                  <Save className="h-3.5 w-3.5" />
-                  {savedNotice ? "Saved!" : "Save Draft"}
-                </button>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleSaveDraft}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  >
+                    <Save className="h-3.5 w-3.5" />
+                    {savedNotice ? "Saved!" : "Save Draft"}
+                  </button>
+
+                  {currentTouchData && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const txt = `Subject: ${currentTouchData.subject}\n\n${currentTouchData.body}`;
+                          void navigator.clipboard?.writeText(txt);
+                          toast("Copied subject & body to clipboard");
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                      >
+                        <Copy className="h-3.5 w-3.5" />
+                        Copy Email
+                      </button>
+
+                      <a
+                        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(activeDraft.founder.emailPatterns[0]?.email || "")}&su=${encodeURIComponent(currentTouchData.subject)}&body=${encodeURIComponent(currentTouchData.body)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        Open in Gmail
+                      </a>
+                    </>
+                  )}
+                </div>
 
                 <button
                   type="button"

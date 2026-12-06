@@ -36,6 +36,7 @@ const MatchRequestSchema = z.object({
       sortBy: z.enum(["score", "stage"]).optional(),
     })
     .optional(),
+  customFounders: z.array(z.any()).optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -49,7 +50,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const founders = startupsData as FounderProfile[];
+    const custom = Array.isArray(parsed.data.customFounders)
+      ? (parsed.data.customFounders as FounderProfile[])
+      : [];
+    const founders = [...custom, ...(startupsData as FounderProfile[])];
     const matches = matchFounders(
       parsed.data.userBackground as UserBackground,
       founders,

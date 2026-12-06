@@ -7,8 +7,14 @@ import {
   ExternalLink,
   Kanban,
   Table as TableIcon,
+  Upload,
 } from "lucide-react";
-import { loadDraftsPipeline, saveDraftsPipeline } from "@/lib/storage";
+import {
+  exportWorkspaceJson,
+  importWorkspaceJson,
+  loadDraftsPipeline,
+  saveDraftsPipeline,
+} from "@/lib/storage";
 import { useToast } from "@/components/ToastProvider";
 import type { EmailDraftItem, PipelineStage } from "@/types";
 
@@ -96,6 +102,36 @@ export function PipelineBoard() {
     toast("Exported outreach pipeline CSV");
   };
 
+  const handleExportJson = () => {
+    const json = exportWorkspaceJson();
+    const blob = new Blob([json], { type: "application/json;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "foundrmap_workspace_backup.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    toast("Exported JSON workspace backup");
+  };
+
+  const handleImportJson = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const restored = importWorkspaceJson(text);
+      setItems(restored.draftsPipeline || loadDraftsPipeline());
+      toast("Restored workspace from JSON backup");
+    } catch (err) {
+      toast(
+        err instanceof Error ? err.message : "Invalid backup JSON file",
+        "error"
+      );
+    } finally {
+      e.target.value = "";
+    }
+  };
+
   if (!mounted) {
     return (
       <div className="space-y-6">
@@ -164,6 +200,26 @@ export function PipelineBoard() {
             <Download className="h-3.5 w-3.5" />
             Export CSV
           </button>
+
+          <button
+            type="button"
+            onClick={handleExportJson}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          >
+            <Download className="h-3.5 w-3.5" />
+            Backup JSON
+          </button>
+
+          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+            <Upload className="h-3.5 w-3.5" />
+            Restore JSON
+            <input
+              type="file"
+              accept=".json,application/json"
+              onChange={handleImportJson}
+              className="hidden"
+            />
+          </label>
         </div>
       </div>
 

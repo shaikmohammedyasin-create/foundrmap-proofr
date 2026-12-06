@@ -1231,6 +1231,9 @@ export function LindyLanding() {
             <Link href="/pipeline" className="hover:text-[#111827]">
               Pipeline
             </Link>
+            <Link href="/methodology" className="hover:text-[#111827]">
+              Methodology
+            </Link>
             <a
               href="https://github.com/shaikmohammedyasin-create/foundrmap-proofr"
               target="_blank"

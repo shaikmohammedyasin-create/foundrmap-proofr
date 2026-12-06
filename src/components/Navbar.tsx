@@ -300,7 +300,14 @@ export function Navbar() {
               </div>
             </div>
 
-            <div className="mt-5 flex justify-end">
+            <div className="mt-5 flex items-center justify-between">
+              <Link
+                href="/methodology"
+                onClick={() => setInfoOpen(false)}
+                className="text-xs font-semibold text-blue-600 hover:underline"
+              >
+                Read Full Methodology &amp; Cost Math →
+              </Link>
               <button
                 type="button"
                 onClick={() => setInfoOpen(false)}

@@ -10,9 +10,11 @@ import {
   FlaskConical,
   Loader2,
   Mail,
+  Plus,
   Search,
   ShieldCheck,
   Sparkles,
+  X,
 } from "lucide-react";
 import { FounderDrawer } from "@/components/FounderDrawer";
 import { EmailWaterfallCard } from "@/components/EmailWaterfallCard";
@@ -20,12 +22,14 @@ import { useToast } from "@/components/ToastProvider";
 import type { MxVerificationResult } from "@/lib/email-patterns";
 import {
   SAMPLE_STUDENT_PROFILE,
+  loadCustomFounders,
   loadSelectedFounderIds,
   loadUserBackground,
+  saveCustomFounders,
   saveSelectedFounderIds,
   saveUserBackground,
 } from "@/lib/storage";
-import type { MatchedFounder, UserBackground } from "@/types";
+import type { FounderProfile, MatchedFounder, UserBackground } from "@/types";
 
 export function FounderTable() {
   const router = useRouter();
@@ -59,6 +63,16 @@ export function FounderTable() {
   const [testResult, setTestResult] = useState<MxVerificationResult | null>(
     null
   );
+  const [customFounders, setCustomFounders] = useState<FounderProfile[]>([]);
+  const [addModalOpen, setAddModalOpen] = useState(false);
+  const [newName, setNewName] = useState("");
+  const [newRole, setNewRole] = useState("Co-Founder & CTO");
+  const [newCompany, setNewCompany] = useState("");
+  const [newDomain, setNewDomain] = useState("");
+  const [newCity, setNewCity] = useState("Bengaluru");
+  const [newSector, setNewSector] = useState("AI/GenAI");
+  const [newTech, setNewTech] = useState("Python, TypeScript, Next.js");
+  const [newHook, setNewHook] = useState("");
 
   useEffect(() => {
     let saved = loadUserBackground();
@@ -68,6 +82,7 @@ export function FounderTable() {
     }
     setUserBg(saved);
     setSelectedIds(loadSelectedFounderIds());
+    setCustomFounders(loadCustomFounders());
   }, []);
 
   useEffect(() => {
@@ -81,6 +96,7 @@ export function FounderTable() {
       body: JSON.stringify({
         userBackground: userBg,
         filters: { search, city, sector, stage, hiringOnly, sortBy },
+        customFounders,
       }),
     })
       .then((r) => r.json())
@@ -97,7 +113,7 @@ export function FounderTable() {
     return () => {
       cancelled = true;
     };
-  }, [userBg, search, city, sector, stage, hiringOnly, sortBy]);
+  }, [userBg, search, city, sector, stage, hiringOnly, sortBy, customFounders]);
 
   const toggleSelect = (id: string) => {
     setSelectedIds((prev) => {
@@ -194,6 +210,62 @@ export function FounderTable() {
     }
   };
 
+  const handleAddCustomStartup = (e: React.FormEvent) => {
+    e.preventDefault();
+    const company = newCompany.trim();
+    const domain = newDomain
+      .trim()
+      .toLowerCase()
+      .replace(/^https?:\/\//, "")
+      .replace(/^www\./, "")
+      .split("/")[0];
+    const name = newName.trim();
+    if (!company || !domain || !name) {
+      toast("Founder name, company, and domain are required", "error");
+      return;
+    }
+
+    const first = name.toLowerCase().split(/\s+/)[0] || "founder";
+    const profile: FounderProfile = {
+      id: `custom-${Date.now()}`,
+      name,
+      role: newRole.trim() || "Founder",
+      company,
+      companyWebsite: `https://${domain}`,
+      domain,
+      city: newCity.trim() || "Bengaluru",
+      sector: [newSector],
+      stage: "Seed",
+      isHiring: true,
+      oneLiner: `${company} — custom startup added by user.`,
+      techStack: newTech
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean),
+      education: [{ institution: "Startup Founder", degree: "Custom Entry" }],
+      pastCompanies: ["Custom Entry"],
+      interests: [newSector, "Early-Stage"],
+      recentHook:
+        newHook.trim() || `Building ${company} in ${newCity.trim() || "India"}.`,
+      linkedinUrl: `https://www.linkedin.com/search/results/all/?keywords=${encodeURIComponent(name + " " + company)}`,
+      emailPatterns: [
+        { email: `${first}@${domain}`, pattern: "first@domain", confidence: "High" },
+      ],
+      source: "User Custom Entry",
+      verifiedAt: "2026-12-06",
+    };
+
+    const next = [profile, ...customFounders];
+    setCustomFounders(next);
+    saveCustomFounders(next);
+    setAddModalOpen(false);
+    setNewName("");
+    setNewCompany("");
+    setNewDomain("");
+    setNewHook("");
+    toast(`Added ${company} to your directory`);
+  };
+
   const toggleSelectAllVisible = () => {
     if (allVisibleSelected) {
       const visibleSet = new Set(matches.map((m) => m.founder.id));
@@ -221,8 +293,8 @@ export function FounderTable() {
             Find the right founders
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Ranked across 40 Indian startups by tech stack overlap, domain
-            alignment, and hiring signal for{" "}
+            Ranked across {200 + customFounders.length} Indian startups by tech
+            stack overlap, domain alignment, and hiring signal for{" "}
             <span className="font-medium text-slate-900">
               {userBg?.name || "your profile"}
             </span>
@@ -340,6 +412,15 @@ export function FounderTable() {
           >
             <FlaskConical className="h-3.5 w-3.5" />
             Test Any Founder / Domain Live
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setAddModalOpen(true)}
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Add Custom Startup
           </button>
         </div>
       </div>
@@ -713,6 +794,144 @@ export function FounderTable() {
         onClose={() => setActiveMatch(null)}
         onDraftEmail={handleDraftSingle}
       />
+
+      {/* Add Custom Startup / Founder Modal */}
+      {addModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/30 p-4 backdrop-blur-[1px]">
+          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+            <div className="flex items-start justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h2 className="text-base font-semibold text-slate-900">
+                  Add Custom Startup / Founder
+                </h2>
+                <p className="mt-0.5 text-xs text-slate-500">
+                  Saved in your browser and ranked immediately by the Hybrid
+                  Matching Engine.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAddModalOpen(false)}
+                aria-label="Close modal"
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleAddCustomStartup} className="mt-4 space-y-3 text-xs">
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="font-medium text-slate-700">Founder Name *</label>
+                  <input
+                    required
+                    value={newName}
+                    onChange={(e) => setNewName(e.target.value)}
+                    placeholder="e.g. Riya Mehta"
+                    className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-blue-500"
+                  />
+                </div>
+                <div>
+                  <label className="font-medium text-slate-700">Role</label>
+                  <input
+                    value={newRole}
+                    onChange={(e) => setNewRole(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-blue-500"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="font-medium text-slate-700">Startup *</label>
+                  <input
+                    required
+                    value={newCompany}
+                    onChange={(e) => setNewCompany(e.target.value)}
+                    placeholder="e.g. FinStack"
+                    className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-blue-500"
+                  />
+                </div>
+                <div>
+                  <label className="font-medium text-slate-700">Domain *</label>
+                  <input
+                    required
+                    value={newDomain}
+                    onChange={(e) => setNewDomain(e.target.value)}
+                    placeholder="e.g. finstack.in"
+                    className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-blue-500"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="font-medium text-slate-700">City</label>
+                  <input
+                    value={newCity}
+                    onChange={(e) => setNewCity(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-blue-500"
+                  />
+                </div>
+                <div>
+                  <label className="font-medium text-slate-700">Sector</label>
+                  <select
+                    value={newSector}
+                    onChange={(e) => setNewSector(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 outline-none focus:border-blue-500"
+                  >
+                    <option value="AI/GenAI">AI/GenAI</option>
+                    <option value="Developer Tools">Developer Tools</option>
+                    <option value="Fintech">Fintech</option>
+                    <option value="SaaS">SaaS</option>
+                    <option value="Consumer Tech">Consumer Tech</option>
+                    <option value="DeepTech">DeepTech</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="font-medium text-slate-700">
+                  Tech Stack (comma-separated)
+                </label>
+                <input
+                  value={newTech}
+                  onChange={(e) => setNewTech(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-blue-500"
+                />
+              </div>
+
+              <div>
+                <label className="font-medium text-slate-700">
+                  Recent Verifiable Hook
+                </label>
+                <input
+                  value={newHook}
+                  onChange={(e) => setNewHook(e.target.value)}
+                  placeholder="e.g. Launched open-source SDK for UPI reconciliation"
+                  className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-blue-500"
+                />
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setAddModalOpen(false)}
+                  className="rounded-lg border border-slate-200 px-3.5 py-2 font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700"
+                >
+                  Add &amp; Rank
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
