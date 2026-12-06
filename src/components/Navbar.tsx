@@ -31,7 +31,7 @@ export function Navbar() {
   const router = useRouter();
   const { toast } = useToast();
   const [aiMode, setAiMode] = useState<AIMode>("Zero-Key Grounded Mode");
-  const [startupCount, setStartupCount] = useState<number>(40);
+  const [startupCount, setStartupCount] = useState<number>(200);
   const [infoOpen, setInfoOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 

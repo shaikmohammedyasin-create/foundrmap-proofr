@@ -45,7 +45,7 @@ const SHOWCASE_STEPS = [
   {
     num: "02",
     title: "Matches with zero black-box guesswork.",
-    desc: "Hybrid TF-IDF + structured overlap ranks 40 Indian startups with transparent Why You Match tags and a 100-point breakdown.",
+    desc: "Hybrid TF-IDF + structured overlap ranks 200 Indian startups with transparent Why You Match tags and a 100-point breakdown.",
   },
   {
     num: "03",
@@ -322,7 +322,7 @@ export function LindyLanding() {
               {/* Left Sidebar: Top Matches */}
               <div className="border-b border-[#E5E7EB] bg-slate-50/50 p-4 md:col-span-4 md:border-b-0 md:border-r">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                  Top Matches (40 Startups)
+                  Top Matches (200 Startups)
                 </p>
                 <div className="mt-3 space-y-1.5">
                   {[
@@ -425,7 +425,7 @@ export function LindyLanding() {
       <section className="border-y border-[#E5E7EB] bg-white/70 py-8">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <p className="text-center text-xs font-medium text-slate-500">
-            Curated directory of 40 verified Indian startups you can reach
+            Curated directory of 200 verified Indian startups you can reach
             today.
           </p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
@@ -736,7 +736,7 @@ export function LindyLanding() {
             {activeUseCase === "match" && (
               <div className="space-y-3">
                 <p className="text-sm font-semibold text-[#111827]">
-                  40 Indian Startups Ranked by Tech + Domain + Hiring Signal
+                  200 Indian Startups Ranked by Tech + Domain + Hiring Signal
                 </p>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                   {[
@@ -1058,7 +1058,7 @@ export function LindyLanding() {
               </Link>
               <ul className="mt-5 space-y-2.5 text-xs text-slate-600">
                 {[
-                  "40 verified Indian startups",
+                  "200 verified Indian startups",
                   "Live DNS MX + Provider detection",
                   "3-touch open-source LLM drafts",
                   "Free custom templates & Spam-Guard",
