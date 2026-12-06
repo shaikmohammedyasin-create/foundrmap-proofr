@@ -13,8 +13,8 @@ FoundrMap is a zero-cost, open-source AI cold-emailing workspace built for stude
 | :--- | :--- | :--- |
 | **`/`** | **Landing Page** | Editorial overview, live product showcase window, interactive 5-step feature switcher, 6-tab use-case explorer, safety/cost comparison, FAQ accordion, and 1-click demo entry. |
 | **`/onboarding`** | **1. Background** | Local PDF resume parsing (`unpdf`, 5 MB limit, `%PDF-` magic header check), paste-text mode, `?demo=1` auto-loader, and inline-editable **"What FoundrMap Read"** fact chips. |
-| **`/discover`** | **2. Discover + Drawer** | Hybrid Matching Engine (TF-IDF cosine similarity + tech/domain/hiring overlap) ranking **40 verified Indian startups** with **Batch Verify Top 5 MX** & mail-provider fingerprinting. |
-| **`/drafts`** | **3. Drafts & Safe Send** | **3-Touch Follow-Up Sequences** (`Initial`, `Day 3`, `Day 7`), **Grounded Facts Used** strip, real-time **Spam-Guard Meter**, free **Custom Templates**, and **Ethereal Sandbox** test sending. |
+| **`/discover`** | **2. Discover + Drawer** | Hybrid Matching Engine (TF-IDF cosine similarity + tech/domain/hiring overlap) ranking **40 verified Indian startups**, **Batch Verify Top 5 MX**, **Test Any Founder / Domain Live**, and the **Multi-Signal Email Discovery Waterfall** drawer. |
+| **`/drafts`** | **3. Drafts & Safe Send** | **4-Touch Outreach Cadence** (`Initial`, `Day 3`, `Day 7`, `Day 14`), **Grounded Facts Used** strip, real-time **Spam-Guard Meter**, free **Custom Templates**, and **Ethereal Sandbox** test sending. |
 | **`/pipeline`** | **4. Pipeline** | KPI summary cards, Table & Kanban board (`To Contact`, `Drafted`, `Test Sent`, `Replied`, `Coffee Chat`), follow-up dates, notes, Ethereal preview links, and CSV export. |
 
 ---
@@ -82,8 +82,8 @@ See [`.env.example`](.env.example) for all optional environment variables.
 | `/api/health` | `GET` | Reports active AI mode (`Ollama Local` / `Open-Source LLM` / `Zero-Key Grounded Mode`) and startup count (`40`). |
 | `/api/parse-resume` | `POST` | Validates PDF (`<= 5 MB`, `%PDF-` header) or pasted text, cleans multi-column artifacts, and extracts structured `UserBackground`. |
 | `/api/match` | `POST` | Runs the Hybrid Matching Engine with city, sector, stage, hiring, and sort filters. |
-| `/api/verify-email` | `POST` | Generates email patterns and runs live `$0` DNS MX lookup + mail-provider fingerprinting (`Google Workspace`, `Microsoft 365`, `Zoho Mail`, etc.). |
-| `/api/generate-email` | `POST` | Generates grounded drafts for `initial`, `followup_day3`, and `followup_day7` touches with explicit `groundedFactsUsed[]`. |
+| `/api/verify-email` | `POST` | Runs the 5-signal live waterfall (Pattern Inference, DNS MX + Mail Provider, SPF/DMARC TXT audit, Gravatar MD5 identity probe, `/.well-known/security.txt`) and returns `deliverabilityScore` (`0–100`), `signals[]`, and `recommendedEmail` at `$0.00`. |
+| `/api/generate-email` | `POST` | Generates grounded drafts for `initial`, `followup_day3`, `followup_day7`, and `followup_day14` touches with explicit `groundedFactsUsed[]`. |
 | `/api/send-test-email` | `POST` | Sends via Ethereal SMTP sandbox (returns `previewUrl`) or optional `self_smtp` (blocks any startup domain in `indian_startups.json`). |
 
 ---
@@ -96,6 +96,15 @@ See [`.env.example`](.env.example) for all optional environment variables.
 
 ---
 
+## 6-Layer Creative Founder Email Discovery Waterfall (`$0.00` Live)
+
+1. **Pattern Inference:** Ranks `first@domain`, `first.last@domain`, `f.last@domain`, and `firstlast@domain` weighted for Indian startups.
+2. **Live DNS MX + Provider Fingerprinting:** Resolves MX records (`dns/promises` + `dns.google` DoH fallback) and identifies `Google Workspace`, `Microsoft 365`, `Zoho Mail`, `Email Forwarding`, or `Custom Mail Server`.
+3. **Live DNS SPF & DMARC Audit:** Resolves root `v=spf1` and `_dmarc.<domain>` policies (`p=reject` / `p=quarantine` / `p=none`).
+4. **Gravatar MD5 Identity Probe:** Computes MD5 hashes of candidate emails and checks `HEAD https://www.gravatar.com/avatar/<md5>?d=404` to confirm real mailbox accounts without sending SMTP traffic, promoting hits to `#1 Recommended`.
+5. **Domain Footprint (`/.well-known/security.txt`):** Scans public `security.txt` for `@<domain>` email formatting signals.
+6. **Public GitHub Commit OSINT (`scripts/discover_github_emails.mjs`):** Queries GitHub's public `PushEvent` API (`--user <handle>`) for non-noreply commit author emails.
+
 ## Companion CLI Scripts
 
 - **Reproducible Indian Startup Sourcing (`yc-oss/api`):**
@@ -105,6 +114,10 @@ See [`.env.example`](.env.example) for all optional environment variables.
 - **DNS MX & Open-Source SMTP Verification (`reacherhq/check-if-email-exists`):**
   ```bash
   node scripts/verify_emails_smtp.mjs sarvam.ai composio.dev zerodha.com
+  ```
+- **Public GitHub Commit Email Discovery (Zero-Key):**
+  ```bash
+  node scripts/discover_github_emails.mjs --user sohamganatra
   ```
 
 ---

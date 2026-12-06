@@ -49,9 +49,10 @@ const TONES: EmailTone[] = [
 ];
 
 const TOUCH_TABS: { key: TouchType; label: string }[] = [
-  { key: "initial", label: "1. Initial Cold Email" },
-  { key: "followup_day3", label: "2. Day 3 Follow-Up" },
-  { key: "followup_day7", label: "3. Day 7 Final Note" },
+  { key: "initial", label: "1. Initial" },
+  { key: "followup_day3", label: "2. Day 3" },
+  { key: "followup_day7", label: "3. Day 7" },
+  { key: "followup_day14", label: "4. Day 14 Final" },
 ];
 
 export function EmailComposer() {

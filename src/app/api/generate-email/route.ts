@@ -67,7 +67,7 @@ const GenerateEmailSchema = z.object({
     .enum(["Founder-to-Builder", "Concise Technical", "Coffee Chat"])
     .default("Founder-to-Builder"),
   touchType: z
-    .enum(["initial", "followup_day3", "followup_day7"])
+    .enum(["initial", "followup_day3", "followup_day7", "followup_day14"])
     .default("initial"),
 });
 

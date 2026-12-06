@@ -32,9 +32,9 @@ export function SpamGuardMeter({
   const wordOk =
     touchType === "initial"
       ? words >= 75 && words <= 140
-      : words >= 30 && words <= 70;
+      : words >= 25 && words <= 70;
   const wordTargetLabel =
-    touchType === "initial" ? "75–140w" : "30–70w";
+    touchType === "initial" ? "75–140w" : "25–70w";
 
   const subjectLen = subject.trim().length;
   const subjectOk = subjectLen > 0 && subjectLen <= 60;

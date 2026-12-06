@@ -7,6 +7,7 @@ import {
   Check,
   Eye,
   Filter,
+  FlaskConical,
   Loader2,
   Mail,
   Search,
@@ -14,6 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { FounderDrawer } from "@/components/FounderDrawer";
+import { EmailWaterfallCard } from "@/components/EmailWaterfallCard";
 import { useToast } from "@/components/ToastProvider";
 import type { MxVerificationResult } from "@/lib/email-patterns";
 import {
@@ -50,6 +52,13 @@ export function FounderTable() {
     {}
   );
   const [batchVerifying, setBatchVerifying] = useState(false);
+  const [liveTesterOpen, setLiveTesterOpen] = useState(false);
+  const [testFounderName, setTestFounderName] = useState("Soham");
+  const [testDomain, setTestDomain] = useState("highfinanceresidency.com");
+  const [testRunning, setTestRunning] = useState(false);
+  const [testResult, setTestResult] = useState<MxVerificationResult | null>(
+    null
+  );
 
   useEffect(() => {
     let saved = loadUserBackground();
@@ -153,6 +162,35 @@ export function FounderTable() {
       toast("Batch MX check encountered an error", "error");
     } finally {
       setBatchVerifying(false);
+    }
+  };
+
+  const handleRunLiveTester = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const d = testDomain.trim();
+    const n = testFounderName.trim() || "Founder";
+    if (!d) {
+      toast("Please enter a company domain", "error");
+      return;
+    }
+    setTestRunning(true);
+    try {
+      const res = await fetch("/api/verify-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ domain: d, founderName: n }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Waterfall check failed");
+      setTestResult(data as MxVerificationResult);
+      toast(`Waterfall complete for ${d}`);
+    } catch (err) {
+      toast(
+        err instanceof Error ? err.message : "Live waterfall check failed",
+        "error"
+      );
+    } finally {
+      setTestRunning(false);
     }
   };
 
@@ -290,8 +328,73 @@ export function FounderTable() {
             )}
             Batch Verify Top 5 MX
           </button>
+
+          <button
+            type="button"
+            onClick={() => setLiveTesterOpen((v) => !v)}
+            className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors ${
+              liveTesterOpen
+                ? "border-slate-900 bg-slate-900 text-white"
+                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+            }`}
+          >
+            <FlaskConical className="h-3.5 w-3.5" />
+            Test Any Founder / Domain Live
+          </button>
         </div>
       </div>
+
+      {liveTesterOpen && (
+        <div className="space-y-3 rounded-xl border border-blue-200 bg-blue-50/40 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-blue-900">
+                Live Multi-Signal Email Discovery Waterfall ($0)
+              </h2>
+              <p className="text-[11px] text-slate-600">
+                Test any founder + domain live (DNS MX, Mail Provider, SPF,
+                DMARC, Gravatar MD5, security.txt).
+              </p>
+            </div>
+          </div>
+
+          <form
+            onSubmit={handleRunLiveTester}
+            className="flex flex-col gap-2 sm:flex-row sm:items-center"
+          >
+            <input
+              type="text"
+              value={testFounderName}
+              onChange={(e) => setTestFounderName(e.target.value)}
+              placeholder="Founder name (e.g. Soham)"
+              aria-label="Test founder name"
+              className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-900 outline-none focus:border-blue-500 sm:w-48"
+            />
+            <input
+              type="text"
+              value={testDomain}
+              onChange={(e) => setTestDomain(e.target.value)}
+              placeholder="Company domain (e.g. highfinanceresidency.com)"
+              aria-label="Test company domain"
+              className="h-9 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-900 outline-none focus:border-blue-500"
+            />
+            <button
+              type="submit"
+              disabled={testRunning}
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-4 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+            >
+              {testRunning ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <ShieldCheck className="h-3.5 w-3.5" />
+              )}
+              Run Live Waterfall
+            </button>
+          </form>
+
+          {testResult && <EmailWaterfallCard result={testResult} />}
+        </div>
+      )}
 
       {/* Mobile Card List (< md) */}
       <div className="space-y-3 md:hidden">

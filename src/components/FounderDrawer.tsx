@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import {
   Briefcase,
   Building2,
-  CheckCircle2,
   ExternalLink,
   GraduationCap,
   Loader2,
@@ -13,8 +12,8 @@ import {
   ShieldCheck,
   Sparkles,
   X,
-  XCircle,
 } from "lucide-react";
+import { EmailWaterfallCard } from "@/components/EmailWaterfallCard";
 import type { MxVerificationResult } from "@/lib/email-patterns";
 import type { MatchedFounder } from "@/types";
 
@@ -295,75 +294,42 @@ export function FounderDrawer({
               </button>
             </div>
 
-            <div className="mt-3 space-y-1.5">
-              {patternsToShow.map((cand) => (
-                <div
-                  key={cand.email}
-                  className="flex items-center justify-between rounded-md border border-slate-100 bg-slate-50/70 px-2.5 py-1.5 text-xs"
-                >
-                  <span className="font-mono text-slate-800">{cand.email}</span>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] text-slate-400">
-                      {cand.pattern}
-                    </span>
-                    <span
-                      className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-                        cand.confidence === "High"
-                          ? "bg-emerald-50 text-emerald-700"
-                          : cand.confidence === "Medium"
-                            ? "bg-amber-50 text-amber-700"
-                            : "bg-slate-100 text-slate-600"
-                      }`}
-                    >
-                      {cand.confidence}
-                    </span>
+            {!mxResult && (
+              <div className="mt-3 space-y-1.5">
+                {patternsToShow.map((cand) => (
+                  <div
+                    key={cand.email}
+                    className="flex items-center justify-between rounded-md border border-slate-100 bg-slate-50/70 px-2.5 py-1.5 text-xs"
+                  >
+                    <span className="font-mono text-slate-800">{cand.email}</span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[11px] text-slate-400">
+                        {cand.pattern}
+                      </span>
+                      <span
+                        className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                          cand.confidence === "High"
+                            ? "bg-emerald-50 text-emerald-700"
+                            : cand.confidence === "Medium"
+                              ? "bg-amber-50 text-amber-700"
+                              : "bg-slate-100 text-slate-600"
+                        }`}
+                      >
+                        {cand.confidence}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
 
             {verifyError && (
               <p className="mt-2 text-xs text-red-600">{verifyError}</p>
             )}
 
             {mxResult && (
-              <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-semibold text-slate-800">
-                    Live DNS MX Result
-                  </span>
-                  {mxResult.mxValid ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
-                      <CheckCircle2 className="h-3 w-3" />
-                      MX Valid · {mxResult.mailProvider}
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-800">
-                      <XCircle className="h-3 w-3" />
-                      No MX
-                    </span>
-                  )}
-                </div>
-                {mxResult.recommendedEmail && (
-                  <p className="mt-1.5 text-[11px] text-slate-700">
-                    Recommended:{" "}
-                    <span className="font-mono font-semibold text-slate-900">
-                      {mxResult.recommendedEmail}
-                    </span>
-                  </p>
-                )}
-                {mxResult.mxRecords.length > 0 && (
-                  <ul className="mt-2 space-y-0.5 font-mono text-[11px] text-slate-600">
-                    {mxResult.mxRecords.slice(0, 3).map((r, i) => (
-                      <li key={i}>
-                        [{r.priority}] {r.exchange}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <p className="mt-2 text-[11px] text-slate-500">
-                  {mxResult.costEstimateNote}. {mxResult.disclaimer}
-                </p>
+              <div className="mt-3">
+                <EmailWaterfallCard result={mxResult} />
               </div>
             )}
           </section>

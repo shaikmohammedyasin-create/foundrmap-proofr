@@ -8,6 +8,7 @@ export interface EmailPatternCandidate {
   email: string;
   pattern: string;
   confidence: "High" | "Medium" | "Low";
+  gravatarConfirmed?: boolean;
 }
 
 export interface FounderProfile {
@@ -74,7 +75,11 @@ export interface MatchedFounder {
 
 export type EmailTone = "Founder-to-Builder" | "Concise Technical" | "Coffee Chat";
 
-export type TouchType = "initial" | "followup_day3" | "followup_day7";
+export type TouchType =
+  | "initial"
+  | "followup_day3"
+  | "followup_day7"
+  | "followup_day14";
 
 export type AIMode = "Ollama Local" | "Open-Source LLM" | "Zero-Key Grounded Mode";
 

@@ -431,10 +431,26 @@ ${user.name}`,
 
   if (touchType === "followup_day7") {
     return {
+      subject: `Quick follow-up — ${user.name} (${founder.company})`,
+      body: `Hi ${firstName},
+
+Sharing one quick proof-of-work update: I recently shipped ${userProject.slice(0, 70)}. Since ${founder.company} builds with ${primaryTech}, would love 10 minutes if a junior builder could help your team.
+
+Best,
+${user.name}`,
+      groundedFactsUsed: [
+        `Founder company: ${founder.company} (${founder.city})`,
+        `Proof of work: ${userProject.slice(0, 80)}`,
+      ],
+    };
+  }
+
+  if (touchType === "followup_day14") {
+    return {
       subject: `Closing the loop — ${user.name} (${founder.company})`,
       body: `Hi ${firstName},
 
-Know you're heads-down building ${founder.company}, so I'll keep this as my last follow-up. Wishing you and the team a great quarter ahead — feel free to reach out anytime if ${primaryTech} talent is helpful.
+Final note so I don't clutter your inbox — wishing you and the ${founder.company} team a great quarter ahead. Reach out anytime if ${primaryTech} help is useful.
 
 Best,
 ${user.name}`,
@@ -526,8 +542,10 @@ export async function generateTailoredColdEmail(params: {
     touchType === "followup_day3"
       ? "TOUCH TYPE: Day 3 Follow-Up. Write a polite 40-60 word bump referencing the initial note plus 1 fresh angle from FOUNDER_PROFILE (e.g. interests or techStack)."
       : touchType === "followup_day7"
-        ? "TOUCH TYPE: Day 7 Final Note. Write an ultra-brief 30-45 word respectful close-the-loop note."
-        : "TOUCH TYPE: Initial Cold Email. Length: 90 to 135 words.";
+        ? "TOUCH TYPE: Day 7 Follow-Up. Write a concise 35-55 word proof-of-work follow-up highlighting a concrete project or skill from USER_BACKGROUND."
+        : touchType === "followup_day14"
+          ? "TOUCH TYPE: Day 14 Final Note. Write an ultra-short 25-45 word respectful break-up / close-the-loop note."
+          : "TOUCH TYPE: Initial Cold Email. Length: 90 to 135 words.";
 
   const systemPrompt = `You write concise, high-trust cold emails from Indian students/early-career builders to startup founders in India.
 ${touchInstruction}
