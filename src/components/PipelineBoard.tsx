@@ -152,7 +152,7 @@ export function PipelineBoard() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#A16B12]">
             Step 4 of 4
           </p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
@@ -240,7 +240,7 @@ export function PipelineBoard() {
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <p className="text-xs font-medium text-slate-500">Test Emails Sent</p>
-          <p className="mt-1 text-2xl font-semibold text-blue-600">
+          <p className="mt-1 text-2xl font-semibold text-[#A16B12]">
             {testSentCount}
           </p>
         </div>
@@ -261,7 +261,7 @@ export function PipelineBoard() {
           </p>
           <Link
             href="/discover"
-            className="mt-3 inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+            className="mt-3 inline-flex items-center rounded-lg bg-[#111827] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1F2937]"
           >
             Discover Founders →
           </Link>
@@ -299,7 +299,7 @@ export function PipelineBoard() {
                           })
                         }
                         aria-label={`Stage for ${item.founder.name}`}
-                        className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-800 outline-none focus:border-blue-500"
+                        className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-800 outline-none focus:border-[#C88A1E]"
                       >
                         {STAGES.map((st) => (
                           <option key={st} value={st}>
@@ -315,7 +315,7 @@ export function PipelineBoard() {
                       <div className="mt-1 flex items-center gap-2 text-[11px]">
                         <Link
                           href={`/drafts?focus=${encodeURIComponent(item.founderId)}`}
-                          className="text-blue-600 hover:underline"
+                          className="text-[#A16B12] hover:underline"
                         >
                           Edit Draft
                         </Link>
@@ -341,7 +341,7 @@ export function PipelineBoard() {
                             followUpDate: e.target.value,
                           })
                         }
-                        className="rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-700 outline-none focus:border-blue-500"
+                        className="rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-700 outline-none focus:border-[#C88A1E]"
                       />
                     </td>
                     <td className="px-4 py-3.5">
@@ -352,7 +352,7 @@ export function PipelineBoard() {
                           updateItem(item.founderId, { notes: e.target.value })
                         }
                         placeholder="Add outreach notes..."
-                        className="w-48 rounded-md border border-slate-200 px-2.5 py-1 text-xs text-slate-700 outline-none focus:border-blue-500"
+                        className="w-48 rounded-md border border-slate-200 px-2.5 py-1 text-xs text-slate-700 outline-none focus:border-[#C88A1E]"
                       />
                     </td>
                   </tr>

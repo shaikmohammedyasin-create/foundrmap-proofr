@@ -42,7 +42,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${plusJakartaSans.variable} ${instrumentSerif.variable} scroll-smooth`}
     >
-      <body className="min-h-screen overflow-x-hidden bg-white font-sans text-slate-900 antialiased">
+      <body className="min-h-screen overflow-x-hidden bg-[#FCFBF7] font-sans text-[#111827] antialiased">
         <ToastProvider>
           <AppShell>{children}</AppShell>
         </ToastProvider>

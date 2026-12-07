@@ -730,21 +730,21 @@ export function EmailComposer() {
   // Generation Progress Screen (Mapped Video 00:10-00:11)
   if (initializing) {
     return (
-      <div className="mx-auto my-8 max-w-md rounded-2xl border border-[#E5E7EB] bg-white p-8 text-center shadow-sm">
+      <div className="mx-auto my-8 max-w-md rounded-2xl border border-[#E7E5DF] bg-white p-8 text-center shadow-sm">
         <BlueGridLoader
           title="Your emails are generating"
           subtitle="Generating grounded personalized drafts..."
         />
         <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
           <div
-            className="h-full rounded-full bg-[#0038FF] transition-all duration-300"
+            className="h-full rounded-full bg-[#C88A1E] transition-all duration-300"
             style={{ width: `${genProgress}%` }}
           />
         </div>
         <div className="mt-6 grid grid-cols-2 gap-2.5">
           <Link
             href="/discover"
-            className="rounded-xl border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="rounded-xl border border-[#E7E5DF] bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
           >
             Back to People
           </Link>
@@ -777,9 +777,9 @@ export function EmailComposer() {
   return (
     <div className="space-y-4">
       {/* Header: Messages + Drafts | Outbox Segmented Pill */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7E5DF] pb-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#0038FF]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#A16B12]">
             Messages
           </p>
           <h1 className="mt-0.5 text-2xl font-semibold tracking-tight text-slate-900">
@@ -788,7 +788,7 @@ export function EmailComposer() {
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="inline-flex rounded-xl border border-[#E5E7EB] bg-slate-100/80 p-1 text-xs font-semibold">
+          <div className="inline-flex rounded-xl border border-[#E7E5DF] bg-slate-100/80 p-1 text-xs font-semibold">
             <button
               type="button"
               onClick={() => setMainTab("drafts")}
@@ -819,7 +819,7 @@ export function EmailComposer() {
         <div className="space-y-3">
           <SafetyBanner />
           {outbox.length === 0 ? (
-            <div className="rounded-2xl border border-[#E5E7EB] bg-white p-10 text-center">
+            <div className="rounded-2xl border border-[#E7E5DF] bg-white p-10 text-center">
               <CalendarClock className="mx-auto h-8 w-8 text-slate-400" />
               <p className="mt-3 text-sm font-semibold text-slate-900">
                 No scheduled or sent emails in Outbox yet
@@ -831,7 +831,7 @@ export function EmailComposer() {
               <button
                 type="button"
                 onClick={() => setMainTab("drafts")}
-                className="mt-4 rounded-xl bg-[#0038FF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#002ED6]"
+                className="mt-4 rounded-xl bg-[#111827] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1F2937]"
               >
                 Go to Drafts
               </button>
@@ -841,7 +841,7 @@ export function EmailComposer() {
               {outbox.map((item) => (
                 <div
                   key={item.id}
-                  className="flex flex-col justify-between gap-3 rounded-2xl border border-[#E5E7EB] bg-white p-4 sm:flex-row sm:items-center"
+                  className="flex flex-col justify-between gap-3 rounded-2xl border border-[#E7E5DF] bg-white p-4 sm:flex-row sm:items-center"
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -856,7 +856,7 @@ export function EmailComposer() {
                           item.status === "Test Sent"
                             ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
                             : item.status === "Scheduled"
-                              ? "bg-blue-50 text-[#0038FF] ring-1 ring-blue-200"
+                              ? "bg-[#FEF7E6] text-[#A16B12] ring-1 ring-[#F2D694]"
                               : "bg-slate-100 text-slate-500"
                         }`}
                       >
@@ -889,7 +889,7 @@ export function EmailComposer() {
                           type="button"
                           disabled={sendingOutboxId === item.id}
                           onClick={() => handleOutboxSendNow(item)}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#0038FF] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#002ED6] disabled:opacity-60"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#111827] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1F2937] disabled:opacity-60"
                         >
                           {sendingOutboxId === item.id && (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -901,7 +901,7 @@ export function EmailComposer() {
                         <button
                           type="button"
                           onClick={() => handleOutboxCancel(item.id)}
-                          className="rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                          className="rounded-lg border border-[#E7E5DF] bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
                         >
                           Cancel
                         </button>
@@ -914,8 +914,8 @@ export function EmailComposer() {
           )}
         </div>
       ) : drafts.length === 0 ? (
-        <div className="mx-auto max-w-xl rounded-2xl border border-[#E5E7EB] bg-white p-10 text-center">
-          <Sparkles className="mx-auto h-8 w-8 text-[#0038FF]" />
+        <div className="mx-auto max-w-xl rounded-2xl border border-[#E7E5DF] bg-white p-10 text-center">
+          <Sparkles className="mx-auto h-8 w-8 text-[#A16B12]" />
           <h2 className="mt-3 text-lg font-semibold text-slate-900">
             No founders selected for outreach yet
           </h2>
@@ -926,7 +926,7 @@ export function EmailComposer() {
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/discover"
-              className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="rounded-xl border border-[#E7E5DF] bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
             >
               Go to People
             </Link>
@@ -941,7 +941,7 @@ export function EmailComposer() {
                   []
                 ).finally(() => setInitializing(false));
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0038FF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#002ED6]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#111827] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1F2937]"
             >
               <Sparkles className="h-3.5 w-3.5" />
               Load Top 3 Matches Automatically
@@ -951,7 +951,7 @@ export function EmailComposer() {
       ) : (
         <>
           {/* Mobile / Tablet Segmented Switcher (< lg) */}
-          <div className="grid grid-cols-3 gap-1 rounded-xl border border-[#E5E7EB] bg-slate-100/70 p-1 lg:hidden">
+          <div className="grid grid-cols-3 gap-1 rounded-xl border border-[#E7E5DF] bg-slate-100/70 p-1 lg:hidden">
             {(
               [
                 { key: "queue", label: `Queue (${drafts.length})` },
@@ -965,7 +965,7 @@ export function EmailComposer() {
                 onClick={() => setMobilePane(tab.key)}
                 className={`min-h-[40px] rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors ${
                   mobilePane === tab.key
-                    ? "bg-white text-[#0038FF] shadow-2xs"
+                    ? "bg-white text-[#A16B12] shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
@@ -981,15 +981,15 @@ export function EmailComposer() {
                 mobilePane === "queue" ? "block" : "hidden"
               }`}
             >
-              <div className="rounded-2xl border border-[#E5E7EB] bg-white">
-                <div className="flex items-center justify-between border-b border-[#E5E7EB] px-4 py-3">
+              <div className="rounded-2xl border border-[#E7E5DF] bg-white">
+                <div className="flex items-center justify-between border-b border-[#E7E5DF] px-4 py-3">
                   <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Queue ({drafts.length})
                   </h2>
                   <button
                     type="button"
                     onClick={() => setSchedulerOpen(true)}
-                    className="text-[11px] font-semibold text-[#0038FF] hover:underline"
+                    className="text-[11px] font-semibold text-[#A16B12] hover:underline"
                   >
                     Schedule all →
                   </button>
@@ -1007,7 +1007,7 @@ export function EmailComposer() {
                           setMobilePane("composer");
                         }}
                         className={`flex w-full items-start justify-between px-4 py-3 text-left transition-colors ${
-                          isActive ? "bg-blue-50/70" : "hover:bg-slate-50"
+                          isActive ? "bg-[#FEF7E6]/70" : "hover:bg-slate-50"
                         }`}
                       >
                         <div className="min-w-0 pr-2">
@@ -1044,7 +1044,7 @@ export function EmailComposer() {
               <SafetyBanner />
 
               {activeDraft && (
-                <div className="space-y-4 rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-2xs">
+                <div className="space-y-4 rounded-2xl border border-[#E7E5DF] bg-white p-5 shadow-2xs">
                   {/* Mapped-style Founder Header Card + 1 of N counter */}
                   <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <button
@@ -1054,7 +1054,7 @@ export function EmailComposer() {
                       }
                       className="flex items-center gap-2.5 text-left hover:opacity-80"
                     >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-[#0038FF]">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF7E6] text-xs font-semibold text-[#A16B12]">
                         {activeDraft.founder.name
                           .split(" ")
                           .map((p) => p[0])
@@ -1079,7 +1079,7 @@ export function EmailComposer() {
                   </div>
 
                   {/* 4-Touch Sequence Tabs */}
-                  <div className="flex flex-wrap items-center gap-1 rounded-xl border border-[#E5E7EB] bg-slate-50 p-1">
+                  <div className="flex flex-wrap items-center gap-1 rounded-xl border border-[#E7E5DF] bg-slate-50 p-1">
                     {TOUCH_TABS.map((tab) => {
                       const isTabActive = activeTouch === tab.key;
                       const hasSent = Boolean(
@@ -1095,7 +1095,7 @@ export function EmailComposer() {
                           onClick={() => handleSwitchTouch(tab.key)}
                           className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors ${
                             isTabActive
-                              ? "bg-white text-[#0038FF] shadow-2xs"
+                              ? "bg-white text-[#A16B12] shadow-2xs"
                               : "text-slate-600 hover:text-slate-900"
                           }`}
                         >
@@ -1120,7 +1120,7 @@ export function EmailComposer() {
                           className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
                             activeDraft.tone === t
                               ? "bg-slate-900 text-white"
-                              : "border border-[#E5E7EB] bg-white text-slate-600 hover:bg-slate-50"
+                              : "border border-[#E7E5DF] bg-white text-slate-600 hover:bg-slate-50"
                           }`}
                         >
                           {t}
@@ -1131,16 +1131,16 @@ export function EmailComposer() {
                       <button
                         type="button"
                         onClick={() => setTemplatesOpen(true)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#E7E5DF] bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
                       >
-                        <FileCode2 className="h-3.5 w-3.5 text-[#0038FF]" />
+                        <FileCode2 className="h-3.5 w-3.5 text-[#A16B12]" />
                         Templates
                       </button>
                       <button
                         type="button"
                         disabled={isGenerating}
                         onClick={() => handleRegenerate()}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7E5DF] bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"
                       >
                         {isGenerating ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1154,17 +1154,17 @@ export function EmailComposer() {
 
                   {/* Grounded Facts Used Strip */}
                   {currentTouchData && (
-                    <div className="rounded-xl border border-blue-100 bg-blue-50/50">
+                    <div className="rounded-xl border border-[#F2D694] bg-[#FEF7E6]/70">
                       <button
                         type="button"
                         onClick={() => setFactsOpen((v) => !v)}
-                        className="flex w-full items-center justify-between px-3.5 py-2 text-xs font-semibold text-blue-900"
+                        className="flex w-full items-center justify-between px-3.5 py-2 text-xs font-semibold text-[#111827]"
                       >
                         <span className="inline-flex items-center gap-1.5">
-                          <ShieldCheck className="h-3.5 w-3.5 text-[#0038FF]" />
+                          <ShieldCheck className="h-3.5 w-3.5 text-[#A16B12]" />
                           Grounded Facts Used (
                           {currentTouchData.groundedFactsUsed.length})
-                          <span className="font-normal text-blue-700">
+                          <span className="font-normal text-[#784F0B]">
                             • {currentTouchData.providerUsed}
                           </span>
                         </span>
@@ -1175,7 +1175,7 @@ export function EmailComposer() {
                         )}
                       </button>
                       {factsOpen && (
-                        <div className="space-y-2.5 border-t border-blue-100 px-3.5 py-2.5">
+                        <div className="space-y-2.5 border-t border-[#F2D694] px-3.5 py-2.5">
                           <div className="flex flex-wrap gap-1.5">
                             {currentTouchData.groundedFactsUsed.map(
                               (fact, idx) => {
@@ -1190,8 +1190,8 @@ export function EmailComposer() {
                                     onMouseEnter={() => setActiveFact(fact)}
                                     className={`rounded-full border px-2.5 py-1 text-left text-[11px] font-medium transition-colors ${
                                       isSelected
-                                        ? "border-[#0038FF] bg-[#0038FF] text-white"
-                                        : "border-blue-200 bg-white text-slate-700 hover:border-[#0038FF]/50 hover:text-[#0038FF]"
+                                        ? "border-[#C88A1E] bg-[#111827] text-white"
+                                        : "border-[#F2D694] bg-white text-slate-700 hover:border-[#C88A1E]/50 hover:text-[#A16B12]"
                                     }`}
                                   >
                                     {fact}
@@ -1201,8 +1201,8 @@ export function EmailComposer() {
                             )}
                           </div>
                           {activeFact && currentTouchData.body && (
-                            <div className="rounded-lg border border-blue-200 bg-white p-3 text-xs leading-relaxed text-slate-700">
-                              <div className="mb-1 flex items-center justify-between text-[11px] font-semibold text-[#0038FF]">
+                            <div className="rounded-lg border border-[#F2D694] bg-white p-3 text-xs leading-relaxed text-slate-700">
+                              <div className="mb-1 flex items-center justify-between text-[11px] font-semibold text-[#A16B12]">
                                 <span>
                                   Verified Citation Preview — matching &ldquo;
                                   {activeFact}&rdquo;
@@ -1236,7 +1236,7 @@ export function EmailComposer() {
                                       i % 2 === 1 ? (
                                         <mark
                                           key={i}
-                                          className="rounded bg-blue-100 px-1 font-medium text-blue-900"
+                                          className="rounded bg-[#FEF7E6] px-1 font-medium text-[#111827]"
                                         >
                                           {part}
                                         </mark>
@@ -1262,7 +1262,7 @@ export function EmailComposer() {
                       <div className="h-48 w-full animate-pulse rounded-lg bg-slate-100" />
                     </div>
                   ) : !currentTouchData ? (
-                    <div className="rounded-xl border border-[#E5E7EB] bg-slate-50/70 p-6 text-center">
+                    <div className="rounded-xl border border-[#E7E5DF] bg-slate-50/70 p-6 text-center">
                       <p className="text-sm font-medium text-slate-800">
                         {touchError
                           ? `Could not generate follow-up: ${touchError}`
@@ -1274,7 +1274,7 @@ export function EmailComposer() {
                           setTouchError(null);
                           void handleRegenerate(activeDraft.tone, activeTouch);
                         }}
-                        className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#0038FF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#002ED6]"
+                        className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#111827] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1F2937]"
                       >
                         <Sparkles className="h-3.5 w-3.5" />
                         Generate Follow-Up
@@ -1293,12 +1293,12 @@ export function EmailComposer() {
                             onChange={(e) =>
                               updateTouchDraft({ subject: e.target.value })
                             }
-                            className="mt-1 w-full rounded-xl border border-[#E5E7EB] px-3 py-2 text-sm font-medium text-slate-900 outline-none focus:border-[#0038FF] focus:ring-1 focus:ring-[#0038FF]"
+                            className="mt-1 w-full rounded-xl border border-[#E7E5DF] px-3 py-2 text-sm font-medium text-slate-900 outline-none focus:border-[#C88A1E] focus:ring-1 focus:ring-[#C88A1E]"
                           />
                         </div>
 
                         {/* Formatting & Solid Blue Resume Pill Bar */}
-                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5E7EB] bg-slate-50/70 px-2.5 py-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E7E5DF] bg-slate-50/70 px-2.5 py-1.5">
                           <div className="flex items-center gap-1 text-slate-600">
                             <button
                               type="button"
@@ -1336,7 +1336,7 @@ export function EmailComposer() {
                             </button>
                           </div>
 
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0038FF] px-3 py-1 text-[11px] font-semibold text-white">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#111827] px-3 py-1 text-[11px] font-semibold text-white">
                             <Paperclip className="h-3 w-3" />
                             {userBg?.resumeFileName || "Resume.pdf"}
                           </span>
@@ -1352,7 +1352,7 @@ export function EmailComposer() {
                             onChange={(e) =>
                               updateTouchDraft({ body: e.target.value })
                             }
-                            className="mt-1 w-full rounded-xl border border-[#E5E7EB] p-3 text-sm leading-relaxed text-slate-800 outline-none focus:border-[#0038FF] focus:ring-1 focus:ring-[#0038FF]"
+                            className="mt-1 w-full rounded-xl border border-[#E7E5DF] p-3 text-sm leading-relaxed text-slate-800 outline-none focus:border-[#C88A1E] focus:ring-1 focus:ring-[#C88A1E]"
                           />
                         </div>
                       </div>
@@ -1372,7 +1372,7 @@ export function EmailComposer() {
                     <button
                       type="button"
                       onClick={() => setShowSelfSmtp((v) => !v)}
-                      className="font-medium text-[#0038FF] hover:underline"
+                      className="font-medium text-[#A16B12] hover:underline"
                     >
                       {showSelfSmtp
                         ? "Hide Self-Email Test"
@@ -1381,13 +1381,13 @@ export function EmailComposer() {
                   </div>
 
                   {showSelfSmtp && (
-                    <div className="flex flex-col gap-2 rounded-xl border border-[#E5E7EB] bg-slate-50 p-3 sm:flex-row sm:items-center">
+                    <div className="flex flex-col gap-2 rounded-xl border border-[#E7E5DF] bg-slate-50 p-3 sm:flex-row sm:items-center">
                       <input
                         type="email"
                         value={selfEmail}
                         onChange={(e) => setSelfEmail(e.target.value)}
                         placeholder="your.email@example.com"
-                        className="h-9 flex-1 rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs text-slate-900 outline-none focus:border-[#0038FF]"
+                        className="h-9 flex-1 rounded-lg border border-[#E7E5DF] bg-white px-3 text-xs text-slate-900 outline-none focus:border-[#C88A1E]"
                       />
                       <button
                         type="button"
@@ -1408,7 +1408,7 @@ export function EmailComposer() {
                         type="button"
                         onClick={handleDeleteDraft}
                         aria-label="Delete draft"
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-2 text-xs font-medium text-red-600 hover:bg-red-50"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#E7E5DF] bg-white px-2.5 py-2 text-xs font-medium text-red-600 hover:bg-red-50"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -1416,7 +1416,7 @@ export function EmailComposer() {
                       <button
                         type="button"
                         onClick={handleSaveDraft}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#E7E5DF] bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                       >
                         <Save className="h-3.5 w-3.5" />
                         {savedNotice ? "Saved!" : "Save"}
@@ -1431,7 +1431,7 @@ export function EmailComposer() {
                               void navigator.clipboard?.writeText(txt);
                               toast("Copied subject & body to clipboard");
                             }}
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#E7E5DF] bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                           >
                             <Copy className="h-3.5 w-3.5" />
                             Copy
@@ -1441,7 +1441,7 @@ export function EmailComposer() {
                             href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(activeDraft.founder.emailPatterns[0]?.email || "")}&su=${encodeURIComponent(currentTouchData.subject)}&body=${encodeURIComponent(currentTouchData.body)}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#E7E5DF] bg-white px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
                             Gmail
@@ -1455,7 +1455,7 @@ export function EmailComposer() {
                         <button
                           type="button"
                           onClick={handleNextDraft}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#E7E5DF] bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
                         >
                           Next Draft
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -1465,7 +1465,7 @@ export function EmailComposer() {
                       <button
                         type="button"
                         onClick={() => setSchedulerOpen(true)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-[#0038FF] hover:bg-blue-100"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#F2D694] bg-[#FEF7E6] px-3 py-2 text-xs font-semibold text-[#A16B12] hover:bg-[#FEF7E6]"
                       >
                         <CalendarClock className="h-3.5 w-3.5" />
                         Schedule
@@ -1475,7 +1475,7 @@ export function EmailComposer() {
                         type="button"
                         disabled={isSending || isGenerating}
                         onClick={() => handleSendTest("ethereal")}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0038FF] px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#002ED6] disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#111827] px-3.5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#1F2937] disabled:opacity-50"
                       >
                         {isSending ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1524,13 +1524,13 @@ export function EmailComposer() {
               }`}
             >
               {activeDraft && (
-                <div className="sticky top-20 space-y-4 rounded-2xl border border-[#E5E7EB] bg-white p-4">
+                <div className="sticky top-20 space-y-4 rounded-2xl border border-[#E7E5DF] bg-white p-4">
                   <div>
                     <div className="flex items-center justify-between">
                       <h3 className="text-sm font-semibold text-slate-900">
                         {activeDraft.founder.name}
                       </h3>
-                      <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-[#0038FF]">
+                      <span className="rounded-full bg-[#FEF7E6] px-2 py-0.5 text-[11px] font-semibold text-[#A16B12]">
                         {activeDraft.matchScore}
                       </span>
                     </div>
@@ -1542,7 +1542,7 @@ export function EmailComposer() {
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-[#E5E7EB] bg-slate-50/70 p-3 text-xs text-slate-700">
+                  <div className="rounded-xl border border-[#E7E5DF] bg-slate-50/70 p-3 text-xs text-slate-700">
                     <p className="font-semibold text-slate-900">Recent Hook</p>
                     <p className="mt-1 leading-relaxed text-slate-600">
                       {activeDraft.founder.recentHook}
@@ -1557,7 +1557,7 @@ export function EmailComposer() {
                       {activeDraft.matchReasons.map((r) => (
                         <span
                           key={r}
-                          className="rounded border border-[#E5E7EB] bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-700"
+                          className="rounded border border-[#E7E5DF] bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-700"
                         >
                           {r}
                         </span>
@@ -1570,7 +1570,7 @@ export function EmailComposer() {
                     onClick={() =>
                       setDrawerMatch(matchesMap[activeDraft.founderId] || null)
                     }
-                    className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#E7E5DF] bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     Open Full Profile &amp; MX Check

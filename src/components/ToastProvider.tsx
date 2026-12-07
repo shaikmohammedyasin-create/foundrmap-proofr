@@ -56,7 +56,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               item.variant === "error"
                 ? "border-red-200 bg-red-50 text-red-900"
                 : item.variant === "info"
-                  ? "border-blue-200 bg-blue-50 text-blue-900"
+                  ? "border-[#F2D694] bg-[#FEF7E6] text-[#111827]"
                   : "border-emerald-200 bg-white text-slate-900"
             }`}
           >
@@ -64,7 +64,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               {item.variant === "error" ? (
                 <AlertCircle className="h-4 w-4 shrink-0 text-red-600" />
               ) : item.variant === "info" ? (
-                <Info className="h-4 w-4 shrink-0 text-blue-600" />
+                <Info className="h-4 w-4 shrink-0 text-[#A16B12]" />
               ) : (
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
               )}

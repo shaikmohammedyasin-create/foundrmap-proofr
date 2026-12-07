@@ -69,9 +69,9 @@ export default function ProfilePage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#E5E7EB] pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#E7E5DF] pb-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#0038FF]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#A16B12]">
             Profile &amp; Settings
           </p>
           <h1 className="mt-0.5 text-2xl font-semibold tracking-tight text-slate-900">
@@ -85,7 +85,7 @@ export default function ProfilePage() {
         <div className="flex items-center gap-2">
           <Link
             href="/onboarding"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E5DF] bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
           >
             <Upload className="h-3.5 w-3.5" />
             Replace Resume
@@ -103,9 +103,9 @@ export default function ProfilePage() {
 
       {/* System Status Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-4">
+        <div className="rounded-2xl border border-[#E7E5DF] bg-white p-4">
           <div className="flex items-center gap-2 text-xs font-semibold text-slate-900">
-            <Sparkles className="h-4 w-4 text-[#0038FF]" />
+            <Sparkles className="h-4 w-4 text-[#A16B12]" />
             Active AI Engine: {aiMode}
           </div>
           <p className="mt-1 text-xs text-slate-500">
@@ -127,10 +127,10 @@ export default function ProfilePage() {
       </div>
 
       {/* Parsed Resume & Editable Facts */}
-      <div className="space-y-4 rounded-2xl border border-[#E5E7EB] bg-white p-5">
+      <div className="space-y-4 rounded-2xl border border-[#E7E5DF] bg-white p-5">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-            <FileText className="h-4 w-4 text-[#0038FF]" />
+            <FileText className="h-4 w-4 text-[#A16B12]" />
             <span>{bg.resumeFileName || "No resume uploaded"}</span>
           </div>
           <span className="text-xs text-slate-500">Auto-saved locally</span>
@@ -190,7 +190,7 @@ export default function ProfilePage() {
       </div>
 
       {/* Target Domains, Roles & Builder Background */}
-      <div className="space-y-4 rounded-2xl border border-[#E5E7EB] bg-white p-5">
+      <div className="space-y-4 rounded-2xl border border-[#E7E5DF] bg-white p-5">
         <div className="border-b border-slate-100 pb-3">
           <h2 className="text-sm font-semibold text-slate-900">
             Outreach Preferences &amp; Builder Context
@@ -238,7 +238,7 @@ export default function ProfilePage() {
               }))
             }
             placeholder="Describe what you build, hackathons, open-source work, or projects..."
-            className="mt-1.5 w-full rounded-xl border border-[#E5E7EB] p-3 text-xs text-slate-800 outline-none focus:border-[#0038FF] focus:ring-1 focus:ring-[#0038FF]"
+            className="mt-1.5 w-full rounded-xl border border-[#E7E5DF] p-3 text-xs text-slate-800 outline-none focus:border-[#C88A1E] focus:ring-1 focus:ring-[#C88A1E]"
           />
         </div>
       </div>

@@ -10,14 +10,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (isLanding) {
     return (
-      <div className="min-h-screen overflow-x-hidden bg-white text-slate-900">
+      <div className="min-h-screen overflow-x-hidden bg-[#FCFBF7] text-[#111827]">
         {children}
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#F8FAFC] text-slate-900">
+    <div className="min-h-screen overflow-x-hidden bg-[#FCFBF7] text-[#111827]">
       <Navbar />
       <main className="mx-auto max-w-7xl overflow-x-hidden px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pb-8">
         {children}

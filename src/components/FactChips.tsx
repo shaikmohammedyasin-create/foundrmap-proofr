@@ -36,7 +36,7 @@ export function FactChips({
 
   const chipStyle =
     tone === "blue"
-      ? "border-blue-200 bg-blue-50/70 text-blue-800"
+      ? "border-[#F2D694] bg-[#FEF7E6]/70 text-[#784F0B]"
       : "border-slate-200 bg-slate-50 text-slate-700";
 
   return (
@@ -47,7 +47,7 @@ export function FactChips({
           <button
             type="button"
             onClick={() => setAdding(true)}
-            className="inline-flex items-center gap-0.5 text-[11px] font-medium text-blue-600 hover:text-blue-700"
+            className="inline-flex items-center gap-0.5 text-[11px] font-medium text-[#A16B12] hover:text-[#784F0B]"
           >
             <Plus className="h-3 w-3" />
             Add
@@ -94,12 +94,12 @@ export function FactChips({
               }}
               placeholder={placeholder}
               autoFocus
-              className="h-6 w-36 rounded border border-blue-300 bg-white px-2 text-xs text-slate-900 outline-none focus:ring-1 focus:ring-blue-500"
+              className="h-6 w-36 rounded border border-[#C88A1E] bg-white px-2 text-xs text-slate-900 outline-none focus:ring-1 focus:ring-[#C88A1E]"
             />
             <button
               type="button"
               onClick={handleAdd}
-              className="rounded bg-blue-600 px-2 py-0.5 text-[11px] font-medium text-white hover:bg-blue-700"
+              className="rounded bg-[#111827] px-2 py-0.5 text-[11px] font-medium text-white hover:bg-[#1F2937]"
             >
               Save
             </button>

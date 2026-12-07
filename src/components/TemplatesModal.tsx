@@ -118,26 +118,26 @@ export function TemplatesModal({
           </div>
 
           {creating && (
-            <div className="space-y-3 rounded-xl border border-blue-200 bg-blue-50/40 p-4">
+            <div className="space-y-3 rounded-xl border border-[#F2D694] bg-[#FEF7E6]/70 p-4">
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Template name (e.g. YC Founder Warm Intro)"
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 outline-none focus:border-blue-500"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 outline-none focus:border-[#C88A1E]"
               />
               <input
                 type="text"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="Subject line..."
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-blue-500"
+                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 outline-none focus:border-[#C88A1E]"
               />
               <textarea
                 rows={5}
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 bg-white p-2.5 text-xs leading-relaxed text-slate-800 outline-none focus:border-blue-500"
+                className="w-full rounded-lg border border-slate-200 bg-white p-2.5 text-xs leading-relaxed text-slate-800 outline-none focus:border-[#C88A1E]"
               />
               <div className="flex justify-end gap-2">
                 <button
@@ -150,7 +150,7 @@ export function TemplatesModal({
                 <button
                   type="button"
                   onClick={handleSaveNew}
-                  className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+                  className="rounded-lg bg-[#111827] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1F2937]"
                 >
                   Save Template
                 </button>
@@ -175,7 +175,7 @@ export function TemplatesModal({
                           Starter
                         </span>
                       ) : (
-                        <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium text-blue-700">
+                        <span className="rounded bg-[#FEF7E6] px-1.5 py-0.5 text-[10px] font-medium text-[#784F0B]">
                           Custom
                         </span>
                       )}
@@ -201,7 +201,7 @@ export function TemplatesModal({
                         onApplyTemplate(tpl);
                         onClose();
                       }}
-                      className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#111827] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#1F2937]"
                     >
                       <Check className="h-3.5 w-3.5" />
                       Apply

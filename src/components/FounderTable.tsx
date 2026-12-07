@@ -296,7 +296,7 @@ export function FounderTable() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#0038FF]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#A16B12]">
             People
           </p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
@@ -312,7 +312,7 @@ export function FounderTable() {
         </div>
 
         <div className="flex items-center gap-2 text-xs text-slate-500">
-          <Sparkles className="h-3.5 w-3.5 text-[#0038FF]" />
+          <Sparkles className="h-3.5 w-3.5 text-[#A16B12]" />
           <span>{matches.length} ranked for you</span>
         </div>
       </div>
@@ -326,7 +326,7 @@ export function FounderTable() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search founder, startup, or stack..."
-            className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-xs text-slate-900 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-xs text-slate-900 outline-none focus:border-[#C88A1E] focus:ring-1 focus:ring-[#C88A1E]"
           />
         </div>
 
@@ -336,7 +336,7 @@ export function FounderTable() {
             value={city}
             onChange={(e) => setCity(e.target.value)}
             aria-label="Filter by city"
-            className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 outline-none focus:border-blue-500"
+            className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 outline-none focus:border-[#C88A1E]"
           >
             <option value="All">All Cities</option>
             {facets.cities.map((c) => (
@@ -350,7 +350,7 @@ export function FounderTable() {
             value={sector}
             onChange={(e) => setSector(e.target.value)}
             aria-label="Filter by sector"
-            className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 outline-none focus:border-blue-500"
+            className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 outline-none focus:border-[#C88A1E]"
           >
             <option value="All">All Sectors</option>
             {facets.sectors.map((s) => (
@@ -364,7 +364,7 @@ export function FounderTable() {
             value={stage}
             onChange={(e) => setStage(e.target.value)}
             aria-label="Filter by stage"
-            className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 outline-none focus:border-blue-500"
+            className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 outline-none focus:border-[#C88A1E]"
           >
             <option value="All">All Stages</option>
             {facets.stages.map((st) => (
@@ -390,7 +390,7 @@ export function FounderTable() {
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as "score" | "stage")}
             aria-label="Sort by"
-            className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 outline-none focus:border-blue-500"
+            className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 outline-none focus:border-[#C88A1E]"
           >
             <option value="score">Sort: Best Match Score</option>
             <option value="stage">Sort: Company Stage</option>
@@ -400,7 +400,7 @@ export function FounderTable() {
             type="button"
             disabled={batchVerifying || loading || matches.length === 0}
             onClick={handleBatchVerifyTop5}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100 disabled:opacity-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#F2D694] bg-[#FEF7E6] px-3 text-xs font-semibold text-[#784F0B] transition-colors hover:bg-[#FEF7E6] disabled:opacity-50"
           >
             {batchVerifying ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -435,10 +435,10 @@ export function FounderTable() {
       </div>
 
       {liveTesterOpen && (
-        <div className="space-y-3 rounded-xl border border-blue-200 bg-blue-50/40 p-4">
+        <div className="space-y-3 rounded-xl border border-[#F2D694] bg-[#FEF7E6]/70 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-blue-900">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#111827]">
                 Live Multi-Signal Email Discovery Waterfall ($0)
               </h2>
               <p className="text-[11px] text-slate-600">
@@ -458,7 +458,7 @@ export function FounderTable() {
               onChange={(e) => setTestFounderName(e.target.value)}
               placeholder="First name (e.g. Soham)"
               aria-label="Test founder first name"
-              className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-900 outline-none focus:border-[#0038FF] sm:w-40"
+              className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-900 outline-none focus:border-[#C88A1E] sm:w-40"
             />
             <input
               type="text"
@@ -466,7 +466,7 @@ export function FounderTable() {
               onChange={(e) => setTestLastName(e.target.value)}
               placeholder="Last name (optional)"
               aria-label="Test founder last name"
-              className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-900 outline-none focus:border-[#0038FF] sm:w-40"
+              className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-900 outline-none focus:border-[#C88A1E] sm:w-40"
             />
             <input
               type="text"
@@ -474,12 +474,12 @@ export function FounderTable() {
               onChange={(e) => setTestDomain(e.target.value)}
               placeholder="Company domain (e.g. composio.dev)"
               aria-label="Test company domain"
-              className="h-9 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-900 outline-none focus:border-[#0038FF]"
+              className="h-9 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-900 outline-none focus:border-[#C88A1E]"
             />
             <button
               type="submit"
               disabled={testRunning}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[#0038FF] px-4 text-xs font-semibold text-white hover:bg-[#002ED6] disabled:opacity-50"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[#111827] px-4 text-xs font-semibold text-white hover:bg-[#1F2937] disabled:opacity-50"
             >
               {testRunning ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -528,7 +528,7 @@ export function FounderTable() {
                     preset.domain
                   );
                 }}
-                className="rounded-full border border-blue-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#0038FF] transition-colors hover:bg-blue-50 disabled:opacity-50"
+                className="rounded-full border border-[#F2D694] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#A16B12] transition-colors hover:bg-[#FEF7E6] disabled:opacity-50"
               >
                 {preset.label}
               </button>
@@ -542,14 +542,14 @@ export function FounderTable() {
       {/* Mobile Card List (< md) */}
       <div className="space-y-2.5 md:hidden">
         {loading ? (
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
+          <div className="rounded-2xl border border-[#E7E5DF] bg-white p-6">
             <BlueGridLoader
               title="Finding founders for you"
               subtitle="Ranking profiles..."
             />
           </div>
         ) : matches.length === 0 ? (
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 text-center text-sm text-slate-500">
+          <div className="rounded-2xl border border-[#E7E5DF] bg-white p-6 text-center text-sm text-slate-500">
             No founders match your current filters.
           </div>
         ) : (
@@ -566,8 +566,8 @@ export function FounderTable() {
                 onClick={() => setActiveMatch(m)}
                 className={`rounded-2xl border bg-white p-4 transition-colors ${
                   isSelected
-                    ? "border-l-4 border-[#0038FF] bg-blue-50/40"
-                    : "border-[#E5E7EB]"
+                    ? "border-l-4 border-[#C88A1E] bg-[#FEF7E6]/70"
+                    : "border-[#E7E5DF]"
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -581,13 +581,13 @@ export function FounderTable() {
                       aria-label={`Select ${m.founder.name}`}
                       className={`mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                         isSelected
-                          ? "border-[#0038FF] bg-[#0038FF] text-white"
+                          ? "border-[#C88A1E] bg-[#111827] text-white"
                           : "border-slate-300 bg-white"
                       }`}
                     >
                       {isSelected && <Check className="h-3 w-3" />}
                     </button>
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-[#0038FF]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FEF7E6] text-xs font-semibold text-[#A16B12]">
                       {initials}
                     </span>
                     <div>
@@ -604,14 +604,14 @@ export function FounderTable() {
                       <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-600">
                         {m.matchReasons.map((reason) => (
                           <span key={reason} className="inline-flex items-center gap-1">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#0038FF]" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#C88A1E]" />
                             {reason}
                           </span>
                         ))}
                       </div>
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-[#0038FF]">
+                  <span className="shrink-0 rounded-full bg-[#FEF7E6] px-2.5 py-0.5 text-xs font-semibold text-[#A16B12]">
                     {m.score}
                   </span>
                 </div>
@@ -631,7 +631,7 @@ export function FounderTable() {
                   <button
                     type="button"
                     onClick={() => setActiveMatch(m)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#E7E5DF] bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     Profile
@@ -639,7 +639,7 @@ export function FounderTable() {
                   <button
                     type="button"
                     onClick={() => handleDraftSingle(m)}
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#0038FF] px-2.5 py-1 text-xs font-medium text-white"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[#111827] px-2.5 py-1 text-xs font-medium text-white"
                   >
                     <Mail className="h-3.5 w-3.5" />
                     Draft
@@ -652,7 +652,7 @@ export function FounderTable() {
       </div>
 
       {/* Main Ranked Table (md+) */}
-      <div className="hidden overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-2xs md:block">
+      <div className="hidden overflow-hidden rounded-2xl border border-[#E7E5DF] bg-white shadow-2xs md:block">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
@@ -664,7 +664,7 @@ export function FounderTable() {
                     aria-label="Select all visible founders"
                     className={`flex h-4 w-4 items-center justify-center rounded border ${
                       allVisibleSelected
-                        ? "border-blue-600 bg-blue-600 text-white"
+                        ? "border-[#111827] bg-[#111827] text-white"
                         : "border-slate-300 bg-white"
                     }`}
                   >
@@ -726,7 +726,7 @@ export function FounderTable() {
                       key={m.founder.id}
                       onClick={() => setActiveMatch(m)}
                       className={`cursor-pointer transition-colors hover:bg-slate-50/90 ${
-                        isSelected ? "bg-blue-50/40" : ""
+                        isSelected ? "bg-[#FEF7E6]/70" : ""
                       }`}
                     >
                       <td
@@ -741,7 +741,7 @@ export function FounderTable() {
                           aria-label={`Select ${m.founder.name}`}
                           className={`flex h-4 w-4 items-center justify-center rounded border ${
                             isSelected
-                              ? "border-blue-600 bg-blue-600 text-white"
+                              ? "border-[#111827] bg-[#111827] text-white"
                               : "border-slate-300 bg-white"
                           }`}
                         >
@@ -787,7 +787,7 @@ export function FounderTable() {
                         <span
                           className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                             m.score >= 75
-                              ? "bg-blue-50 text-blue-700 ring-1 ring-blue-200"
+                              ? "bg-[#FEF7E6] text-[#784F0B] ring-1 ring-[#F2D694]"
                               : m.score >= 55
                                 ? "bg-slate-100 text-slate-800"
                                 : "bg-slate-50 text-slate-600"
@@ -824,7 +824,7 @@ export function FounderTable() {
                           <button
                             type="button"
                             onClick={() => handleDraftSingle(m)}
-                            className="inline-flex items-center gap-1 rounded-md bg-blue-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-blue-700"
+                            className="inline-flex items-center gap-1 rounded-md bg-[#111827] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#1F2937]"
                           >
                             <Mail className="h-3.5 w-3.5" />
                             Draft
@@ -842,14 +842,14 @@ export function FounderTable() {
 
       {/* Sticky Floating Bottom Selection Bar (above mobile 6-tab bar) */}
       {selectedIds.length > 0 && (
-        <div className="fixed bottom-16 left-1/2 z-30 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center justify-between gap-4 rounded-2xl border border-[#E5E7EB] bg-white px-4 py-2.5 shadow-xl lg:bottom-5">
+        <div className="fixed bottom-16 left-1/2 z-30 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center justify-between gap-4 rounded-2xl border border-[#E7E5DF] bg-white px-4 py-2.5 shadow-xl lg:bottom-5">
           <span className="text-xs font-semibold text-slate-800">
             {selectedIds.length} selected
           </span>
           <button
             type="button"
             onClick={handleGenerateBulk}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0038FF] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#002ED6]"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#111827] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#1F2937]"
           >
             Generate emails
             <ArrowRight className="h-3.5 w-3.5" />
@@ -901,7 +901,7 @@ export function FounderTable() {
                     value={newName}
                     onChange={(e) => setNewName(e.target.value)}
                     placeholder="e.g. Riya Mehta"
-                    className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-blue-500"
+                    className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-[#C88A1E]"
                   />
                 </div>
                 <div>
@@ -909,7 +909,7 @@ export function FounderTable() {
                   <input
                     value={newRole}
                     onChange={(e) => setNewRole(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-blue-500"
+                    className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-[#C88A1E]"
                   />
                 </div>
               </div>
@@ -922,7 +922,7 @@ export function FounderTable() {
                     value={newCompany}
                     onChange={(e) => setNewCompany(e.target.value)}
                     placeholder="e.g. FinStack"
-                    className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-blue-500"
+                    className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-[#C88A1E]"
                   />
                 </div>
                 <div>
@@ -932,7 +932,7 @@ export function FounderTable() {
                     value={newDomain}
                     onChange={(e) => setNewDomain(e.target.value)}
                     placeholder="e.g. finstack.in"
-                    className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-blue-500"
+                    className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-[#C88A1E]"
                   />
                 </div>
               </div>
@@ -943,7 +943,7 @@ export function FounderTable() {
                   <input
                     value={newCity}
                     onChange={(e) => setNewCity(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-blue-500"
+                    className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-[#C88A1E]"
                   />
                 </div>
                 <div>
@@ -951,7 +951,7 @@ export function FounderTable() {
                   <select
                     value={newSector}
                     onChange={(e) => setNewSector(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 outline-none focus:border-blue-500"
+                    className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 outline-none focus:border-[#C88A1E]"
                   >
                     <option value="AI/GenAI">AI/GenAI</option>
                     <option value="Developer Tools">Developer Tools</option>
@@ -970,7 +970,7 @@ export function FounderTable() {
                 <input
                   value={newTech}
                   onChange={(e) => setNewTech(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-blue-500"
+                  className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-[#C88A1E]"
                 />
               </div>
 
@@ -982,7 +982,7 @@ export function FounderTable() {
                   value={newHook}
                   onChange={(e) => setNewHook(e.target.value)}
                   placeholder="e.g. Launched open-source SDK for UPI reconciliation"
-                  className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-blue-500"
+                  className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-2 outline-none focus:border-[#C88A1E]"
                 />
               </div>
 
@@ -996,7 +996,7 @@ export function FounderTable() {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700"
+                  className="rounded-lg bg-[#111827] px-4 py-2 font-semibold text-white hover:bg-[#1F2937]"
                 >
                   Add &amp; Rank
                 </button>

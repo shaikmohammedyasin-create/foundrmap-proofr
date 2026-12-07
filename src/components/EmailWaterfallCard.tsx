@@ -17,9 +17,9 @@ export function EmailWaterfallCard({
           <span
             className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
               result.deliverabilityScore >= 75
-                ? "bg-blue-600 text-white"
+                ? "bg-[#111827] text-white"
                 : result.deliverabilityScore >= 50
-                  ? "bg-blue-50 text-blue-800 ring-1 ring-blue-200"
+                  ? "bg-[#FEF7E6] text-[#784F0B] ring-1 ring-[#F2D694]"
                   : "bg-slate-200 text-slate-700"
             }`}
           >
@@ -79,7 +79,7 @@ export function EmailWaterfallCard({
               key={cand.email}
               className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 ${
                 isRecommended
-                  ? "border-blue-200 bg-white"
+                  ? "border-[#F2D694] bg-white"
                   : "border-slate-200/80 bg-white/70"
               }`}
             >
@@ -88,7 +88,7 @@ export function EmailWaterfallCard({
                   {cand.email}
                 </span>
                 {idx === 0 && (
-                  <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold text-blue-700">
+                  <span className="rounded bg-[#FEF7E6] px-1.5 py-0.5 text-[10px] font-semibold text-[#784F0B]">
                     #1 Recommended
                   </span>
                 )}

@@ -286,14 +286,14 @@ export function OnboardingFlow() {
       {/* Top Horizontal Step Progress Bar */}
       <div className="h-1 w-full overflow-hidden rounded-full bg-slate-200">
         <div
-          className="h-full rounded-full bg-[#0038FF] transition-all duration-300"
+          className="h-full rounded-full bg-[#C88A1E] transition-all duration-300"
           style={{ width: bg.resumeFileName ? "100%" : "45%" }}
         />
       </div>
 
       <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#0038FF]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#A16B12]">
             Step 1 of 4
           </p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
@@ -307,7 +307,7 @@ export function OnboardingFlow() {
         <button
           type="button"
           onClick={handleLoadSample}
-          className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100"
+          className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[#F2D694] bg-[#FEF7E6] px-3.5 py-2 text-xs font-semibold text-[#784F0B] transition-colors hover:bg-[#FEF7E6]"
         >
           <Sparkles className="h-3.5 w-3.5" />
           Load Sample Student Profile (1-Click Demo)
@@ -363,7 +363,7 @@ export function OnboardingFlow() {
                 }}
                 className={`mt-3 flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-4 py-7 text-center transition-colors ${
                   dragActive
-                    ? "border-blue-500 bg-blue-50/50"
+                    ? "border-[#C88A1E] bg-[#FEF7E6]/70"
                     : "border-slate-200 bg-slate-50/50 hover:border-slate-300"
                 }`}
               >
@@ -377,7 +377,7 @@ export function OnboardingFlow() {
                   }}
                 />
                 {isParsing ? (
-                  <div className="flex items-center gap-2 text-sm font-medium text-blue-600">
+                  <div className="flex items-center gap-2 text-sm font-medium text-[#A16B12]">
                     <Loader2 className="h-4 w-4 animate-spin" />
                     Extracting structured facts locally...
                   </div>
@@ -386,7 +386,7 @@ export function OnboardingFlow() {
                     <Upload className="h-6 w-6 text-slate-400" />
                     <p className="mt-2 text-sm font-medium text-slate-700">
                       Drag and drop anywhere or{" "}
-                      <span className="text-[#0038FF] underline">upload</span>
+                      <span className="text-[#A16B12] underline">upload</span>
                     </p>
                     <p className="mt-1 text-xs text-slate-500">
                       PDF up to 5 MB — parsed locally with unpdf
@@ -401,7 +401,7 @@ export function OnboardingFlow() {
                   value={pasteText}
                   onChange={(e) => setPasteText(e.target.value)}
                   placeholder="Paste your resume text here (education, internships, skills, projects)..."
-                  className="w-full rounded-lg border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-800 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                  className="w-full rounded-lg border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-800 outline-none focus:border-[#C88A1E] focus:ring-1 focus:ring-[#C88A1E]"
                 />
                 <div className="flex justify-end">
                   <button
@@ -422,14 +422,14 @@ export function OnboardingFlow() {
             )}
 
             {isParsing && (
-              <div className="mt-3 space-y-1.5 rounded-xl border border-blue-100 bg-blue-50/60 p-3">
-                <div className="flex items-center justify-between text-xs font-medium text-blue-900">
+              <div className="mt-3 space-y-1.5 rounded-xl border border-[#F2D694] bg-[#FEF7E6]/70 p-3">
+                <div className="flex items-center justify-between text-xs font-medium text-[#111827]">
                   <span>Uploading &amp; parsing locally...</span>
                   <span>{uploadProgress}%</span>
                 </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-blue-100">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#FEF7E6]">
                   <div
-                    className="h-full rounded-full bg-[#0038FF] transition-all duration-300"
+                    className="h-full rounded-full bg-[#C88A1E] transition-all duration-300"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
@@ -487,7 +487,7 @@ export function OnboardingFlow() {
                     updateBg((prev) => ({ ...prev, name: e.target.value }))
                   }
                   placeholder="e.g., Aarav Sharma"
-                  className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                  className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none focus:border-[#C88A1E] focus:ring-1 focus:ring-[#C88A1E]"
                 />
               </div>
               <div>
@@ -505,7 +505,7 @@ export function OnboardingFlow() {
                     )
                   }
                   placeholder="e.g., B.Tech CSE, Guntur / Bengaluru"
-                  className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                  className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none focus:border-[#C88A1E] focus:ring-1 focus:ring-[#C88A1E]"
                 />
               </div>
             </div>
@@ -525,7 +525,7 @@ export function OnboardingFlow() {
                   )
                 }
                 placeholder="e.g., Building open-source developer tools, LLM agent evals, and Next.js + FastAPI side projects."
-                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none focus:border-[#C88A1E] focus:ring-1 focus:ring-[#C88A1E]"
               />
             </div>
 
@@ -543,7 +543,7 @@ export function OnboardingFlow() {
                       onClick={() => toggleDomain(domain)}
                       className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                         selected
-                          ? "border-blue-600 bg-blue-600 text-white"
+                          ? "border-[#111827] bg-[#111827] text-white"
                           : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                       }`}
                     >
@@ -564,7 +564,7 @@ export function OnboardingFlow() {
                     }
                   }}
                   placeholder="Add domain (e.g., ClimateTech)"
-                  className="h-8 w-56 rounded-lg border border-slate-200 px-2.5 text-xs text-slate-900 outline-none focus:border-blue-500"
+                  className="h-8 w-56 rounded-lg border border-slate-200 px-2.5 text-xs text-slate-900 outline-none focus:border-[#C88A1E]"
                 />
                 <button
                   type="button"
@@ -734,7 +734,7 @@ export function OnboardingFlow() {
               <button
                 type="button"
                 onClick={handleContinue}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-700"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#111827] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#1F2937]"
               >
                 Find Matching Founders
                 <ArrowRight className="h-4 w-4" />

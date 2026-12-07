@@ -269,9 +269,9 @@ export default function MeetingsPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#E5E7EB] pb-4">
+      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#E7E5DF] pb-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#0038FF]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#A16B12]">
             Meetings
           </p>
           <h1 className="mt-0.5 text-2xl font-semibold tracking-tight text-slate-900">
@@ -286,7 +286,7 @@ export default function MeetingsPage() {
         <button
           type="button"
           onClick={() => openAddModal(selectedDate || undefined)}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#0038FF] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#002ED6]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#111827] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#1F2937]"
         >
           <Plus className="h-4 w-4" />
           Add Meeting
@@ -294,10 +294,10 @@ export default function MeetingsPage() {
       </div>
 
       {/* Monthly Calendar Card */}
-      <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-2xs">
+      <div className="rounded-2xl border border-[#E7E5DF] bg-white p-5 shadow-2xs">
         <div className="flex items-center justify-between pb-4">
           <div className="flex items-center gap-2">
-            <CalendarIcon className="h-4 w-4 text-[#0038FF]" />
+            <CalendarIcon className="h-4 w-4 text-[#A16B12]" />
             <h2 className="text-base font-semibold text-slate-900">
               {MONTHS[month]} {year}
             </h2>
@@ -308,7 +308,7 @@ export default function MeetingsPage() {
               <button
                 type="button"
                 onClick={() => setSelectedDate(null)}
-                className="mr-2 rounded-lg border border-[#E5E7EB] px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                className="mr-2 rounded-lg border border-[#E7E5DF] px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"
               >
                 Show all dates
               </button>
@@ -317,7 +317,7 @@ export default function MeetingsPage() {
               type="button"
               onClick={prevMonth}
               aria-label="Previous month"
-              className="rounded-lg border border-[#E5E7EB] p-1.5 text-slate-600 hover:bg-slate-50"
+              className="rounded-lg border border-[#E7E5DF] p-1.5 text-slate-600 hover:bg-slate-50"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -325,7 +325,7 @@ export default function MeetingsPage() {
               type="button"
               onClick={nextMonth}
               aria-label="Next month"
-              className="rounded-lg border border-[#E5E7EB] p-1.5 text-slate-600 hover:bg-slate-50"
+              className="rounded-lg border border-[#E7E5DF] p-1.5 text-slate-600 hover:bg-slate-50"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -360,9 +360,9 @@ export default function MeetingsPage() {
                 }
                 className={`relative flex h-11 flex-col items-center justify-center rounded-xl font-medium transition-colors ${
                   isSelected
-                    ? "bg-[#0038FF] font-semibold text-white"
+                    ? "bg-[#111827] font-semibold text-white"
                     : hasMeeting
-                      ? "bg-blue-50/70 font-semibold text-slate-900 hover:bg-blue-100/70"
+                      ? "bg-[#FEF7E6]/70 font-semibold text-slate-900 hover:bg-[#FEF7E6]"
                       : "text-slate-700 hover:bg-slate-50"
                 }`}
               >
@@ -370,7 +370,7 @@ export default function MeetingsPage() {
                 {hasMeeting && (
                   <span
                     className={`mt-0.5 h-1.5 w-1.5 rounded-full ${
-                      isSelected ? "bg-white" : "bg-[#0038FF]"
+                      isSelected ? "bg-white" : "bg-[#C88A1E]"
                     }`}
                   />
                 )}
@@ -381,7 +381,7 @@ export default function MeetingsPage() {
       </div>
 
       {/* Upcoming Card */}
-      <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-2xs">
+      <div className="rounded-2xl border border-[#E7E5DF] bg-white p-5 shadow-2xs">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">
           <h2 className="text-sm font-semibold text-slate-900">
             {selectedDate ? `Meetings on ${selectedDate}` : "Upcoming"} (
@@ -407,7 +407,7 @@ export default function MeetingsPage() {
                   className="flex flex-col justify-between gap-3 py-3.5 sm:flex-row sm:items-center"
                 >
                   <div className="flex items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-[#0038FF]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FEF7E6] text-xs font-semibold text-[#A16B12]">
                       {initials}
                     </span>
                     <div>
@@ -418,7 +418,7 @@ export default function MeetingsPage() {
                         <span
                           className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                             m.status === "Upcoming"
-                              ? "bg-blue-50 text-[#0038FF]"
+                              ? "bg-[#FEF7E6] text-[#A16B12]"
                               : m.status === "Completed"
                                 ? "bg-emerald-50 text-emerald-700"
                                 : "bg-slate-100 text-slate-500"
@@ -431,7 +431,7 @@ export default function MeetingsPage() {
                         {m.role} · {m.company}
                       </p>
                       <p className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
-                        <Clock className="h-3 w-3 text-[#0038FF]" />
+                        <Clock className="h-3 w-3 text-[#A16B12]" />
                         {m.date} · {m.time}
                       </p>
                       {m.notes && (
@@ -444,7 +444,7 @@ export default function MeetingsPage() {
                     <button
                       type="button"
                       onClick={() => setPrepMeeting(m)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-[#0038FF] hover:bg-blue-100"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#F2D694] bg-[#FEF7E6] px-2.5 py-1.5 text-xs font-semibold text-[#A16B12] hover:bg-[#FEF7E6]"
                     >
                       <FileText className="h-3.5 w-3.5" />
                       Prep Brief
@@ -452,7 +452,7 @@ export default function MeetingsPage() {
                     <button
                       type="button"
                       onClick={() => handleDownloadIcs(m)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#E7E5DF] bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
                     >
                       <Download className="h-3.5 w-3.5" />
                       Download .ics
@@ -461,7 +461,7 @@ export default function MeetingsPage() {
                       type="button"
                       onClick={() => openEditModal(m)}
                       aria-label={`Edit ${m.founderName} meeting`}
-                      className="rounded-lg border border-[#E5E7EB] p-1.5 text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+                      className="rounded-lg border border-[#E7E5DF] p-1.5 text-slate-500 hover:bg-slate-50 hover:text-slate-900"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                     </button>
@@ -469,7 +469,7 @@ export default function MeetingsPage() {
                       type="button"
                       onClick={() => handleDelete(m.id)}
                       aria-label={`Delete ${m.founderName} meeting`}
-                      className="rounded-lg border border-[#E5E7EB] p-1.5 text-slate-500 hover:bg-red-50 hover:text-red-600"
+                      className="rounded-lg border border-[#E7E5DF] p-1.5 text-slate-500 hover:bg-red-50 hover:text-red-600"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -486,10 +486,10 @@ export default function MeetingsPage() {
         const prep = getPrepData(prepMeeting);
         return (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-[1px]">
-            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-2xl">
+            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E7E5DF] bg-white p-6 shadow-2xl">
               <div className="flex items-start justify-between border-b border-slate-100 pb-3">
                 <div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#0038FF]">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#A16B12]">
                     <Sparkles className="h-3.5 w-3.5" />
                     1-Page Coffee Chat Prep Brief
                   </span>
@@ -526,15 +526,15 @@ export default function MeetingsPage() {
                   )}
                 </div>
 
-                <div className="rounded-xl border border-blue-100 bg-blue-50/50 p-3.5">
-                  <p className="font-semibold text-blue-950">
+                <div className="rounded-xl border border-[#F2D694] bg-[#FEF7E6]/70 p-3.5">
+                  <p className="font-semibold text-[#111827]">
                     Your Top Shared Overlaps
                   </p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {prep.sharedTech.map((t) => (
                       <span
                         key={t}
-                        className="rounded-full bg-white px-2.5 py-0.5 font-medium text-[#0038FF] ring-1 ring-blue-200"
+                        className="rounded-full bg-white px-2.5 py-0.5 font-medium text-[#A16B12] ring-1 ring-[#F2D694]"
                       >
                         {t}
                       </span>
@@ -563,7 +563,7 @@ export default function MeetingsPage() {
                 <button
                   type="button"
                   onClick={() => handleDownloadIcs(prepMeeting)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7E5DF] px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                 >
                   <Download className="h-3.5 w-3.5" />
                   Download .ics
@@ -571,7 +571,7 @@ export default function MeetingsPage() {
                 <button
                   type="button"
                   onClick={() => setPrepMeeting(null)}
-                  className="rounded-lg bg-[#0038FF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#002ED6]"
+                  className="rounded-lg bg-[#111827] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1F2937]"
                 >
                   Done
                 </button>
@@ -584,7 +584,7 @@ export default function MeetingsPage() {
       {/* Add / Edit Meeting Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/30 p-4 backdrop-blur-[1px]">
-          <div className="w-full max-w-md rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl border border-[#E7E5DF] bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h2 className="text-base font-semibold text-slate-900">
                 {editingId ? "Edit Coffee Chat" : "Schedule Coffee Chat"}
@@ -610,7 +610,7 @@ export default function MeetingsPage() {
                     value={founderName}
                     onChange={(e) => setFounderName(e.target.value)}
                     placeholder="e.g. Soham Ganatra"
-                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-2.5 py-2 outline-none focus:border-[#0038FF]"
+                    className="mt-1 w-full rounded-lg border border-[#E7E5DF] px-2.5 py-2 outline-none focus:border-[#C88A1E]"
                   />
                 </div>
                 <div>
@@ -622,7 +622,7 @@ export default function MeetingsPage() {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="e.g. Composio"
-                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-2.5 py-2 outline-none focus:border-[#0038FF]"
+                    className="mt-1 w-full rounded-lg border border-[#E7E5DF] px-2.5 py-2 outline-none focus:border-[#C88A1E]"
                   />
                 </div>
               </div>
@@ -635,7 +635,7 @@ export default function MeetingsPage() {
                     required
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-2.5 py-2 outline-none focus:border-[#0038FF]"
+                    className="mt-1 w-full rounded-lg border border-[#E7E5DF] px-2.5 py-2 outline-none focus:border-[#C88A1E]"
                   />
                 </div>
                 <div>
@@ -644,7 +644,7 @@ export default function MeetingsPage() {
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
                     placeholder="4:00 PM IST"
-                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-2.5 py-2 outline-none focus:border-[#0038FF]"
+                    className="mt-1 w-full rounded-lg border border-[#E7E5DF] px-2.5 py-2 outline-none focus:border-[#C88A1E]"
                   />
                 </div>
               </div>
@@ -654,7 +654,7 @@ export default function MeetingsPage() {
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as MeetingStatus)}
-                  className="mt-1 w-full rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-2 outline-none focus:border-[#0038FF]"
+                  className="mt-1 w-full rounded-lg border border-[#E7E5DF] bg-white px-2.5 py-2 outline-none focus:border-[#C88A1E]"
                 >
                   <option value="Upcoming">Upcoming</option>
                   <option value="Completed">Completed</option>
@@ -669,7 +669,7 @@ export default function MeetingsPage() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Agenda or talking points..."
-                  className="mt-1 w-full rounded-lg border border-[#E5E7EB] p-2.5 outline-none focus:border-[#0038FF]"
+                  className="mt-1 w-full rounded-lg border border-[#E7E5DF] p-2.5 outline-none focus:border-[#C88A1E]"
                 />
               </div>
 
@@ -677,13 +677,13 @@ export default function MeetingsPage() {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-lg border border-[#E5E7EB] px-3.5 py-2 font-medium text-slate-700 hover:bg-slate-50"
+                  className="rounded-lg border border-[#E7E5DF] px-3.5 py-2 font-medium text-slate-700 hover:bg-slate-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#0038FF] px-4 py-2 font-semibold text-white hover:bg-[#002ED6]"
+                  className="rounded-lg bg-[#111827] px-4 py-2 font-semibold text-white hover:bg-[#1F2937]"
                 >
                   Save Meeting
                 </button>

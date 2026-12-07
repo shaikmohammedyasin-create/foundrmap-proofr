@@ -81,11 +81,11 @@ export function WeeklyScheduler({
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       {/* Top Bar */}
-      <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-4">
+      <div className="flex items-center justify-between border-b border-[#E7E5DF] pb-4">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-[#0038FF]"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 hover:text-[#A16B12]"
         >
           <ArrowLeft className="h-4 w-4" />
           {drafts.length} {drafts.length === 1 ? "email" : "emails"}
@@ -100,7 +100,7 @@ export function WeeklyScheduler({
       </div>
 
       {/* Scheduler Card */}
-      <div className="space-y-5 rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-xs sm:p-6">
+      <div className="space-y-5 rounded-2xl border border-[#E7E5DF] bg-white p-5 shadow-xs sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <h2 className="text-lg font-semibold text-slate-900">
@@ -110,14 +110,14 @@ export function WeeklyScheduler({
               This week · Mon–Sun
             </p>
           </div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-[#0038FF]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF7E6] px-2.5 py-1 text-[11px] font-semibold text-[#A16B12]">
             <Calendar className="h-3 w-3" />
             Weekly Cadence
           </span>
         </div>
 
         {/* Time Window & Daily Cap */}
-        <div className="grid grid-cols-1 gap-3 rounded-xl border border-[#E5E7EB] bg-slate-50/70 p-3.5 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 rounded-xl border border-[#E7E5DF] bg-slate-50/70 p-3.5 sm:grid-cols-3">
           <div>
             <label className="flex items-center gap-1 text-[11px] font-medium text-slate-500">
               <Clock className="h-3 w-3" /> Start Time
@@ -125,7 +125,7 @@ export function WeeklyScheduler({
             <select
               value={startTime}
               onChange={(e) => setStartTime(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800"
+              className="mt-1 w-full rounded-lg border border-[#E7E5DF] bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800"
             >
               <option value="9:30 AM">9:30 AM</option>
               <option value="10:15 AM">10:15 AM</option>
@@ -139,7 +139,7 @@ export function WeeklyScheduler({
             <select
               value={endTime}
               onChange={(e) => setEndTime(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800"
+              className="mt-1 w-full rounded-lg border border-[#E7E5DF] bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800"
             >
               <option value="1:00 PM IST">1:00 PM IST</option>
               <option value="2:15 PM IST">2:15 PM IST</option>
@@ -156,13 +156,13 @@ export function WeeklyScheduler({
               max={25}
               value={dailyCap}
               onChange={(e) => setDailyCap(Number(e.target.value) || 5)}
-              className="mt-1 w-full rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800"
+              className="mt-1 w-full rounded-lg border border-[#E7E5DF] bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800"
             />
           </div>
         </div>
 
         {/* Day-by-Day Interactive Toggles */}
-        <div className="divide-y divide-slate-100 rounded-xl border border-[#E5E7EB]">
+        <div className="divide-y divide-slate-100 rounded-xl border border-[#E7E5DF]">
           {DAYS.map((day) => {
             const on = activeDays[day.key];
             return (
@@ -185,7 +185,7 @@ export function WeeklyScheduler({
                   aria-label={`Toggle ${day.label}`}
                   onClick={() => toggleDay(day.key)}
                   className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
-                    on ? "bg-[#0038FF]" : "bg-slate-200"
+                    on ? "bg-[#C88A1E]" : "bg-slate-200"
                   }`}
                 >
                   <span
@@ -208,7 +208,7 @@ export function WeeklyScheduler({
           type="button"
           disabled={selectedDayKeys.length === 0 || drafts.length === 0}
           onClick={() => setConfirmOpen(true)}
-          className="w-full rounded-xl bg-[#0038FF] py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#002ED6] disabled:opacity-50"
+          className="w-full rounded-xl bg-[#111827] py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#1F2937] disabled:opacity-50"
         >
           Schedule {drafts.length} {drafts.length === 1 ? "email" : "emails"}
         </button>
@@ -217,7 +217,7 @@ export function WeeklyScheduler({
       {/* Confirmation Modal */}
       {confirmOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/30 p-4 backdrop-blur-[1px]">
-          <div className="w-full max-w-md rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl border border-[#E7E5DF] bg-white p-6 shadow-2xl">
             <h3 className="text-base font-semibold text-slate-900">
               Schedule {drafts.length}{" "}
               {drafts.length === 1 ? "email" : "emails"}
@@ -238,14 +238,14 @@ export function WeeklyScheduler({
               <button
                 type="button"
                 onClick={() => setConfirmOpen(false)}
-                className="rounded-xl border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="rounded-xl border border-[#E7E5DF] bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
               >
                 Change days
               </button>
               <button
                 type="button"
                 onClick={handleConfirm}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0038FF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#002ED6]"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#111827] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1F2937]"
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 Schedule emails
