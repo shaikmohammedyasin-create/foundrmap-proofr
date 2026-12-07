@@ -349,18 +349,10 @@ export function MappedLanding() {
 
         {/* 2. INTERACTIVE VIDEO SHOWCASE PLAYER */}
         <section className="relative z-10 mx-auto max-w-5xl px-4 pb-12 sm:px-6 lg:px-8">
-          <div className="relative rounded-3xl border border-[#E7E5DF] bg-gradient-to-br from-[#F7F3E8] via-[#FCFBF7] to-[#F3ECE0] p-4 shadow-2xl sm:p-8">
-            <div className="overflow-hidden rounded-2xl border border-[#E7E5DF] bg-white shadow-sm">
-              {/* Minimal Window Bar */}
-              <div className="flex items-center justify-between border-b border-[#E7E5DF] px-4 py-3 sm:px-6">
-                <FoundrMapLogo />
-                <span className="rounded-full border border-[#F2D694] bg-[#FEF7E6] px-2.5 py-0.5 text-[11px] font-medium text-[#784F0B]">
-                  48s Product Walkthrough
-                </span>
-              </div>
-
-              {/* Embedded Video Player with Floating Controls */}
-              <div className="relative bg-[#0C0F16]">
+          <div className="relative rounded-3xl border border-[#E7E5DF] bg-gradient-to-br from-[#F7F3E8] via-[#FCFBF7] to-[#F3ECE0] p-2.5 shadow-2xl sm:p-6">
+            <div className="overflow-hidden rounded-2xl border border-[#E7E5DF] bg-[#0C0F16] shadow-sm">
+              {/* Embedded 16:9 Video Player with Floating Controls */}
+              <div className="relative aspect-video w-full bg-[#0C0F16]">
                 <video
                   ref={videoRef}
                   src="/foundrmap-demo.mp4"
@@ -369,7 +361,7 @@ export function MappedLanding() {
                   loop
                   playsInline
                   preload="metadata"
-                  className="aspect-video w-full rounded-b-2xl object-cover"
+                  className="h-full w-full rounded-2xl object-cover"
                 />
 
                 {/* Floating Bottom-Right Controls */}
