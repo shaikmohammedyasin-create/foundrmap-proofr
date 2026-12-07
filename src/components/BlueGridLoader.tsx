@@ -16,7 +16,7 @@ export function BlueGridLoader({
         {delays.map((delay, i) => (
           <span
             key={i}
-            className="h-3 w-3 animate-pulse rounded-[3px] bg-[#2563EB]"
+            className="h-3 w-3 animate-pulse rounded-[3px] bg-[#0038FF]"
             style={{ animationDelay: `${delay}ms` }}
           />
         ))}

@@ -90,7 +90,7 @@ export default function DashboardPage() {
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#E5E7EB] pb-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#0038FF]">
             Dashboard
           </p>
           <h1 className="mt-0.5 text-2xl font-semibold tracking-tight text-slate-900">
@@ -103,7 +103,7 @@ export default function DashboardPage() {
 
         <Link
           href="/discover"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#1D4ED8]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#0038FF] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#002ED6]"
         >
           Discover Founders
           <ArrowRight className="h-3.5 w-3.5" />
@@ -140,7 +140,7 @@ export default function DashboardPage() {
               className="flex items-center justify-between rounded-xl border border-[#E5E7EB] bg-slate-50/70 px-3.5 py-3 font-semibold text-slate-800 hover:bg-blue-50/60"
             >
               <span className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#2563EB]" />
+                <Sparkles className="h-4 w-4 text-[#0038FF]" />
                 Load Sample Student Profile
               </span>
               <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
@@ -150,7 +150,7 @@ export default function DashboardPage() {
               className="flex items-center justify-between rounded-xl border border-[#E5E7EB] bg-slate-50/70 px-3.5 py-3 font-semibold text-slate-800 hover:bg-blue-50/60"
             >
               <span className="flex items-center gap-2">
-                <Users className="h-4 w-4 text-[#2563EB]" />
+                <Users className="h-4 w-4 text-[#0038FF]" />
                 Browse {startupCount} Indian Startups
               </span>
               <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
@@ -160,7 +160,7 @@ export default function DashboardPage() {
               className="flex items-center justify-between rounded-xl border border-[#E5E7EB] bg-slate-50/70 px-3.5 py-3 font-semibold text-slate-800 hover:bg-blue-50/60"
             >
               <span className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-[#2563EB]" />
+                <Mail className="h-4 w-4 text-[#0038FF]" />
                 Open Messages &amp; Weekly Scheduler
               </span>
               <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
@@ -170,7 +170,7 @@ export default function DashboardPage() {
               className="flex items-center justify-between rounded-xl border border-[#E5E7EB] bg-slate-50/70 px-3.5 py-3 font-semibold text-slate-800 hover:bg-blue-50/60"
             >
               <span className="flex items-center gap-2">
-                <Columns3 className="h-4 w-4 text-[#2563EB]" />
+                <Columns3 className="h-4 w-4 text-[#0038FF]" />
                 Track Pipeline &amp; Export CSV
               </span>
               <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
@@ -185,9 +185,9 @@ export default function DashboardPage() {
             </h2>
             <Link
               href="/meetings"
-              className="text-xs font-semibold text-[#2563EB] hover:underline"
+              className="text-xs font-semibold text-[#0038FF] hover:underline"
             >
-              View Calendar →
+              View Calendar â†’
             </Link>
           </div>
 
@@ -198,17 +198,17 @@ export default function DashboardPage() {
                 className="flex items-center justify-between rounded-xl border border-[#E5E7EB] bg-slate-50/60 px-3.5 py-2.5"
               >
                 <div className="flex items-center gap-2.5">
-                  <Calendar className="h-4 w-4 text-[#2563EB]" />
+                  <Calendar className="h-4 w-4 text-[#0038FF]" />
                   <div>
                     <p className="font-semibold text-slate-900">
-                      {m.founderName} · {m.company}
+                      {m.founderName} Â· {m.company}
                     </p>
                     <p className="text-[11px] text-slate-500">
-                      {m.date} · {m.time}
+                      {m.date} Â· {m.time}
                     </p>
                   </div>
                 </div>
-                <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-[#2563EB]">
+                <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-[#0038FF]">
                   {m.status}
                 </span>
               </div>

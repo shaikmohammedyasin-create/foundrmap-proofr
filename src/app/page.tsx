@@ -1,5 +1,5 @@
-import { LindyLanding } from "@/components/LindyLanding";
+import { MappedLanding } from "@/components/MappedLanding";
 
 export default function HomePage() {
-  return <LindyLanding />;
+  return <MappedLanding />;
 }

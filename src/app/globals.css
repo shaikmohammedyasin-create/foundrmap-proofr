@@ -11,6 +11,26 @@
   --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: var(--font-plus-jakarta), var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+@keyframes foundrmap-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-foundrmap-marquee {
+  display: flex;
+  width: max-content;
+  animation: foundrmap-marquee 32s linear infinite;
+}
+
+.animate-foundrmap-marquee:hover {
+  animation-play-state: paused;
 }
 
 body {

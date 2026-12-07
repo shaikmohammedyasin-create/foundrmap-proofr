@@ -286,14 +286,14 @@ export function OnboardingFlow() {
       {/* Top Horizontal Step Progress Bar */}
       <div className="h-1 w-full overflow-hidden rounded-full bg-slate-200">
         <div
-          className="h-full rounded-full bg-[#2563EB] transition-all duration-300"
+          className="h-full rounded-full bg-[#0038FF] transition-all duration-300"
           style={{ width: bg.resumeFileName ? "100%" : "45%" }}
         />
       </div>
 
       <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#0038FF]">
             Step 1 of 4
           </p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
@@ -386,10 +386,10 @@ export function OnboardingFlow() {
                     <Upload className="h-6 w-6 text-slate-400" />
                     <p className="mt-2 text-sm font-medium text-slate-700">
                       Drag and drop anywhere or{" "}
-                      <span className="text-[#2563EB] underline">upload</span>
+                      <span className="text-[#0038FF] underline">upload</span>
                     </p>
                     <p className="mt-1 text-xs text-slate-500">
-                      PDF up to 5 MB — parsed locally with unpdf
+                      PDF up to 5 MB â€” parsed locally with unpdf
                     </p>
                   </>
                 )}
@@ -429,7 +429,7 @@ export function OnboardingFlow() {
                 </div>
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-blue-100">
                   <div
-                    className="h-full rounded-full bg-[#2563EB] transition-all duration-300"
+                    className="h-full rounded-full bg-[#0038FF] transition-all duration-300"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
@@ -441,8 +441,8 @@ export function OnboardingFlow() {
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
                   <span>
-                    ✓ <strong>{bg.resumeFileName}</strong>
-                    {uploadedFileSize ? ` · ${uploadedFileSize}` : ""}
+                    âœ“ <strong>{bg.resumeFileName}</strong>
+                    {uploadedFileSize ? ` Â· ${uploadedFileSize}` : ""}
                   </span>
                 </div>
                 <button
@@ -612,7 +612,7 @@ export function OnboardingFlow() {
                   What FoundrMap Read
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Edit any fact inline — emails only cite what appears here.
+                  Edit any fact inline â€” emails only cite what appears here.
                 </p>
               </div>
             </div>

@@ -178,7 +178,7 @@ export default function MeetingsPage() {
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#E5E7EB] pb-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#0038FF]">
             Meetings
           </p>
           <h1 className="mt-0.5 text-2xl font-semibold tracking-tight text-slate-900">
@@ -193,7 +193,7 @@ export default function MeetingsPage() {
         <button
           type="button"
           onClick={() => openAddModal(selectedDate || undefined)}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#1D4ED8]"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#0038FF] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#002ED6]"
         >
           <Plus className="h-4 w-4" />
           Add Meeting
@@ -204,7 +204,7 @@ export default function MeetingsPage() {
       <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-2xs">
         <div className="flex items-center justify-between pb-4">
           <div className="flex items-center gap-2">
-            <CalendarIcon className="h-4 w-4 text-[#2563EB]" />
+            <CalendarIcon className="h-4 w-4 text-[#0038FF]" />
             <h2 className="text-base font-semibold text-slate-900">
               {MONTHS[month]} {year}
             </h2>
@@ -267,7 +267,7 @@ export default function MeetingsPage() {
                 }
                 className={`relative flex h-11 flex-col items-center justify-center rounded-xl font-medium transition-colors ${
                   isSelected
-                    ? "bg-[#2563EB] font-semibold text-white"
+                    ? "bg-[#0038FF] font-semibold text-white"
                     : hasMeeting
                       ? "bg-blue-50/70 font-semibold text-slate-900 hover:bg-blue-100/70"
                       : "text-slate-700 hover:bg-slate-50"
@@ -277,7 +277,7 @@ export default function MeetingsPage() {
                 {hasMeeting && (
                   <span
                     className={`mt-0.5 h-1.5 w-1.5 rounded-full ${
-                      isSelected ? "bg-white" : "bg-[#2563EB]"
+                      isSelected ? "bg-white" : "bg-[#0038FF]"
                     }`}
                   />
                 )}
@@ -314,7 +314,7 @@ export default function MeetingsPage() {
                   className="flex flex-col justify-between gap-3 py-3.5 sm:flex-row sm:items-center"
                 >
                   <div className="flex items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-[#2563EB]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-[#0038FF]">
                       {initials}
                     </span>
                     <div>
@@ -325,7 +325,7 @@ export default function MeetingsPage() {
                         <span
                           className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                             m.status === "Upcoming"
-                              ? "bg-blue-50 text-[#2563EB]"
+                              ? "bg-blue-50 text-[#0038FF]"
                               : m.status === "Completed"
                                 ? "bg-emerald-50 text-emerald-700"
                                 : "bg-slate-100 text-slate-500"
@@ -335,11 +335,11 @@ export default function MeetingsPage() {
                         </span>
                       </div>
                       <p className="text-xs text-slate-600">
-                        {m.role} · {m.company}
+                        {m.role} Â· {m.company}
                       </p>
                       <p className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
-                        <Clock className="h-3 w-3 text-[#2563EB]" />
-                        {m.date} · {m.time}
+                        <Clock className="h-3 w-3 text-[#0038FF]" />
+                        {m.date} Â· {m.time}
                       </p>
                       {m.notes && (
                         <p className="mt-1 text-xs text-slate-500">{m.notes}</p>
@@ -401,7 +401,7 @@ export default function MeetingsPage() {
                     value={founderName}
                     onChange={(e) => setFounderName(e.target.value)}
                     placeholder="e.g. Soham Ganatra"
-                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-2.5 py-2 outline-none focus:border-[#2563EB]"
+                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-2.5 py-2 outline-none focus:border-[#0038FF]"
                   />
                 </div>
                 <div>
@@ -413,7 +413,7 @@ export default function MeetingsPage() {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="e.g. Composio"
-                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-2.5 py-2 outline-none focus:border-[#2563EB]"
+                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-2.5 py-2 outline-none focus:border-[#0038FF]"
                   />
                 </div>
               </div>
@@ -426,7 +426,7 @@ export default function MeetingsPage() {
                     required
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-2.5 py-2 outline-none focus:border-[#2563EB]"
+                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-2.5 py-2 outline-none focus:border-[#0038FF]"
                   />
                 </div>
                 <div>
@@ -435,7 +435,7 @@ export default function MeetingsPage() {
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
                     placeholder="4:00 PM IST"
-                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-2.5 py-2 outline-none focus:border-[#2563EB]"
+                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-2.5 py-2 outline-none focus:border-[#0038FF]"
                   />
                 </div>
               </div>
@@ -445,7 +445,7 @@ export default function MeetingsPage() {
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as MeetingStatus)}
-                  className="mt-1 w-full rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-2 outline-none focus:border-[#2563EB]"
+                  className="mt-1 w-full rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-2 outline-none focus:border-[#0038FF]"
                 >
                   <option value="Upcoming">Upcoming</option>
                   <option value="Completed">Completed</option>
@@ -460,7 +460,7 @@ export default function MeetingsPage() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Agenda or talking points..."
-                  className="mt-1 w-full rounded-lg border border-[#E5E7EB] p-2.5 outline-none focus:border-[#2563EB]"
+                  className="mt-1 w-full rounded-lg border border-[#E5E7EB] p-2.5 outline-none focus:border-[#0038FF]"
                 />
               </div>
 
@@ -474,7 +474,7 @@ export default function MeetingsPage() {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#2563EB] px-4 py-2 font-semibold text-white hover:bg-[#1D4ED8]"
+                  className="rounded-lg bg-[#0038FF] px-4 py-2 font-semibold text-white hover:bg-[#002ED6]"
                 >
                   Save Meeting
                 </button>

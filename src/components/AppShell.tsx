@@ -10,7 +10,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (isLanding) {
     return (
-      <div className="min-h-screen overflow-x-hidden bg-[#FCFBF7] text-[#111827]">
+      <div className="min-h-screen overflow-x-hidden bg-white text-slate-900">
         {children}
       </div>
     );

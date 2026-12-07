@@ -238,7 +238,7 @@ export function FounderTable() {
       sector: [newSector],
       stage: "Seed",
       isHiring: true,
-      oneLiner: `${company} — custom startup added by user.`,
+      oneLiner: `${company} â€” custom startup added by user.`,
       techStack: newTech
         .split(",")
         .map((t) => t.trim())
@@ -287,7 +287,7 @@ export function FounderTable() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#0038FF]">
             People
           </p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
@@ -303,7 +303,7 @@ export function FounderTable() {
         </div>
 
         <div className="flex items-center gap-2 text-xs text-slate-500">
-          <Sparkles className="h-3.5 w-3.5 text-[#2563EB]" />
+          <Sparkles className="h-3.5 w-3.5 text-[#0038FF]" />
           <span>{matches.length} ranked for you</span>
         </div>
       </div>
@@ -504,7 +504,7 @@ export function FounderTable() {
                 onClick={() => setActiveMatch(m)}
                 className={`rounded-2xl border bg-white p-4 transition-colors ${
                   isSelected
-                    ? "border-l-4 border-[#2563EB] bg-blue-50/40"
+                    ? "border-l-4 border-[#0038FF] bg-blue-50/40"
                     : "border-[#E5E7EB]"
                 }`}
               >
@@ -519,13 +519,13 @@ export function FounderTable() {
                       aria-label={`Select ${m.founder.name}`}
                       className={`mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                         isSelected
-                          ? "border-[#2563EB] bg-[#2563EB] text-white"
+                          ? "border-[#0038FF] bg-[#0038FF] text-white"
                           : "border-slate-300 bg-white"
                       }`}
                     >
                       {isSelected && <Check className="h-3 w-3" />}
                     </button>
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-[#2563EB]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-[#0038FF]">
                       {initials}
                     </span>
                     <div>
@@ -536,20 +536,20 @@ export function FounderTable() {
                         {m.founder.name}
                       </div>
                       <div className="text-xs text-slate-500">
-                        {m.founder.role} at {m.founder.company} ·{" "}
+                        {m.founder.role} at {m.founder.company} Â·{" "}
                         {m.founder.city}
                       </div>
                       <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-600">
                         {m.matchReasons.map((reason) => (
                           <span key={reason} className="inline-flex items-center gap-1">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#0038FF]" />
                             {reason}
                           </span>
                         ))}
                       </div>
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-[#2563EB]">
+                  <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-[#0038FF]">
                     {m.score}
                   </span>
                 </div>
@@ -557,7 +557,7 @@ export function FounderTable() {
                 {mxCache[m.founder.id]?.mxValid && (
                   <div className="mt-2 pl-12">
                     <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
-                      MX Valid · {mxCache[m.founder.id].mailProvider}
+                      MX Valid Â· {mxCache[m.founder.id].mailProvider}
                     </span>
                   </div>
                 )}
@@ -577,7 +577,7 @@ export function FounderTable() {
                   <button
                     type="button"
                     onClick={() => handleDraftSingle(m)}
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#2563EB] px-2.5 py-1 text-xs font-medium text-white"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[#0038FF] px-2.5 py-1 text-xs font-medium text-white"
                   >
                     <Mail className="h-3.5 w-3.5" />
                     Draft
@@ -705,13 +705,13 @@ export function FounderTable() {
                           </span>
                         </div>
                         <div className="text-xs text-slate-500">
-                          {m.founder.city} • {m.founder.sector.slice(0, 2).join(", ")}
+                          {m.founder.city} â€¢ {m.founder.sector.slice(0, 2).join(", ")}
                         </div>
                         {mxCache[m.founder.id] && (
                           <div className="mt-1">
                             {mxCache[m.founder.id].mxValid ? (
                               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
-                                MX Valid · {mxCache[m.founder.id].mailProvider}
+                                MX Valid Â· {mxCache[m.founder.id].mailProvider}
                               </span>
                             ) : (
                               <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-semibold text-red-700 ring-1 ring-red-200">
@@ -787,7 +787,7 @@ export function FounderTable() {
           <button
             type="button"
             onClick={handleGenerateBulk}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#1D4ED8]"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0038FF] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#002ED6]"
           >
             Generate emails
             <ArrowRight className="h-3.5 w-3.5" />

@@ -212,7 +212,7 @@ export function FounderDrawer({
                     }`}
                   >
                     {tech}
-                    {isShared ? " ✓" : ""}
+                    {isShared ? " âœ“" : ""}
                   </span>
                 );
               })}
@@ -228,7 +228,7 @@ export function FounderDrawer({
               </h4>
               <ul className="mt-2 space-y-1 text-xs text-slate-600">
                 {founder.pastCompanies.map((c) => (
-                  <li key={c}>• {c}</li>
+                  <li key={c}>â€¢ {c}</li>
                 ))}
               </ul>
             </div>
@@ -279,7 +279,7 @@ export function FounderDrawer({
                   Email Discovery & DNS MX Check
                 </h3>
                 <p className="mt-0.5 text-[11px] text-slate-500">
-                  Domain: <span className="font-mono">{founder.domain}</span> •
+                  Domain: <span className="font-mono">{founder.domain}</span> â€¢
                   $0 local MX check
                 </p>
               </div>
@@ -343,7 +343,7 @@ export function FounderDrawer({
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-6 py-3.5">
           <span className="text-xs text-slate-500">
             Source: {founder.source}
-            {founder.verifiedAt ? ` • Verified ${founder.verifiedAt}` : ""}
+            {founder.verifiedAt ? ` â€¢ Verified ${founder.verifiedAt}` : ""}
           </span>
           <div className="flex items-center gap-2">
             <button
@@ -376,13 +376,13 @@ export function FounderDrawer({
               }}
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
             >
-              <Calendar className="h-3.5 w-3.5 text-[#2563EB]" />
+              <Calendar className="h-3.5 w-3.5 text-[#0038FF]" />
               Book Coffee Chat
             </button>
             <button
               type="button"
               onClick={() => onDraftEmail(match)}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#1D4ED8]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#0038FF] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#002ED6]"
             >
               <Mail className="h-3.5 w-3.5" />
               Draft Personalized Email
