@@ -6,7 +6,6 @@ import indianStartups from "@/data/indian_startups.json";
 import {
   ArrowRight,
   BarChart3,
-  CheckCircle2,
   FileText,
   Globe,
   Mail,
@@ -17,7 +16,8 @@ import {
   Plus,
   ShieldCheck,
   Sparkles,
-  Upload,
+  Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
 
@@ -35,27 +35,6 @@ const MARQUEE_STARTUPS = [
   "SigNoz",
   "Emergent",
 ];
-
-const HERO_SCENES = [
-  {
-    id: 0,
-    badge: "Step 1 · Parse Resume",
-    title: "Hey, upload your resume.",
-    progress: "33%",
-  },
-  {
-    id: 1,
-    badge: "Step 2 · Rank & Verify MX",
-    title: "200 Indian startup founders ranked for you",
-    progress: "66%",
-  },
-  {
-    id: 2,
-    badge: "Step 3 · Grounded 4-Touch Draft",
-    title: "Soham Ganatra · Composio (Bengaluru)",
-    progress: "100%",
-  },
-] as const;
 
 const STEPS = [
   {
@@ -179,19 +158,36 @@ function FoundrMapLogo({ light = false }: { light?: boolean }) {
 
 export function MappedLanding() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [heroScene, setHeroScene] = useState(0);
-  const [heroPaused, setHeroPaused] = useState(false);
+  const [videoMuted, setVideoMuted] = useState(true);
+  const [videoPaused, setVideoPaused] = useState(false);
   const [activeStep, setActiveStep] = useState(1);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const stepRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  useEffect(() => {
-    if (heroPaused) return;
-    const timer = window.setInterval(() => {
-      setHeroScene((prev) => (prev + 1) % HERO_SCENES.length);
-    }, 3600);
-    return () => window.clearInterval(timer);
-  }, [heroPaused]);
+  const toggleMute = () => {
+    const nextMuted = !videoMuted;
+    setVideoMuted(nextMuted);
+    if (videoRef.current) {
+      videoRef.current.muted = nextMuted;
+      if (!nextMuted && videoRef.current.paused) {
+        void videoRef.current.play();
+        setVideoPaused(false);
+      }
+    }
+  };
+
+  const togglePlay = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      void vid.play();
+      setVideoPaused(false);
+    } else {
+      vid.pause();
+      setVideoPaused(true);
+    }
+  };
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -214,8 +210,6 @@ export function MappedLanding() {
 
     return () => observer.disconnect();
   }, []);
-
-  const currentHero = HERO_SCENES[heroScene];
 
   return (
     <div className="min-h-screen bg-[#FCFBF7] text-[#111827]">
@@ -353,243 +347,80 @@ export function MappedLanding() {
           </div>
         </section>
 
-        {/* 2. ANIMATED INTERACTIVE HERO MOCKUP CONTAINER */}
+        {/* 2. INTERACTIVE VIDEO SHOWCASE PLAYER */}
         <section className="relative z-10 mx-auto max-w-5xl px-4 pb-12 sm:px-6 lg:px-8">
-          <div className="relative rounded-3xl border border-[#E7E5DF] bg-gradient-to-br from-[#F7F3E8] via-[#FCFBF7] to-[#F3ECE0] p-4 shadow-[0_24px_60px_rgba(12,15,22,0.18)] sm:p-8">
+          <div className="relative rounded-3xl border border-[#E7E5DF] bg-gradient-to-br from-[#F7F3E8] via-[#FCFBF7] to-[#F3ECE0] p-4 shadow-2xl sm:p-8">
             <div className="overflow-hidden rounded-2xl border border-[#E7E5DF] bg-white shadow-sm">
-              {/* Mockup App Top Bar */}
+              {/* Minimal Window Bar */}
               <div className="flex items-center justify-between border-b border-[#E7E5DF] px-4 py-3 sm:px-6">
                 <FoundrMapLogo />
-                <div className="flex items-center gap-2">
-                  <span className="hidden rounded-full border border-[#F2D694] bg-[#FEF7E6] px-2.5 py-0.5 text-[11px] font-medium text-[#784F0B] sm:inline-flex">
-                    {currentHero.badge}
-                  </span>
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#059669]" />
-                  <span className="text-[11px] font-medium text-[#57534E]">
-                    Ethereal Sandbox
-                  </span>
+                <span className="rounded-full border border-[#F2D694] bg-[#FEF7E6] px-2.5 py-0.5 text-[11px] font-medium text-[#784F0B]">
+                  48s Product Walkthrough
+                </span>
+              </div>
+
+              {/* Embedded Video Player with Floating Controls */}
+              <div className="relative bg-[#0C0F16]">
+                <video
+                  ref={videoRef}
+                  src="/foundrmap-demo.mp4"
+                  autoPlay
+                  muted={videoMuted}
+                  loop
+                  playsInline
+                  preload="metadata"
+                  className="aspect-video w-full rounded-b-2xl object-cover"
+                />
+
+                {/* Floating Bottom-Right Controls */}
+                <div className="absolute bottom-3 right-3 flex items-center gap-2 sm:bottom-4 sm:right-4">
+                  <button
+                    type="button"
+                    onClick={toggleMute}
+                    aria-label={
+                      videoMuted ? "Unmute Voiceover" : "Mute Voiceover"
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#111827]/85 px-3 py-1.5 text-xs font-medium text-white shadow-lg backdrop-blur-md transition-colors hover:bg-[#111827]"
+                  >
+                    {videoMuted ? (
+                      <>
+                        <VolumeX className="h-3.5 w-3.5 text-[#E5B24E]" />
+                        <span>Unmute Voiceover</span>
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="h-3.5 w-3.5 text-[#E5B24E]" />
+                        <span>Mute</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={togglePlay}
+                    aria-label={videoPaused ? "Play video" : "Pause video"}
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-[#111827]/85 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-[#111827]"
+                  >
+                    {videoPaused ? (
+                      <Play className="h-3.5 w-3.5 text-[#E5B24E]" />
+                    ) : (
+                      <Pause className="h-3.5 w-3.5 text-white" />
+                    )}
+                  </button>
                 </div>
               </div>
-
-              {/* Thin Editorial Gold Progress Bar */}
-              <div className="h-1 w-full bg-[#F5F2EB]">
-                <div
-                  className="h-full bg-[#C88A1E] transition-all duration-500"
-                  style={{ width: currentHero.progress }}
-                />
-              </div>
-
-              {/* Cycling Live Preview Body */}
-              <div className="min-h-[270px] p-5 sm:min-h-[300px] sm:p-8">
-                {heroScene === 0 && (
-                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:items-center">
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#A16B12]">
-                        1. Resume &amp; Context
-                      </p>
-                      <h2 className="mt-1 font-sans text-xl font-semibold text-[#111827] sm:text-2xl">
-                        {currentHero.title}
-                      </h2>
-                      <div className="mt-4 rounded-xl border-2 border-dashed border-[#C88A1E]/45 bg-[#FEF7E6]/50 p-5 text-center">
-                        <Upload className="mx-auto h-6 w-6 text-[#C88A1E]" />
-                        <p className="mt-2 text-xs font-semibold text-[#111827]">
-                          Aarav_Sharma_Resume.pdf
-                        </p>
-                        <p className="mt-0.5 text-[11px] font-medium text-[#059669]">
-                          Parsed 100% locally · Zero paid API keys
-                        </p>
-                      </div>
-                    </div>
-                    <div className="rounded-xl border border-[#E7E5DF] bg-[#F5F2EB]/60 p-4">
-                      <p className="text-xs font-semibold text-[#111827]">
-                        What FoundrMap read
-                      </p>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {[
-                          "IIIT Hyderabad · B.Tech CS",
-                          "TypeScript & Next.js",
-                          "Python + FastAPI",
-                          "Built Agentic RAG Pipeline",
-                          "Backend Intern @ Fintech",
-                        ].map((chip) => (
-                          <span
-                            key={chip}
-                            className="rounded-full border border-[#E7E5DF] bg-white px-3 py-1 text-xs font-medium text-[#111827]"
-                          >
-                            {chip}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {heroScene === 1 && (
-                  <div>
-                    <div className="mb-4 flex items-center justify-between">
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-[#A16B12]">
-                          2. People Ranked &amp; Verified
-                        </p>
-                        <h2 className="mt-0.5 font-sans text-lg font-semibold text-[#111827]">
-                          {currentHero.title}
-                        </h2>
-                      </div>
-                      <span className="rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-2.5 py-1 text-[11px] font-semibold text-[#065F46]">
-                        6-Layer MX Waterfall
-                      </span>
-                    </div>
-                    <div className="space-y-2.5">
-                      {[
-                        {
-                          rank: "#1",
-                          name: "Soham Ganatra",
-                          role: "Co-Founder & CEO",
-                          company: "Composio",
-                          city: "Bengaluru",
-                          score: "96% Match",
-                          match:
-                            "Agentic RAG + TypeScript · MX Valid (Google Workspace)",
-                        },
-                        {
-                          rank: "#2",
-                          name: "Vivek Raghavan",
-                          role: "Co-Founder",
-                          company: "Sarvam AI",
-                          city: "Bengaluru",
-                          score: "93% Match",
-                          match:
-                            "LLM Infrastructure + Python · MX Valid (Google Workspace)",
-                        },
-                        {
-                          rank: "#3",
-                          name: "Ankit Sobti",
-                          role: "Co-Founder & CTO",
-                          company: "Postman",
-                          city: "Bengaluru",
-                          score: "90% Match",
-                          match: "Developer Tools + APIs · MX + DMARC Verified",
-                        },
-                      ].map((row) => (
-                        <div
-                          key={row.name}
-                          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E7E5DF] bg-white px-4 py-3"
-                        >
-                          <div className="flex items-center gap-3">
-                            <span className="text-xs font-bold text-[#78716C]">
-                              {row.rank}
-                            </span>
-                            <div>
-                              <p className="text-sm font-semibold text-[#111827]">
-                                {row.name}{" "}
-                                <span className="font-normal text-[#57534E]">
-                                  · {row.role}, {row.company} ({row.city})
-                                </span>
-                              </p>
-                              <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#57534E]">
-                                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#C88A1E]" />
-                                {row.match}
-                              </p>
-                            </div>
-                          </div>
-                          <span className="rounded-full border border-[#F2D694] bg-[#FEF7E6] px-2.5 py-0.5 text-[11px] font-semibold text-[#784F0B]">
-                            {row.score}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {heroScene === 2 && (
-                  <div className="grid grid-cols-1 gap-5 md:grid-cols-[1.4fr_1fr]">
-                    <div className="rounded-xl border border-[#E7E5DF] bg-white p-4">
-                      <div className="flex items-center justify-between border-b border-[#E7E5DF] pb-2.5 text-xs">
-                        <span className="font-semibold text-[#111827]">
-                          Subject: Agentic tooling work + Composio
-                        </span>
-                        <span className="rounded-full border border-[#A7F3D0] bg-[#ECFDF5] px-2 py-0.5 font-semibold text-[#065F46]">
-                          Spam-Guard 94/100
-                        </span>
-                      </div>
-                      <p className="mt-3 text-xs leading-relaxed text-[#111827] sm:text-sm">
-                        Hi Soham — I&apos;m a CS undergrad at{" "}
-                        <span className="underline decoration-[#C88A1E] decoration-2 underline-offset-4">
-                          IIIT Hyderabad
-                        </span>{" "}
-                        building{" "}
-                        <span className="underline decoration-[#C88A1E] decoration-2 underline-offset-4">
-                          Agentic RAG pipelines in TypeScript &amp; FastAPI
-                        </span>
-                        . Followed Composio&apos;s tool-calling SDK work and
-                        would love to share a quick demo or help on
-                        integrations.
-                      </p>
-                      <div className="mt-4 flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F2D694] bg-[#FEF7E6] px-3 py-1 text-[11px] font-medium text-[#784F0B]">
-                          <FileText className="h-3 w-3" />
-                          Resume.pdf
-                        </span>
-                        <span className="rounded-lg bg-[#111827] px-3 py-1.5 text-xs font-semibold text-white">
-                          Send Safe Test →
-                        </span>
-                      </div>
-                    </div>
-                    <div className="rounded-xl border border-[#E7E5DF] bg-[#F5F2EB]/60 p-4 text-xs">
-                      <p className="font-semibold text-[#111827]">
-                        4-Touch Cadence Ready
-                      </p>
-                      <ul className="mt-2.5 space-y-2 text-[#57534E]">
-                        <li className="flex items-center gap-2">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-[#059669]" />
-                          Initial · Day 3 · Day 7 · Day 14
-                        </li>
-                        <li className="flex items-center gap-2">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-[#059669]" />
-                          Weekly Sun–Sat Outbox Scheduler
-                        </li>
-                        <li className="flex items-center gap-2">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-[#059669]" />
-                          Ethereal Safe Preview URL
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Scene Indicator Dots */}
-              <div className="flex items-center justify-center gap-2 border-t border-[#E7E5DF] bg-[#F5F2EB]/40 py-2.5">
-                {HERO_SCENES.map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setHeroScene(s.id)}
-                    aria-label={`Preview ${s.badge}`}
-                    className={`h-2 rounded-full transition-all ${
-                      heroScene === s.id
-                        ? "w-6 bg-[#C88A1E]"
-                        : "w-2 bg-[#D6D3CB] hover:bg-[#A8A29E]"
-                    }`}
-                  />
-                ))}
-              </div>
             </div>
-
-            {/* Circular Pause / Play button bottom-right */}
-            <button
-              type="button"
-              onClick={() => setHeroPaused((p) => !p)}
-              aria-label={heroPaused ? "Play preview" : "Pause preview"}
-              className="absolute bottom-7 right-7 flex h-10 w-10 items-center justify-center rounded-full border border-[#E7E5DF] bg-white text-[#111827] shadow-md transition-transform hover:scale-105 sm:bottom-11 sm:right-11"
-            >
-              {heroPaused ? (
-                <Play className="h-4 w-4 text-[#C88A1E]" />
-              ) : (
-                <Pause className="h-4 w-4 text-[#111827]" />
-              )}
-            </button>
           </div>
+
+          <p className="mt-4 text-center text-xs text-[#57534E]">
+            Prefer to click through yourself?{" "}
+            <Link
+              href="/onboarding?demo=1"
+              className="font-semibold text-[#111827] underline decoration-[#C88A1E] underline-offset-4 hover:text-[#A16B12]"
+            >
+              Launch 1-Click Interactive Demo →
+            </Link>
+          </p>
         </section>
       </div>
 
