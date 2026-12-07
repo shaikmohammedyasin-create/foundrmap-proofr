@@ -134,3 +134,33 @@ export interface EmailTemplate {
   body: string;
   isBuiltIn?: boolean;
 }
+
+export type OutboxStatus = "Scheduled" | "Test Sent" | "Cancelled";
+
+export interface ScheduledOutboxItem {
+  id: string;
+  founderId: string;
+  founder: FounderProfile;
+  subject: string;
+  body: string;
+  touchType: TouchType;
+  scheduledDate: string; // YYYY-MM-DD
+  timeWindow: string; // e.g. "10:15 AM – 2:15 PM IST"
+  status: OutboxStatus;
+  previewUrl?: string;
+  createdAt: string;
+}
+
+export type MeetingStatus = "Upcoming" | "Completed" | "Cancelled";
+
+export interface MeetingItem {
+  id: string;
+  founderId?: string;
+  founderName: string;
+  company: string;
+  role: string;
+  date: string; // YYYY-MM-DD
+  time: string; // e.g. "4:00 PM IST"
+  notes?: string;
+  status: MeetingStatus;
+}

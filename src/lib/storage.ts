@@ -2,6 +2,8 @@ import type {
   EmailDraftItem,
   EmailTemplate,
   FounderProfile,
+  MeetingItem,
+  ScheduledOutboxItem,
   UserBackground,
 } from "@/types";
 
@@ -11,7 +13,34 @@ const STORAGE_KEYS = {
   DRAFTS_AND_PIPELINE: "foundrmap_drafts_pipeline_v1",
   CUSTOM_TEMPLATES: "foundrmap_custom_templates_v1",
   CUSTOM_FOUNDERS: "foundrmap_custom_founders_v1",
+  OUTBOX_ITEMS: "foundrmap_outbox_v1",
+  MEETINGS: "foundrmap_meetings_v1",
 } as const;
+
+export const SAMPLE_MEETINGS: MeetingItem[] = [
+  {
+    id: "mtg-sample-1",
+    founderId: "composio-soham",
+    founderName: "Soham Ganatra",
+    company: "Composio",
+    role: "Co-Founder & CEO",
+    date: "2026-12-09",
+    time: "4:00 PM IST",
+    notes: "Discuss Agentic RAG eval CLI + SWE-Kit integrations",
+    status: "Upcoming",
+  },
+  {
+    id: "mtg-sample-2",
+    founderId: "sarvam-ai-pratyush",
+    founderName: "Pratyush Kumar",
+    company: "Sarvam AI",
+    role: "Co-Founder",
+    date: "2026-12-15",
+    time: "11:30 AM IST",
+    notes: "15-min coffee chat on Indic voice AI & inference",
+    status: "Upcoming",
+  },
+];
 
 export const BUILT_IN_TEMPLATES: EmailTemplate[] = [
   {
@@ -215,6 +244,44 @@ export function saveCustomFounders(founders: FounderProfile[]): void {
   }
 }
 
+export function loadOutbox(): ScheduledOutboxItem[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS.OUTBOX_ITEMS);
+    return raw ? (JSON.parse(raw) as ScheduledOutboxItem[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveOutbox(items: ScheduledOutboxItem[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(STORAGE_KEYS.OUTBOX_ITEMS, JSON.stringify(items));
+  } catch {
+    // ignore
+  }
+}
+
+export function loadMeetings(): MeetingItem[] {
+  if (typeof window === "undefined") return SAMPLE_MEETINGS;
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS.MEETINGS);
+    return raw ? (JSON.parse(raw) as MeetingItem[]) : SAMPLE_MEETINGS;
+  } catch {
+    return SAMPLE_MEETINGS;
+  }
+}
+
+export function saveMeetings(items: MeetingItem[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(STORAGE_KEYS.MEETINGS, JSON.stringify(items));
+  } catch {
+    // ignore
+  }
+}
+
 export interface WorkspaceBackup {
   version: 1;
   exportedAt: string;
@@ -223,6 +290,8 @@ export interface WorkspaceBackup {
   draftsPipeline: EmailDraftItem[];
   customTemplates: EmailTemplate[];
   customFounders: FounderProfile[];
+  outbox?: ScheduledOutboxItem[];
+  meetings?: MeetingItem[];
 }
 
 export function exportWorkspaceJson(): string {
@@ -234,6 +303,8 @@ export function exportWorkspaceJson(): string {
     draftsPipeline: loadDraftsPipeline(),
     customTemplates: loadCustomTemplates(),
     customFounders: loadCustomFounders(),
+    outbox: loadOutbox(),
+    meetings: loadMeetings(),
   };
   return JSON.stringify(payload, null, 2);
 }
@@ -256,6 +327,12 @@ export function importWorkspaceJson(rawJson: string): WorkspaceBackup {
   if (Array.isArray(parsed.customFounders)) {
     saveCustomFounders(parsed.customFounders);
   }
+  if (Array.isArray(parsed.outbox)) {
+    saveOutbox(parsed.outbox);
+  }
+  if (Array.isArray(parsed.meetings)) {
+    saveMeetings(parsed.meetings);
+  }
   return parsed as WorkspaceBackup;
 }
 
@@ -265,4 +342,6 @@ export function clearAllFoundrMapStorage(): void {
   window.localStorage.removeItem(STORAGE_KEYS.SELECTED_FOUNDER_IDS);
   window.localStorage.removeItem(STORAGE_KEYS.DRAFTS_AND_PIPELINE);
   window.localStorage.removeItem(STORAGE_KEYS.CUSTOM_FOUNDERS);
+  window.localStorage.removeItem(STORAGE_KEYS.OUTBOX_ITEMS);
+  window.localStorage.removeItem(STORAGE_KEYS.MEETINGS);
 }

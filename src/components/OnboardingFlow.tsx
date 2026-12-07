@@ -8,6 +8,7 @@ import {
   FileText,
   Loader2,
   Sparkles,
+  Trash2,
   Upload,
 } from "lucide-react";
 import { FactChips } from "@/components/FactChips";
@@ -72,6 +73,8 @@ export function OnboardingFlow() {
   const [pasteText, setPasteText] = useState("");
   const [customDomain, setCustomDomain] = useState("");
   const [isParsing, setIsParsing] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [uploadedFileSize, setUploadedFileSize] = useState<string | null>(null);
   const [parseError, setParseError] = useState<string | null>(null);
   const [dragActive, setDragActive] = useState(false);
 
@@ -109,10 +112,17 @@ export function OnboardingFlow() {
 
   const handleParseFile = async (file: File) => {
     setIsParsing(true);
+    setUploadProgress(35);
+    setUploadedFileSize(
+      file.size >= 1024 * 1024
+        ? `${(file.size / (1024 * 1024)).toFixed(1)} MB`
+        : `${Math.max(1, Math.round(file.size / 1024))} KB`
+    );
     setParseError(null);
     try {
       const formData = new FormData();
       formData.append("file", file);
+      setUploadProgress(70);
       const res = await fetch("/api/parse-resume", {
         method: "POST",
         body: formData,
@@ -121,6 +131,7 @@ export function OnboardingFlow() {
       if (!res.ok) {
         throw new Error(data.error || "Failed to parse PDF");
       }
+      setUploadProgress(100);
       updateBg((prev) => ({
         ...prev,
         name: data.name || prev.name,
@@ -137,6 +148,7 @@ export function OnboardingFlow() {
       setPasteText(data.rawResumeText || "");
       toast("Resume parsed locally");
     } catch (err) {
+      setUploadProgress(0);
       const msg =
         err instanceof Error ? err.message : "Could not parse resume PDF.";
       setParseError(msg);
@@ -271,17 +283,25 @@ export function OnboardingFlow() {
 
   return (
     <div className="space-y-6">
+      {/* Top Horizontal Step Progress Bar */}
+      <div className="h-1 w-full overflow-hidden rounded-full bg-slate-200">
+        <div
+          className="h-full rounded-full bg-[#2563EB] transition-all duration-300"
+          style={{ width: bg.resumeFileName ? "100%" : "45%" }}
+        />
+      </div>
+
       <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
             Step 1 of 4
           </p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
-            Add your background
+            Hey, upload your resume.
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Upload your resume and share what you build. FoundrMap matches you
-            with Indian startup founders using verifiable, grounded facts.
+            Drag and drop your PDF resume or load our 1-click student demo to
+            match with Indian startup founders.
           </p>
         </div>
         <button
@@ -365,12 +385,11 @@ export function OnboardingFlow() {
                   <>
                     <Upload className="h-6 w-6 text-slate-400" />
                     <p className="mt-2 text-sm font-medium text-slate-700">
-                      Drop your PDF resume here, or{" "}
-                      <span className="text-blue-600 underline">browse</span>
+                      Drag and drop anywhere or{" "}
+                      <span className="text-[#2563EB] underline">upload</span>
                     </p>
                     <p className="mt-1 text-xs text-slate-500">
-                      Parsed locally with unpdf — never stored on external
-                      servers
+                      PDF up to 5 MB — parsed locally with unpdf
                     </p>
                   </>
                 )}
@@ -402,12 +421,44 @@ export function OnboardingFlow() {
               </div>
             )}
 
-            {bg.resumeFileName && (
-              <div className="mt-3 flex items-center gap-2 rounded-md border border-emerald-200 bg-emerald-50/70 px-3 py-1.5 text-xs text-emerald-800">
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
-                <span>
-                  Loaded: <strong>{bg.resumeFileName}</strong>
-                </span>
+            {isParsing && (
+              <div className="mt-3 space-y-1.5 rounded-xl border border-blue-100 bg-blue-50/60 p-3">
+                <div className="flex items-center justify-between text-xs font-medium text-blue-900">
+                  <span>Uploading &amp; parsing locally...</span>
+                  <span>{uploadProgress}%</span>
+                </div>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-blue-100">
+                  <div
+                    className="h-full rounded-full bg-[#2563EB] transition-all duration-300"
+                    style={{ width: `${uploadProgress}%` }}
+                  />
+                </div>
+              </div>
+            )}
+
+            {bg.resumeFileName && !isParsing && (
+              <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs text-emerald-900">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                  <span>
+                    ✓ <strong>{bg.resumeFileName}</strong>
+                    {uploadedFileSize ? ` · ${uploadedFileSize}` : ""}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateBg((prev) => ({
+                      ...prev,
+                      resumeFileName: "",
+                      rawResumeText: "",
+                    }))
+                  }
+                  aria-label="Remove resume"
+                  className="rounded p-1 text-emerald-700 hover:bg-emerald-100"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
               </div>
             )}
 

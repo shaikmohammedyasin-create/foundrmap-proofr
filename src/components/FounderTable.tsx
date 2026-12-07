@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { FounderDrawer } from "@/components/FounderDrawer";
 import { EmailWaterfallCard } from "@/components/EmailWaterfallCard";
+import { BlueGridLoader } from "@/components/BlueGridLoader";
 import { useToast } from "@/components/ToastProvider";
 import type { MxVerificationResult } from "@/lib/email-patterns";
 import {
@@ -286,25 +287,24 @@ export function FounderTable() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-            Step 2 of 4
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+            People
           </p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
-            Find the right founders
+            People
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Ranked across {200 + customFounders.length} Indian startups by tech
-            stack overlap, domain alignment, and hiring signal for{" "}
+            {matches.length} ranked for{" "}
             <span className="font-medium text-slate-900">
-              {userBg?.name || "your profile"}
-            </span>
-            .
+              {userBg?.name || "you"}
+            </span>{" "}
+            across {200 + customFounders.length} verified Indian startups.
           </p>
         </div>
 
         <div className="flex items-center gap-2 text-xs text-slate-500">
-          <Sparkles className="h-3.5 w-3.5 text-blue-600" />
-          <span>Showing {matches.length} founders</span>
+          <Sparkles className="h-3.5 w-3.5 text-[#2563EB]" />
+          <span>{matches.length} ranked for you</span>
         </div>
       </div>
 
@@ -478,29 +478,34 @@ export function FounderTable() {
       )}
 
       {/* Mobile Card List (< md) */}
-      <div className="space-y-3 md:hidden">
+      <div className="space-y-2.5 md:hidden">
         {loading ? (
-          Array.from({ length: 4 }).map((_, i) => (
-            <div
-              key={i}
-              className="h-28 animate-pulse rounded-xl border border-slate-200 bg-slate-100"
+          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6">
+            <BlueGridLoader
+              title="Finding founders for you"
+              subtitle="Ranking profiles..."
             />
-          ))
+          </div>
         ) : matches.length === 0 ? (
-          <div className="rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500">
+          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-6 text-center text-sm text-slate-500">
             No founders match your current filters.
           </div>
         ) : (
           matches.map((m, idx) => {
             const isSelected = selectedIds.includes(m.founder.id);
+            const initials = m.founder.name
+              .split(" ")
+              .map((p) => p[0])
+              .slice(0, 2)
+              .join("");
             return (
               <div
                 key={m.founder.id}
                 onClick={() => setActiveMatch(m)}
-                className={`rounded-xl border p-4 transition-colors ${
+                className={`rounded-2xl border bg-white p-4 transition-colors ${
                   isSelected
-                    ? "border-blue-300 bg-blue-50/40"
-                    : "border-slate-200 bg-white"
+                    ? "border-l-4 border-[#2563EB] bg-blue-50/40"
+                    : "border-[#E5E7EB]"
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -512,43 +517,50 @@ export function FounderTable() {
                         toggleSelect(m.founder.id);
                       }}
                       aria-label={`Select ${m.founder.name}`}
-                      className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
+                      className={`mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                         isSelected
-                          ? "border-blue-600 bg-blue-600 text-white"
+                          ? "border-[#2563EB] bg-[#2563EB] text-white"
                           : "border-slate-300 bg-white"
                       }`}
                     >
                       {isSelected && <Check className="h-3 w-3" />}
                     </button>
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-semibold text-[#2563EB]">
+                      {initials}
+                    </span>
                     <div>
                       <div className="text-sm font-semibold text-slate-900">
-                        #{idx + 1} {m.founder.name}
+                        <span className="mr-1 font-mono text-xs text-slate-400">
+                          {idx + 1}
+                        </span>
+                        {m.founder.name}
                       </div>
                       <div className="text-xs text-slate-500">
-                        {m.founder.role} • {m.founder.company} ({m.founder.city})
+                        {m.founder.role} at {m.founder.company} ·{" "}
+                        {m.founder.city}
+                      </div>
+                      <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-600">
+                        {m.matchReasons.map((reason) => (
+                          <span key={reason} className="inline-flex items-center gap-1">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
+                            {reason}
+                          </span>
+                        ))}
                       </div>
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
+                  <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-[#2563EB]">
                     {m.score}
                   </span>
                 </div>
 
-                <div className="mt-2.5 flex flex-wrap gap-1">
-                  {m.matchReasons.map((reason) => (
-                    <span
-                      key={reason}
-                      className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-700"
-                    >
-                      {reason}
-                    </span>
-                  ))}
-                  {mxCache[m.founder.id]?.mxValid && (
+                {mxCache[m.founder.id]?.mxValid && (
+                  <div className="mt-2 pl-12">
                     <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
                       MX Valid · {mxCache[m.founder.id].mailProvider}
                     </span>
-                  )}
-                </div>
+                  </div>
+                )}
 
                 <div
                   className="mt-3 flex justify-end gap-2"
@@ -557,7 +569,7 @@ export function FounderTable() {
                   <button
                     type="button"
                     onClick={() => setActiveMatch(m)}
-                    className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     Profile
@@ -565,7 +577,7 @@ export function FounderTable() {
                   <button
                     type="button"
                     onClick={() => handleDraftSingle(m)}
-                    className="inline-flex items-center gap-1 rounded-md bg-blue-600 px-2.5 py-1 text-xs font-medium text-white"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[#2563EB] px-2.5 py-1 text-xs font-medium text-white"
                   >
                     <Mail className="h-3.5 w-3.5" />
                     Draft
@@ -578,7 +590,7 @@ export function FounderTable() {
       </div>
 
       {/* Main Ranked Table (md+) */}
-      <div className="hidden overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xs md:block">
+      <div className="hidden overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-2xs md:block">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
@@ -766,19 +778,18 @@ export function FounderTable() {
         </div>
       </div>
 
-      {/* Floating Bottom Action Bar */}
+      {/* Sticky Floating Bottom Selection Bar (above mobile 6-tab bar) */}
       {selectedIds.length > 0 && (
-        <div className="fixed bottom-5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-4 rounded-full border border-slate-200 bg-slate-900 px-5 py-2.5 text-white shadow-xl">
-          <span className="text-xs font-medium text-slate-200">
-            <strong className="text-white">{selectedIds.length}</strong>{" "}
-            {selectedIds.length === 1 ? "founder" : "founders"} selected
+        <div className="fixed bottom-16 left-1/2 z-30 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center justify-between gap-4 rounded-2xl border border-[#E5E7EB] bg-white px-4 py-2.5 shadow-xl lg:bottom-5">
+          <span className="text-xs font-semibold text-slate-800">
+            {selectedIds.length} selected
           </span>
           <button
             type="button"
             onClick={handleGenerateBulk}
-            className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-blue-500"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#1D4ED8]"
           >
-            Generate Personalized Emails ({selectedIds.length} selected)
+            Generate emails
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>

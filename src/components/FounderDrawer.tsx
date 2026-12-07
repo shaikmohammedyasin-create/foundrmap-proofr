@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import {
   Briefcase,
   Building2,
+  Calendar,
   ExternalLink,
   GraduationCap,
   Loader2,
@@ -14,6 +15,8 @@ import {
   X,
 } from "lucide-react";
 import { EmailWaterfallCard } from "@/components/EmailWaterfallCard";
+import { loadMeetings, saveMeetings } from "@/lib/storage";
+import { useToast } from "@/components/ToastProvider";
 import type { MxVerificationResult } from "@/lib/email-patterns";
 import type { MatchedFounder } from "@/types";
 
@@ -32,6 +35,7 @@ export function FounderDrawer({
   onClose,
   onDraftEmail,
 }: FounderDrawerProps) {
+  const { toast } = useToast();
   const [mxResult, setMxResult] = useState<MxVerificationResult | null>(null);
   const [isVerifying, setIsVerifying] = useState(false);
   const [verifyError, setVerifyError] = useState<string | null>(null);
@@ -336,19 +340,54 @@ export function FounderDrawer({
         </div>
 
         {/* Footer CTA */}
-        <div className="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-6 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-6 py-3.5">
           <span className="text-xs text-slate-500">
             Source: {founder.source}
             {founder.verifiedAt ? ` • Verified ${founder.verifiedAt}` : ""}
           </span>
-          <button
-            type="button"
-            onClick={() => onDraftEmail(match)}
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-blue-700"
-          >
-            <Mail className="h-4 w-4" />
-            Draft Personalized Email
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                const existing = loadMeetings();
+                const already = existing.some(
+                  (m) => m.founderId === founder.id && m.status === "Upcoming"
+                );
+                if (!already) {
+                  const nextDate = new Date(Date.now() + 3 * 86400000)
+                    .toISOString()
+                    .slice(0, 10);
+                  saveMeetings([
+                    ...existing,
+                    {
+                      id: `mtg-${founder.id}-${Date.now()}`,
+                      founderId: founder.id,
+                      founderName: founder.name,
+                      company: founder.company,
+                      role: founder.role,
+                      date: nextDate,
+                      time: "4:00 PM IST",
+                      notes: founder.recentHook,
+                      status: "Upcoming",
+                    },
+                  ]);
+                }
+                toast(`Booked coffee chat with ${founder.name} in Meetings`);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+            >
+              <Calendar className="h-3.5 w-3.5 text-[#2563EB]" />
+              Book Coffee Chat
+            </button>
+            <button
+              type="button"
+              onClick={() => onDraftEmail(match)}
+              className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#1D4ED8]"
+            >
+              <Mail className="h-3.5 w-3.5" />
+              Draft Personalized Email
+            </button>
+          </div>
         </div>
       </aside>
     </div>
