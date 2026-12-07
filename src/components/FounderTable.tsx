@@ -238,7 +238,7 @@ export function FounderTable() {
       sector: [newSector],
       stage: "Seed",
       isHiring: true,
-      oneLiner: `${company} â€” custom startup added by user.`,
+      oneLiner: `${company} — custom startup added by user.`,
       techStack: newTech
         .split(",")
         .map((t) => t.trim())
@@ -536,7 +536,7 @@ export function FounderTable() {
                         {m.founder.name}
                       </div>
                       <div className="text-xs text-slate-500">
-                        {m.founder.role} at {m.founder.company} Â·{" "}
+                        {m.founder.role} at {m.founder.company} ·{" "}
                         {m.founder.city}
                       </div>
                       <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-600">
@@ -557,7 +557,7 @@ export function FounderTable() {
                 {mxCache[m.founder.id]?.mxValid && (
                   <div className="mt-2 pl-12">
                     <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
-                      MX Valid Â· {mxCache[m.founder.id].mailProvider}
+                      MX Valid · {mxCache[m.founder.id].mailProvider}
                     </span>
                   </div>
                 )}
@@ -705,13 +705,13 @@ export function FounderTable() {
                           </span>
                         </div>
                         <div className="text-xs text-slate-500">
-                          {m.founder.city} â€¢ {m.founder.sector.slice(0, 2).join(", ")}
+                          {m.founder.city} • {m.founder.sector.slice(0, 2).join(", ")}
                         </div>
                         {mxCache[m.founder.id] && (
                           <div className="mt-1">
                             {mxCache[m.founder.id].mxValid ? (
                               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
-                                MX Valid Â· {mxCache[m.founder.id].mailProvider}
+                                MX Valid · {mxCache[m.founder.id].mailProvider}
                               </span>
                             ) : (
                               <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2 py-0.5 text-[10px] font-semibold text-red-700 ring-1 ring-red-200">

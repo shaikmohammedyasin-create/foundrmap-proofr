@@ -107,7 +107,7 @@ export function WeeklyScheduler({
               When should these emails start?
             </h2>
             <p className="mt-0.5 text-xs text-slate-500">
-              This week Â· Monâ€“Sun
+              This week · Mon–Sun
             </p>
           </div>
           <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-[#0038FF]">

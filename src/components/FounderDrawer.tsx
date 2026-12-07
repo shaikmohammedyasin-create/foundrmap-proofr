@@ -228,7 +228,7 @@ export function FounderDrawer({
               </h4>
               <ul className="mt-2 space-y-1 text-xs text-slate-600">
                 {founder.pastCompanies.map((c) => (
-                  <li key={c}>â€¢ {c}</li>
+                  <li key={c}>• {c}</li>
                 ))}
               </ul>
             </div>
@@ -279,7 +279,7 @@ export function FounderDrawer({
                   Email Discovery & DNS MX Check
                 </h3>
                 <p className="mt-0.5 text-[11px] text-slate-500">
-                  Domain: <span className="font-mono">{founder.domain}</span> â€¢
+                  Domain: <span className="font-mono">{founder.domain}</span> •
                   $0 local MX check
                 </p>
               </div>
@@ -343,7 +343,7 @@ export function FounderDrawer({
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-6 py-3.5">
           <span className="text-xs text-slate-500">
             Source: {founder.source}
-            {founder.verifiedAt ? ` â€¢ Verified ${founder.verifiedAt}` : ""}
+            {founder.verifiedAt ? ` • Verified ${founder.verifiedAt}` : ""}
           </span>
           <div className="flex items-center gap-2">
             <button

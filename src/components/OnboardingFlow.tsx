@@ -389,7 +389,7 @@ export function OnboardingFlow() {
                       <span className="text-[#0038FF] underline">upload</span>
                     </p>
                     <p className="mt-1 text-xs text-slate-500">
-                      PDF up to 5 MB â€” parsed locally with unpdf
+                      PDF up to 5 MB — parsed locally with unpdf
                     </p>
                   </>
                 )}
@@ -442,7 +442,7 @@ export function OnboardingFlow() {
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
                   <span>
                     âœ“ <strong>{bg.resumeFileName}</strong>
-                    {uploadedFileSize ? ` Â· ${uploadedFileSize}` : ""}
+                    {uploadedFileSize ? ` · ${uploadedFileSize}` : ""}
                   </span>
                 </div>
                 <button
@@ -612,7 +612,7 @@ export function OnboardingFlow() {
                   What FoundrMap Read
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Edit any fact inline â€” emails only cite what appears here.
+                  Edit any fact inline — emails only cite what appears here.
                 </p>
               </div>
             </div>

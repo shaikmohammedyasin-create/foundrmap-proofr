@@ -212,7 +212,7 @@ export function Navbar() {
             <div className="flex items-start justify-between border-b border-slate-100 pb-3">
               <div>
                 <h2 className="text-base font-semibold text-slate-900">
-                  How FoundrMap Works â€” Architecture &amp; Safety
+                  How FoundrMap Works — Architecture &amp; Safety
                 </h2>
                 <p className="mt-0.5 text-xs text-slate-500">
                   Zero-cost, verifiable Indian startup cold-outreach stack
@@ -236,8 +236,8 @@ export function Navbar() {
                     Active AI Engine: {aiMode}
                   </p>
                   <p className="mt-0.5 leading-relaxed text-slate-600">
-                    3-tier open-source fallback: Local Ollama â†’ Groq/HF
-                    Open-Source LLM â†’ Zero-Key Grounded Mode. Emails strictly
+                    3-tier open-source fallback: Local Ollama → Groq/HF
+                    Open-Source LLM → Zero-Key Grounded Mode. Emails strictly
                     cite verified resume and founder facts.
                   </p>
                 </div>
@@ -279,7 +279,7 @@ export function Navbar() {
                 onClick={() => setInfoOpen(false)}
                 className="text-xs font-semibold text-[#0038FF] hover:underline"
               >
-                Read Full Methodology &amp; Cost Math â†’
+                Read Full Methodology &amp; Cost Math →
               </Link>
               <button
                 type="button"

@@ -140,7 +140,7 @@ export function EmailComposer() {
             });
             const gen = await genRes.json();
             const initialTouch: TouchDraft = {
-              subject: gen.subject || `Quick note â€” ${match.founder.company}`,
+              subject: gen.subject || `Quick note — ${match.founder.company}`,
               body: gen.body || "",
               groundedFactsUsed: gen.groundedFactsUsed || [],
               providerUsed: gen.providerUsed || "Zero-Key Grounded Mode",
@@ -246,7 +246,7 @@ export function EmailComposer() {
               });
               const gen = await genRes.json();
               const initialTouch: TouchDraft = {
-                subject: gen.subject || `Quick note â€” ${match.founder.company}`,
+                subject: gen.subject || `Quick note — ${match.founder.company}`,
                 body: gen.body || "",
                 groundedFactsUsed: gen.groundedFactsUsed || [],
                 providerUsed: gen.providerUsed || "Zero-Key Grounded Mode",
@@ -383,7 +383,7 @@ export function EmailComposer() {
           const next = prev.map((d) => {
             if (d.founderId !== targetFounderId) return d;
             const newTouch: TouchDraft = {
-              subject: gen.subject || `Follow-up â€” ${d.founder.company}`,
+              subject: gen.subject || `Follow-up — ${d.founder.company}`,
               body: gen.body || "",
               groundedFactsUsed: gen.groundedFactsUsed || [],
               providerUsed: gen.providerUsed || d.providerUsed,
@@ -821,7 +821,7 @@ export function EmailComposer() {
                       {item.subject}
                     </p>
                     <p className="text-[11px] text-slate-500">
-                      {item.scheduledDate} Â· {item.timeWindow}
+                      {item.scheduledDate} · {item.timeWindow}
                     </p>
                   </div>
 
@@ -939,7 +939,7 @@ export function EmailComposer() {
                     onClick={() => setSchedulerOpen(true)}
                     className="text-[11px] font-semibold text-[#0038FF] hover:underline"
                   >
-                    Schedule all â†’
+                    Schedule all →
                   </button>
                 </div>
                 <div className="max-h-[640px] divide-y divide-slate-100 overflow-y-auto">
@@ -1113,7 +1113,7 @@ export function EmailComposer() {
                           Grounded Facts Used (
                           {currentTouchData.groundedFactsUsed.length})
                           <span className="font-normal text-blue-700">
-                            â€¢ {currentTouchData.providerUsed}
+                            • {currentTouchData.providerUsed}
                           </span>
                         </span>
                         {factsOpen ? (
@@ -1126,7 +1126,7 @@ export function EmailComposer() {
                         <ul className="space-y-1 border-t border-blue-100 px-3.5 py-2.5 text-xs text-slate-700">
                           {currentTouchData.groundedFactsUsed.map(
                             (fact, idx) => (
-                              <li key={idx}>â€¢ {fact}</li>
+                              <li key={idx}>• {fact}</li>
                             )
                           )}
                         </ul>
@@ -1414,10 +1414,10 @@ export function EmailComposer() {
                       </span>
                     </div>
                     <p className="text-xs text-slate-600">
-                      {activeDraft.founder.role} â€¢ {activeDraft.founder.company}
+                      {activeDraft.founder.role} • {activeDraft.founder.company}
                     </p>
                     <p className="mt-0.5 text-[11px] text-slate-500">
-                      {activeDraft.founder.city} â€¢ {activeDraft.founder.stage}
+                      {activeDraft.founder.city} • {activeDraft.founder.stage}
                     </p>
                   </div>
 

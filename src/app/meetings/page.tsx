@@ -335,11 +335,11 @@ export default function MeetingsPage() {
                         </span>
                       </div>
                       <p className="text-xs text-slate-600">
-                        {m.role} Â· {m.company}
+                        {m.role} · {m.company}
                       </p>
                       <p className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
                         <Clock className="h-3 w-3 text-[#0038FF]" />
-                        {m.date} Â· {m.time}
+                        {m.date} · {m.time}
                       </p>
                       {m.notes && (
                         <p className="mt-1 text-xs text-slate-500">{m.notes}</p>

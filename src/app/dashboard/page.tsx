@@ -187,7 +187,7 @@ export default function DashboardPage() {
               href="/meetings"
               className="text-xs font-semibold text-[#0038FF] hover:underline"
             >
-              View Calendar â†’
+              View Calendar →
             </Link>
           </div>
 
@@ -201,10 +201,10 @@ export default function DashboardPage() {
                   <Calendar className="h-4 w-4 text-[#0038FF]" />
                   <div>
                     <p className="font-semibold text-slate-900">
-                      {m.founderName} Â· {m.company}
+                      {m.founderName} · {m.company}
                     </p>
                     <p className="text-[11px] text-slate-500">
-                      {m.date} Â· {m.time}
+                      {m.date} · {m.time}
                     </p>
                   </div>
                 </div>
