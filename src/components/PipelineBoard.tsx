@@ -21,6 +21,7 @@ import type { EmailDraftItem, PipelineStage } from "@/types";
 const STAGES: PipelineStage[] = [
   "To Contact",
   "Drafted",
+  "Scheduled",
   "Test Sent",
   "Replied",
   "Coffee Chat",
@@ -361,7 +362,7 @@ export function PipelineBoard() {
           </div>
         </div>
       ) : (
-        <div className="flex snap-x gap-4 overflow-x-auto pb-3 lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0">
+        <div className="flex snap-x gap-4 overflow-x-auto pb-3 lg:grid lg:grid-cols-6 lg:overflow-visible lg:pb-0">
           {STAGES.map((stage) => {
             const stageItems = items.filter((i) => i.stage === stage);
             return (

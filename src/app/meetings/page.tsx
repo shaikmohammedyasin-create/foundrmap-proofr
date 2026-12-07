@@ -6,14 +6,28 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Download,
+  FileText,
   Pencil,
   Plus,
+  Sparkles,
   Trash2,
   X,
 } from "lucide-react";
+import indianStartups from "@/data/indian_startups.json";
 import { useToast } from "@/components/ToastProvider";
-import { loadMeetings, saveMeetings } from "@/lib/storage";
-import type { MeetingItem, MeetingStatus } from "@/types";
+import {
+  SAMPLE_STUDENT_PROFILE,
+  loadMeetings,
+  loadUserBackground,
+  saveMeetings,
+} from "@/lib/storage";
+import type {
+  FounderProfile,
+  MeetingItem,
+  MeetingStatus,
+  UserBackground,
+} from "@/types";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = [
@@ -48,9 +62,12 @@ export default function MeetingsPage() {
   const [time, setTime] = useState("4:00 PM IST");
   const [notes, setNotes] = useState("");
   const [status, setStatus] = useState<MeetingStatus>("Upcoming");
+  const [userBg, setUserBg] = useState<UserBackground>(SAMPLE_STUDENT_PROFILE);
+  const [prepMeeting, setPrepMeeting] = useState<MeetingItem | null>(null);
 
   useEffect(() => {
     setMeetings(loadMeetings());
+    setUserBg(loadUserBackground() || SAMPLE_STUDENT_PROFILE);
     setMounted(true);
   }, []);
 
@@ -162,6 +179,82 @@ export default function MeetingsPage() {
     setMeetings(next);
     saveMeetings(next);
     toast("Meeting removed", "info");
+  };
+
+  const handleDownloadIcs = (m: MeetingItem) => {
+    const cleanDate = (m.date || "2026-12-10").replace(/-/g, "");
+    const timeMatch = (m.time || "4:00 PM").match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+    let hour = timeMatch ? parseInt(timeMatch[1], 10) : 16;
+    const min = timeMatch ? parseInt(timeMatch[2], 10) : 0;
+    const ampm = timeMatch?.[3]?.toUpperCase();
+    if (ampm === "PM" && hour < 12) hour += 12;
+    if (ampm === "AM" && hour === 12) hour = 0;
+
+    const pad = (n: number) => String(n).padStart(2, "0");
+    const dtStart = `${cleanDate}T${pad(hour)}${pad(min)}00`;
+    const endHour = (hour + (min + 20 >= 60 ? 1 : 0)) % 24;
+    const endMin = (min + 20) % 60;
+    const dtEnd = `${cleanDate}T${pad(endHour)}${pad(endMin)}00`;
+
+    const summary = `Coffee Chat: ${m.founderName} (${m.company})`;
+    const desc = (m.notes || `Intro call with ${m.founderName}, ${m.role} at ${m.company}`).replace(/\n/g, "\\n");
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//FoundrMap//Coffee Chat//EN",
+      "BEGIN:VEVENT",
+      `UID:${m.id}@foundrmap.app`,
+      `DTSTAMP:${cleanDate}T090000Z`,
+      `DTSTART;TZID=Asia/Kolkata:${dtStart}`,
+      `DTEND;TZID=Asia/Kolkata:${dtEnd}`,
+      `SUMMARY:${summary}`,
+      `DESCRIPTION:${desc}`,
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\r\n");
+
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `coffee-chat-${m.company.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.ics`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast(`Downloaded .ics invite for ${m.company}`);
+  };
+
+  const getPrepData = (m: MeetingItem) => {
+    const founders = indianStartups as FounderProfile[];
+    const founder = founders.find(
+      (f) =>
+        (m.founderId && f.id === m.founderId) ||
+        f.company.toLowerCase() === m.company.toLowerCase() ||
+        f.name.toLowerCase() === m.founderName.toLowerCase()
+    );
+    const userSkills = userBg.extractedFromResume.skills || [];
+    const founderTech = founder?.techStack || [];
+    const sharedTech = founderTech.filter((t) =>
+      userSkills.some(
+        (s) =>
+          s.toLowerCase().includes(t.toLowerCase()) ||
+          t.toLowerCase().includes(s.toLowerCase())
+      )
+    );
+    return {
+      founder,
+      sharedTech: sharedTech.length > 0 ? sharedTech : userSkills.slice(0, 3),
+      topProject:
+        userBg.extractedFromResume.projects[0] ||
+        userBg.freeTimeBuilderNote ||
+        "Recent full-stack & AI engineering work",
+      questions: [
+        founder?.recentHook
+          ? `What surprised your team most while shipping "${founder.recentHook}"?`
+          : `What is the hardest engineering bottleneck at ${m.company} over the next 90 days?`,
+        `Where do early-career builders add the highest leverage in ${m.company}'s ${founder?.sector?.[0] || "product"} stack today?`,
+        `If I built a small 48-hour integration or prototype around ${founderTech[0] || m.company}, what problem would be most valuable?`,
+      ],
+    };
   };
 
   if (!mounted) {
@@ -347,7 +440,23 @@ export default function MeetingsPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 self-end sm:self-center">
+                  <div className="flex flex-wrap items-center gap-1.5 self-end sm:self-center">
+                    <button
+                      type="button"
+                      onClick={() => setPrepMeeting(m)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-[#0038FF] hover:bg-blue-100"
+                    >
+                      <FileText className="h-3.5 w-3.5" />
+                      Prep Brief
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDownloadIcs(m)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      Download .ics
+                    </button>
                     <button
                       type="button"
                       onClick={() => openEditModal(m)}
@@ -371,6 +480,106 @@ export default function MeetingsPage() {
           </div>
         )}
       </div>
+
+      {/* Prep Brief Modal */}
+      {prepMeeting && (() => {
+        const prep = getPrepData(prepMeeting);
+        return (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-[1px]">
+            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-2xl">
+              <div className="flex items-start justify-between border-b border-slate-100 pb-3">
+                <div>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#0038FF]">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    1-Page Coffee Chat Prep Brief
+                  </span>
+                  <h2 className="mt-0.5 text-lg font-semibold text-slate-900">
+                    {prepMeeting.founderName} · {prepMeeting.company}
+                  </h2>
+                  <p className="text-xs text-slate-500">
+                    {prepMeeting.role} · {prepMeeting.date} · {prepMeeting.time}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPrepMeeting(null)}
+                  aria-label="Close prep brief"
+                  className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="mt-4 space-y-4 text-xs">
+                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+                  <p className="font-semibold text-slate-900">
+                    Company &amp; Recent Verifiable Hook
+                  </p>
+                  <p className="mt-1 leading-relaxed text-slate-600">
+                    {prep.founder?.oneLiner ||
+                      `${prepMeeting.company} — Indian startup founder intro call.`}
+                  </p>
+                  {prep.founder?.recentHook && (
+                    <p className="mt-2 rounded-lg bg-white px-2.5 py-1.5 font-medium text-slate-800">
+                      Hook: {prep.founder.recentHook}
+                    </p>
+                  )}
+                </div>
+
+                <div className="rounded-xl border border-blue-100 bg-blue-50/50 p-3.5">
+                  <p className="font-semibold text-blue-950">
+                    Your Top Shared Overlaps
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {prep.sharedTech.map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-full bg-white px-2.5 py-0.5 font-medium text-[#0038FF] ring-1 ring-blue-200"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <p className="mt-2 text-slate-700">
+                    Lead with: <strong>{prep.topProject}</strong>
+                  </p>
+                </div>
+
+                <div>
+                  <p className="font-semibold text-slate-900">
+                    3 Sharp Questions to Ask
+                  </p>
+                  <ol className="mt-2 list-decimal space-y-1.5 pl-4 text-slate-700">
+                    {prep.questions.map((q, idx) => (
+                      <li key={idx} className="leading-relaxed">
+                        {q}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
+
+              <div className="mt-5 flex justify-end gap-2 border-t border-slate-100 pt-3">
+                <button
+                  type="button"
+                  onClick={() => handleDownloadIcs(prepMeeting)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  Download .ics
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPrepMeeting(null)}
+                  className="rounded-lg bg-[#0038FF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#002ED6]"
+                >
+                  Done
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Add / Edit Meeting Modal */}
       {modalOpen && (

@@ -96,6 +96,8 @@ export function EmailComposer() {
   );
 
   const [factsOpen, setFactsOpen] = useState(true);
+  const [activeFact, setActiveFact] = useState<string | null>(null);
+  const [sendingOutboxId, setSendingOutboxId] = useState<string | null>(null);
   const [showSelfSmtp, setShowSelfSmtp] = useState(false);
   const [selfEmail, setSelfEmail] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
@@ -119,8 +121,17 @@ export function EmailComposer() {
       const mMap: Record<string, MatchedFounder> = {};
       for (const m of allMatches) mMap[m.founder.id] = m;
 
-      const draftById = new Map(existingDrafts.map((d) => [d.founderId, d]));
-      const nextDrafts = [...existingDrafts];
+      const syncedExisting = existingDrafts.map((d) =>
+        mMap[d.founderId]
+          ? {
+              ...d,
+              matchScore: mMap[d.founderId].score,
+              matchReasons: mMap[d.founderId].matchReasons,
+            }
+          : d
+      );
+      const draftById = new Map(syncedExisting.map((d) => [d.founderId, d]));
+      const nextDrafts = [...syncedExisting];
 
       for (let i = 0; i < targetIds.length; i++) {
         const id = targetIds[i];
@@ -223,8 +234,17 @@ export function EmailComposer() {
           return;
         }
 
-        const draftById = new Map(existingDrafts.map((d) => [d.founderId, d]));
-        const nextDrafts: EmailDraftItem[] = [...existingDrafts];
+        const syncedExisting = existingDrafts.map((d) =>
+          mMap[d.founderId]
+            ? {
+                ...d,
+                matchScore: mMap[d.founderId].score,
+                matchReasons: mMap[d.founderId].matchReasons,
+              }
+            : d
+        );
+        const draftById = new Map(syncedExisting.map((d) => [d.founderId, d]));
+        const nextDrafts: EmailDraftItem[] = [...syncedExisting];
 
         for (let i = 0; i < targetIds.length; i++) {
           if (controller.signal.aborted) break;
@@ -578,12 +598,23 @@ export function EmailComposer() {
       saveOutbox(merged);
       return merged;
     });
+    const scheduledFounderIds = new Set(newItems.map((n) => n.founderId));
+    setDrafts((prev) => {
+      const next = prev.map((d) =>
+        scheduledFounderIds.has(d.founderId)
+          ? { ...d, stage: "Scheduled" as const }
+          : d
+      );
+      saveDraftsPipeline(next);
+      return next;
+    });
     setSchedulerOpen(false);
     setMainTab("outbox");
-    toast(`âœ“ ${newItems.length} ${newItems.length === 1 ? "email" : "emails"} scheduled`);
+    toast(`${newItems.length} ${newItems.length === 1 ? "email" : "emails"} scheduled`);
   };
 
   const handleOutboxSendNow = async (item: ScheduledOutboxItem) => {
+    setSendingOutboxId(item.id);
     try {
       const res = await fetch("/api/send-test-email", {
         method: "POST",
@@ -607,9 +638,24 @@ export function EmailComposer() {
         saveOutbox(next);
         return next;
       });
+      setDrafts((prev) => {
+        const next = prev.map((d) =>
+          d.founderId === item.founderId
+            ? {
+                ...d,
+                stage: "Test Sent" as const,
+                lastPreviewUrl: data.previewUrl,
+              }
+            : d
+        );
+        saveDraftsPipeline(next);
+        return next;
+      });
       toast("Sent safe test to Ethereal Sandbox");
     } catch (err) {
       toast(err instanceof Error ? err.message : "Failed", "error");
+    } finally {
+      setSendingOutboxId(null);
     }
   };
 
@@ -841,10 +887,16 @@ export function EmailComposer() {
                       <>
                         <button
                           type="button"
+                          disabled={sendingOutboxId === item.id}
                           onClick={() => handleOutboxSendNow(item)}
-                          className="rounded-lg bg-[#0038FF] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#002ED6]"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#0038FF] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#002ED6] disabled:opacity-60"
                         >
-                          Send Safe Test Now
+                          {sendingOutboxId === item.id && (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          )}
+                          {sendingOutboxId === item.id
+                            ? "Sending..."
+                            : "Send Safe Test Now"}
                         </button>
                         <button
                           type="button"
@@ -1123,13 +1175,82 @@ export function EmailComposer() {
                         )}
                       </button>
                       {factsOpen && (
-                        <ul className="space-y-1 border-t border-blue-100 px-3.5 py-2.5 text-xs text-slate-700">
-                          {currentTouchData.groundedFactsUsed.map(
-                            (fact, idx) => (
-                              <li key={idx}>• {fact}</li>
-                            )
+                        <div className="space-y-2.5 border-t border-blue-100 px-3.5 py-2.5">
+                          <div className="flex flex-wrap gap-1.5">
+                            {currentTouchData.groundedFactsUsed.map(
+                              (fact, idx) => {
+                                const isSelected = activeFact === fact;
+                                return (
+                                  <button
+                                    key={idx}
+                                    type="button"
+                                    onClick={() =>
+                                      setActiveFact(isSelected ? null : fact)
+                                    }
+                                    onMouseEnter={() => setActiveFact(fact)}
+                                    className={`rounded-full border px-2.5 py-1 text-left text-[11px] font-medium transition-colors ${
+                                      isSelected
+                                        ? "border-[#0038FF] bg-[#0038FF] text-white"
+                                        : "border-blue-200 bg-white text-slate-700 hover:border-[#0038FF]/50 hover:text-[#0038FF]"
+                                    }`}
+                                  >
+                                    {fact}
+                                  </button>
+                                );
+                              }
+                            )}
+                          </div>
+                          {activeFact && currentTouchData.body && (
+                            <div className="rounded-lg border border-blue-200 bg-white p-3 text-xs leading-relaxed text-slate-700">
+                              <div className="mb-1 flex items-center justify-between text-[11px] font-semibold text-[#0038FF]">
+                                <span>
+                                  Verified Citation Preview — matching &ldquo;
+                                  {activeFact}&rdquo;
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => setActiveFact(null)}
+                                  className="text-slate-400 hover:text-slate-600"
+                                >
+                                  Clear
+                                </button>
+                              </div>
+                              <p className="whitespace-pre-wrap">
+                                {(() => {
+                                  const tokens = activeFact
+                                    .split(/[\s,:/·—()]+/)
+                                    .map((t) => t.trim())
+                                    .filter((t) => t.length >= 3);
+                                  if (tokens.length === 0) {
+                                    return currentTouchData.body;
+                                  }
+                                  const escaped = tokens
+                                    .map((t) =>
+                                      t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+                                    )
+                                    .join("|");
+                                  const regex = new RegExp(`(${escaped})`, "gi");
+                                  return currentTouchData.body
+                                    .split(regex)
+                                    .map((part, i) =>
+                                      i % 2 === 1 ? (
+                                        <mark
+                                          key={i}
+                                          className="rounded bg-blue-100 px-1 font-medium text-blue-900"
+                                        >
+                                          {part}
+                                        </mark>
+                                      ) : (
+                                        <React.Fragment key={i}>
+                                          {part}
+                                        </React.Fragment>
+                                      )
+                                    );
+                                })()}
+                              </p>
+                            </div>
                           )}
-                        </ul>
+                        </div>
                       )}
                     </div>
                   )}

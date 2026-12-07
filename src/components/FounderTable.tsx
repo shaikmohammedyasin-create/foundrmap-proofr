@@ -59,7 +59,8 @@ export function FounderTable() {
   const [batchVerifying, setBatchVerifying] = useState(false);
   const [liveTesterOpen, setLiveTesterOpen] = useState(false);
   const [testFounderName, setTestFounderName] = useState("Soham");
-  const [testDomain, setTestDomain] = useState("highfinanceresidency.com");
+  const [testLastName, setTestLastName] = useState("Ganatra");
+  const [testDomain, setTestDomain] = useState("composio.dev");
   const [testRunning, setTestRunning] = useState(false);
   const [testResult, setTestResult] = useState<MxVerificationResult | null>(
     null
@@ -182,10 +183,13 @@ export function FounderTable() {
     }
   };
 
-  const handleRunLiveTester = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const d = testDomain.trim();
-    const n = testFounderName.trim() || "Founder";
+  const runLiveWaterfall = async (
+    firstName: string,
+    lastName: string,
+    domain: string
+  ) => {
+    const d = domain.trim();
+    const n = `${firstName.trim()} ${lastName.trim()}`.trim() || "Founder";
     if (!d) {
       toast("Please enter a company domain", "error");
       return;
@@ -209,6 +213,11 @@ export function FounderTable() {
     } finally {
       setTestRunning(false);
     }
+  };
+
+  const handleRunLiveTester = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await runLiveWaterfall(testFounderName, testLastName, testDomain);
   };
 
   const handleAddCustomStartup = (e: React.FormEvent) => {
@@ -447,22 +456,30 @@ export function FounderTable() {
               type="text"
               value={testFounderName}
               onChange={(e) => setTestFounderName(e.target.value)}
-              placeholder="Founder name (e.g. Soham)"
-              aria-label="Test founder name"
-              className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-900 outline-none focus:border-blue-500 sm:w-48"
+              placeholder="First name (e.g. Soham)"
+              aria-label="Test founder first name"
+              className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-900 outline-none focus:border-[#0038FF] sm:w-40"
+            />
+            <input
+              type="text"
+              value={testLastName}
+              onChange={(e) => setTestLastName(e.target.value)}
+              placeholder="Last name (optional)"
+              aria-label="Test founder last name"
+              className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-900 outline-none focus:border-[#0038FF] sm:w-40"
             />
             <input
               type="text"
               value={testDomain}
               onChange={(e) => setTestDomain(e.target.value)}
-              placeholder="Company domain (e.g. highfinanceresidency.com)"
+              placeholder="Company domain (e.g. composio.dev)"
               aria-label="Test company domain"
-              className="h-9 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-900 outline-none focus:border-blue-500"
+              className="h-9 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-900 outline-none focus:border-[#0038FF]"
             />
             <button
               type="submit"
               disabled={testRunning}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-4 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[#0038FF] px-4 text-xs font-semibold text-white hover:bg-[#002ED6] disabled:opacity-50"
             >
               {testRunning ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -472,6 +489,51 @@ export function FounderTable() {
               Run Live Waterfall
             </button>
           </form>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-medium text-slate-500">
+              1-click presets:
+            </span>
+            {[
+              {
+                label: "Composio · composio.dev",
+                first: "Soham",
+                last: "Ganatra",
+                domain: "composio.dev",
+              },
+              {
+                label: "Sarvam AI · sarvam.ai",
+                first: "Vivek",
+                last: "Raghavan",
+                domain: "sarvam.ai",
+              },
+              {
+                label: "Razorpay · razorpay.com",
+                first: "Harshil",
+                last: "Mathur",
+                domain: "razorpay.com",
+              },
+            ].map((preset) => (
+              <button
+                key={preset.domain}
+                type="button"
+                disabled={testRunning}
+                onClick={() => {
+                  setTestFounderName(preset.first);
+                  setTestLastName(preset.last);
+                  setTestDomain(preset.domain);
+                  void runLiveWaterfall(
+                    preset.first,
+                    preset.last,
+                    preset.domain
+                  );
+                }}
+                className="rounded-full border border-blue-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#0038FF] transition-colors hover:bg-blue-50 disabled:opacity-50"
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
 
           {testResult && <EmailWaterfallCard result={testResult} />}
         </div>

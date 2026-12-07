@@ -441,7 +441,7 @@ export function OnboardingFlow() {
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
                   <span>
-                    âœ“ <strong>{bg.resumeFileName}</strong>
+                    <strong>{bg.resumeFileName}</strong>
                     {uploadedFileSize ? ` · ${uploadedFileSize}` : ""}
                   </span>
                 </div>

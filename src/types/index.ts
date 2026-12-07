@@ -86,6 +86,7 @@ export type AIMode = "Ollama Local" | "Open-Source LLM" | "Zero-Key Grounded Mod
 export type PipelineStage =
   | "To Contact"
   | "Drafted"
+  | "Scheduled"
   | "Test Sent"
   | "Replied"
   | "Coffee Chat";

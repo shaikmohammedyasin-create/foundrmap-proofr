@@ -212,7 +212,7 @@ export function FounderDrawer({
                     }`}
                   >
                     {tech}
-                    {isShared ? " âœ“" : ""}
+                    {isShared ? " ✓" : ""}
                   </span>
                 );
               })}

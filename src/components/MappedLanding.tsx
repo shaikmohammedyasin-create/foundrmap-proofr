@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import indianStartups from "@/data/indian_startups.json";
 import {
   ArrowRight,
   BarChart3,
@@ -76,6 +77,33 @@ const STEPS = [
       "FoundrMap uses those verified connections to write grounded 4-touch emails you review before safe test sending.",
   },
 ] as const;
+
+const ECOSYSTEM_STATS = (() => {
+  const cityCounts: Record<string, number> = {};
+  const sectorCounts: Record<string, number> = {};
+  for (const s of indianStartups as { city?: string; sector?: string[] }[]) {
+    if (s.city) cityCounts[s.city] = (cityCounts[s.city] || 0) + 1;
+    if (Array.isArray(s.sector)) {
+      for (const sec of s.sector) {
+        sectorCounts[sec] = (sectorCounts[sec] || 0) + 1;
+      }
+    }
+  }
+  const total = indianStartups.length || 200;
+  const topHubs = Object.entries(cityCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([city, count]) => ({
+      city,
+      count,
+      pct: Math.round((count / total) * 100),
+    }));
+  const topSectors = Object.entries(sectorCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([sector, count]) => ({ sector, count }));
+  return { total, topHubs, topSectors };
+})();
 
 const FAQS = [
   {
@@ -419,6 +447,7 @@ export function MappedLanding() {
                           role: "Co-Founder & CEO",
                           company: "Composio",
                           city: "Bengaluru",
+                          score: "96% Match",
                           match: "Agentic RAG + TypeScript · MX Valid (Google Workspace)",
                         },
                         {
@@ -427,6 +456,7 @@ export function MappedLanding() {
                           role: "Co-Founder",
                           company: "Sarvam AI",
                           city: "Bengaluru",
+                          score: "93% Match",
                           match: "LLM Infrastructure + Python · MX Valid (Google Workspace)",
                         },
                         {
@@ -435,6 +465,7 @@ export function MappedLanding() {
                           role: "Co-Founder & CTO",
                           company: "Postman",
                           city: "Bengaluru",
+                          score: "90% Match",
                           match: "Developer Tools + APIs · MX + DMARC Verified",
                         },
                       ].map((row) => (
@@ -460,7 +491,7 @@ export function MappedLanding() {
                             </div>
                           </div>
                           <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#0038FF]">
-                            94% Match
+                            {row.score}
                           </span>
                         </div>
                       ))}
@@ -833,8 +864,49 @@ export function MappedLanding() {
       {/* 4. DIRECTORY STATS CARD */}
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="rounded-[20px] border border-slate-200/70 bg-gradient-to-br from-white via-white to-[#EEF2FF] p-8 shadow-[0_12px_40px_rgba(15,23,42,0.06)] sm:p-12">
-          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-2">
-            <div className="hidden lg:block" />
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
+            {/* Indian Startup Ecosystem Breakdown */}
+            <div className="rounded-2xl border border-slate-200/80 bg-white/90 p-5 shadow-xs">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#0038FF]">
+                  Indian Startup Ecosystem Breakdown
+                </p>
+                <span className="text-[11px] font-medium text-slate-500">
+                  {ECOSYSTEM_STATS.total} startups
+                </span>
+              </div>
+              <div className="mt-4 space-y-2.5">
+                {ECOSYSTEM_STATS.topHubs.map((hub) => (
+                  <div key={hub.city} className="space-y-1">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-medium text-slate-800">
+                        {hub.city}
+                      </span>
+                      <span className="text-slate-500">
+                        {hub.count} ({hub.pct}%)
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                      <div
+                        className="h-full rounded-full bg-[#0038FF]"
+                        style={{ width: `${Math.max(hub.pct, 6)}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 flex flex-wrap gap-1.5 border-t border-slate-100 pt-3">
+                {ECOSYSTEM_STATS.topSectors.map((sec) => (
+                  <span
+                    key={sec.sector}
+                    className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-slate-700"
+                  >
+                    {sec.sector} · {sec.count}
+                  </span>
+                ))}
+              </div>
+            </div>
+
             <div className="lg:text-right">
               <h2 className="font-serif text-3xl font-normal leading-tight text-slate-900 sm:text-4xl">
                 Indian startup founders across AI, DevTools &amp; Fintech,

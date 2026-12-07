@@ -68,10 +68,16 @@ export default function DashboardPage() {
   }
 
   const draftsReady = drafts.filter((d) => d.stage === "Drafted").length;
-  const scheduledCount = outbox.filter((o) => o.status === "Scheduled").length;
-  const testSentCount =
-    drafts.filter((d) => d.stage === "Test Sent").length +
-    outbox.filter((o) => o.status === "Test Sent").length;
+  const scheduledIds = new Set([
+    ...drafts.filter((d) => d.stage === "Scheduled").map((d) => d.founderId),
+    ...outbox.filter((o) => o.status === "Scheduled").map((o) => o.founderId),
+  ]);
+  const testSentIds = new Set([
+    ...drafts.filter((d) => d.stage === "Test Sent").map((d) => d.founderId),
+    ...outbox.filter((o) => o.status === "Test Sent").map((o) => o.founderId),
+  ]);
+  const scheduledCount = scheduledIds.size;
+  const testSentCount = testSentIds.size;
   const upcomingMeetings = meetings.filter(
     (m) => m.status === "Upcoming"
   ).length;

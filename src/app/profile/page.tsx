@@ -188,6 +188,60 @@ export default function ProfilePage() {
           }
         />
       </div>
+
+      {/* Target Domains, Roles & Builder Background */}
+      <div className="space-y-4 rounded-2xl border border-[#E5E7EB] bg-white p-5">
+        <div className="border-b border-slate-100 pb-3">
+          <h2 className="text-sm font-semibold text-slate-900">
+            Outreach Preferences &amp; Builder Context
+          </h2>
+          <p className="mt-0.5 text-xs text-slate-500">
+            Synced with Onboarding and used to rank founders and personalize
+            drafts.
+          </p>
+        </div>
+
+        <FactChips
+          label="Target Domains"
+          tone="blue"
+          items={bg.targetDomains}
+          onChange={(targetDomains) =>
+            updateBg((prev) => ({
+              ...prev,
+              targetDomains,
+              extractedFromAnswers: {
+                ...prev.extractedFromAnswers,
+                targetDomains,
+              },
+            }))
+          }
+        />
+        <FactChips
+          label="Target Roles"
+          items={bg.targetRoles}
+          onChange={(targetRoles) =>
+            updateBg((prev) => ({ ...prev, targetRoles }))
+          }
+        />
+
+        <div>
+          <label className="block text-xs font-semibold text-slate-700">
+            Builder Background / Free-Time Note
+          </label>
+          <textarea
+            rows={3}
+            value={bg.freeTimeBuilderNote}
+            onChange={(e) =>
+              updateBg((prev) => ({
+                ...prev,
+                freeTimeBuilderNote: e.target.value,
+              }))
+            }
+            placeholder="Describe what you build, hackathons, open-source work, or projects..."
+            className="mt-1.5 w-full rounded-xl border border-[#E5E7EB] p-3 text-xs text-slate-800 outline-none focus:border-[#0038FF] focus:ring-1 focus:ring-[#0038FF]"
+          />
+        </div>
+      </div>
     </div>
   );
 }
