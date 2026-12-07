@@ -43,3 +43,6 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# demo video recordings (never commit binaries)
+demo_recordings/
